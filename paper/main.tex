@@ -36,6 +36,7 @@
 \definecolor{softgreen}{HTML}{EDF6F1}
 \definecolor{softred}{HTML}{FBF0F0}
 \definecolor{softgold}{HTML}{FBF6EA}
+\definecolor{softblue}{HTML}{EAF1F8}
 \definecolor{rulegray}{HTML}{CFD8E3}
 
 % Section formatting
@@ -86,13 +87,21 @@
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Q}{\mathbb{Q}}
 \newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\CP}{\mathbb{CP}}
 \newcommand{\RS}{\mathrm{RS}}
 \newcommand{\exc}{\mathrm{exc}}
 \newcommand{\Acorr}{A_{\mathrm{corr}}}
 \newcommand{\AGS}{A_{\mathrm{GS}}}
 \newcommand{\AJ}{A_{\mathrm{J}}}
+\newcommand{\AHGP}{A_{\mathrm{HGP}}}
+\newcommand{\AMDS}{A_{\mathrm{MDS}}}
+\newcommand{\zdp}{z_{\mathrm{dp}}}
+\newcommand{\Bsimp}{B_{\mathrm{simple}}}
+\newcommand{\Qalt}{Q_{\mathrm{alt4}}}
 \newcommand{\Gal}{\mathrm{Gal}}
 \newcommand{\Norm}{N_{\Q(\zeta_p)/\Q}}
 \newcommand{\ord}{\mathrm{ord}}
@@ -106,11 +115,11 @@
 
 \begin{center}
   {\Large\bfseries\color{navy} Beyond the Johnson Bound on Prime-Order Subgroups:\\[0.22em]
-  Proximity-Gap Collapse, Cyclotomic-Eulerian Rigidity,\\[0.22em]
-  and Sporadic Obstructions for Plain Reed-Solomon Codes}\\[1.0em]
+  Proximity-Gap Collapse, Galois-Pollard Linear Separation,\\[0.22em]
+  and Cyclotomic-Eulerian Rigidity for Plain Reed-Solomon Codes}\\[1.0em]
   {\large Jonas Hertner}\\[0.25em]
   {\small\color{slate} Independent Researcher \quad\textbar\quad \texttt{jonashertner@pm.me} \quad\textbar\quad ORCID: \texttt{0009-0009-4575-8521}}\\[0.2em]
-  {\small\color{slate} December~2026}
+  {\small\color{slate} December~2026 \quad\textbar\quad Version~2.0}
 \end{center}
 
 \vspace{0.45em}
@@ -121,16 +130,20 @@
 \setlength{\parskip}{0.45em}
 \setlength{\parindent}{0pt}
 \noindent{\bfseries\color{navy} Abstract.}
-Plain Reed-Solomon codes $\RS[\F_q, H_p, k]$ evaluated on multiplicative subgroups $H_p \subset \F_q^*$ of prime order~$p$ sit at the intersection of algebraic coding theory, zero-knowledge proximity testing, and Chebotarev's theorem on the $p \times p$ discrete Fourier matrix. Because~$H_p$ contains no proper subgroups and every square minor of its Fourier matrix is nonzero in characteristic~$0$, one might expect plain Reed-Solomon codes on~$H_p$ to behave generically beyond the Johnson bound $\AJ = \sqrt{kp}$ for both affine proximity gaps and higher-order MDS list decoding. We prove that the truth is far sharper and splits decisively across three regimes.
+Plain Reed-Solomon codes $\RS[\F_q, H_p, k]$ evaluated on multiplicative subgroups $H_p \subset \F_q^*$ of prime order~$p$ sit at the intersection of algebraic coding theory, zero-knowledge proximity testing, and Chebotarev's theorem on the $p \times p$ discrete Fourier matrix. Because~$H_p$ contains no proper subgroups and every square minor of its Fourier matrix is nonzero in characteristic~$0$, one might expect plain Reed-Solomon codes on~$H_p$ to behave generically beyond the Johnson bound $\AJ = \sqrt{kp}$ for both affine proximity gaps and higher-order MDS list decoding. We prove that the truth is far sharper and splits decisively across four structural regimes.
 
 First, proximity gaps at any constant additive distance above capacity collapse completely over polynomial-size fields, and Order-$4$ MDS fails universally. Our explicit Zero-Sum $3$-Monomial line achieves $|S(u,v;k+2)| \ge \frac{1}{p}\binom{p}{k+2}$ on every prime subgroup~$H_p$, matching the universal Steiner $(k+1)$-packing bound up to the exact factor $(p-k-1)/p = 1 - \rho - 1/p$ and saturating $2{,}347/2{,}347$ ($100.000\%$) of~$\F_{2347}$ on $\RS[\F_{2347}, H_{23}, 6]$ at agreement $A = 8 < 11.75 = \AJ$. Complementarily, a one-line polynomial Ceva identity in $\Z[w]$ refutes Order-$4$ MDS ($L=3$) on every multiplicative subgroup $H_n$ ($n \ge 7$) and every geometric progression over every integral domain.
 
-Second, for $L=2$ list decoding (Order-$3$ MDS) on prime~$H_p$, we uncover an exact cyclotomic-Eulerian theory governed by the Sylvester excess $\exc := a_0 + a_1 + a_2 - 2k' \ge 3A - 2k - p$. We prove five unconditional theorems for all primes~$p$: (i)~a Chebotarev-Sylvester $z=1$ transfer law; (ii)~Kummer cyclotomic-unit rigidity resolving all $(a_0, k'-1, k'-1)$ and all $\exc \ge k' - 4$; (iii)~Hermitian self-reciprocity, unit-circle root rigidity $|\sigma(c)|=1$ for all $(a_0, m, m+1)$ syzygies, and an explicit uniform finite-field transfer threshold $Q_0(p,k) = 2^{k^2(p-1)/3}$; (iv)~a Dirichlet $L$-value cyclotomic-root exhaustion theorem proving that $(31,10)$ ($\exc=+4$), $(41,8)$ ($\exc=+2$), and $(43,7)$ ($\exc=+1$) are the unique three positive-excess cyclotomic coset subgroups among all primes in~$\N$ (with global coset ceiling $\exc \le +4$); and (v)~an Eulerian congruence showing that $(V_{C_j} - V_{C_0})/(\zeta_p - 1)^m$ reduces modulo $(\zeta_p - 1)$ to a nonzero scalar multiple of $x A_{m-1}(x)$. Paired with exhaustive C99 falsification across $1.705$~billion configurations (finding zero non-coset instances of $\exc \ge +1$) and five standalone zero-import Lean~4.37.1 modules ($44$ theorems, zero \texttt{sorry}), these results certify $11$ unconditional beyond-Johnson plain Reed-Solomon codes on $H_{13}, H_{17}, H_{19}$ and isolate the exact open frontier: proving $\exc \le c k'$ with $c < 1/4$ beyond the Blaschke-circle and $\F_p[u]$ barriers.
+Second, for $L=2$ list decoding (Order-$3$ MDS) on prime~$H_p$, we establish a Chebotarev-Sylvester $z=1$ transfer law, Kummer cyclotomic-unit rigidity resolving all $(a_0, k'-1, k'-1)$ and $\exc \ge k' - 4$, Hermitian self-reciprocity with unit-circle root rigidity $|\sigma(c)|=1$ and uniform finite-field transfer threshold $Q_0(p,k) = 2^{k^2(p-1)/3}$, and an \emph{unconditional linear breach of Kummer's $c = 1$ excess wall}. Fusing Hermitian-palindromic real-circle maps $R_r = \sigma_r(R) : S^1 \to \RP^1$ simultaneously across all $p - 1$ Galois dilations with exact real-circle backtrack surplus inequalities ($\Bsimp \le 2\zdp$, $\Bsimp \le \zdp + \Qalt$), Galois double-counting, and Pollard's theorem (1974) in $\Z/p\Z$ yields $(4N - 3p)_+^2 \le 24(p-1)(3k' - 3 - N) + 9$ for every odd prime~$p$ and every arbitrary triple $(A_0, A_1, A_2) \subset H_p$. At full density $N = p$, this forces $\exc \le \frac{22}{25}k' - 2$ ($c = 0.88 < 1$), and across all rates $\rho \in (1/4, (4-\sqrt{3})/6) \approx (0.25, 0.37799)$ it proves unconditional $(2, A)$-list-decodability on every prime~$H_p$ over explicit $\F_q$ ($q > Q_0(p,k)$) at $A/p = \frac{1}{3} + \frac{1}{4}\sqrt{8\rho - 1}$, strictly separating prime~$H_p$ from composite~$H_{3m}$ beyond the exact $L=2$ combinatorial MDS limit by a linear margin exceeding $p/95$ at $\rho = 1/3$.
+
+Third, for Galois coset obstructions governed by $M_H(x) := \gcd_{j}(V_{C_j}(x) - V_{C_0}(x))$, we prove: (i)~a Dirichlet $L$-value exhaustion theorem isolating $(31,10)$ ($\exc=+4$), $(41,8)$ ($\exc=+2$), and $(43,7)$ ($\exc=+1$) as the unique positive-excess cyclotomic coset subgroups among all primes in~$\N$ (global ceiling $\exc \le +4$); (ii)~exact $\Z[x]$ character decomposition and monic algebraic-unit integrality of $M_H(x)/x$, eliminating all non-cyclotomic unit-circle roots via Kronecker's theorem; (iii)~an All-$m$ Half-Circle Rigidity Theorem proving $M_H(x) = x$ for every $m \ge 2$ and every prime $p > B(m)$, together with complete all-primes closure of non-cyclotomic roots for every $m \in \{2, \dots, 18\}$ (zero non-cyclotomic roots and exactly $24$ nontrivial pairs across all $p \in \N$, all dividing $U(x)$); and (iv)~an Eulerian congruence reducing $(V_{C_j} - V_{C_0})/(\zeta_p - 1)^m$ modulo $(\zeta_p - 1)$ to a nonzero scalar multiple of $x A_{m-1}(x)$.
+
+Fourth, paired with $1.705$~billion compiled C99 falsification audits (zero non-coset $\exc \ge +1$) and eight standalone zero-import Lean~4.37.1 modules ($75$ theorems, zero \texttt{sorry}, zero \texttt{native\_decide}), these results certify $11$ unconditional beyond-Johnson plain Reed-Solomon codes on $H_{13}, H_{17}, H_{19}$ and map three sharp metamathematical barriers below the Johnson threshold $c < 1/4$: Blaschke-Cayley maps on~$S^1$, local $\F_p[u]$ reduction, and the exact $H_{199}$ cubic-coset topological ceiling $\zdp(rS) = 38$ ($\alpha = 0.1919 < 1/3$) across all $198$ Galois dilations.
 
 \vspace{0.45em}
-\noindent{\bfseries\color{navy} Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, higher-order MDS, Chebotarev's theorem, cyclotomic units, Dirichlet $L$-values, Eulerian polynomials, Lean~4 formalization.
+\noindent{\bfseries\color{navy} Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, higher-order MDS, Chebotarev's theorem, Pollard's theorem, cyclotomic units, algebraic units, Dirichlet $L$-values, Eulerian polynomials, Lean~4 formalization.
 
-\noindent{\bfseries\color{navy} MSC~2020:} 94B05, 11R18, 11M06, 11T71, 05A15, 68V20.
+\noindent{\bfseries\color{navy} MSC~2020:} 94B05, 11R18, 11B30, 11M06, 11T71, 05A15, 68V20.
 \end{minipage}
 \end{center}
 
@@ -141,11 +154,11 @@ Second, for $L=2$ list decoding (Order-$3$ MDS) on prime~$H_p$, we uncover an ex
 \label{sec:intro}
 %=============================================================================
 
-A plain Reed-Solomon code $\RS[\F, D, k]$ evaluates all polynomials of degree less than~$k$ on a set $D \subset \F$ of $n = |D|$ distinct points. For sixty years, the Johnson bound $\AJ = \sqrt{kn}$ stood as the standard deterministic barrier for list decoding~\cite{Johnson1962,GuruswamiSudan1999} and, more recently, for affine proximity gaps in interactive oracle proofs~\cite{BenSasson2023}. Recent breakthroughs by Shangguan and Tamo~\cite{ShangguanTamo2020}, Brakensiek, Gopi, and Makam~\cite{BrakensiekGopiMakam2023}, Guo and Zhang~\cite{GuoZhang2023}, and Alrabiah, Guruswami, and Li~\cite{AlrabiahGuruswamiLi2024} proved that \emph{generic} or \emph{randomly punctured} Reed-Solomon codes reach list-decoding capacity and satisfy the Generalized Singleton bound $\AGS = (Lk + n)/(L+1)$ for every list size~$L$.
+A plain Reed-Solomon code $\RS[\F, D, k]$ evaluates all polynomials of degree less than~$k$ on a set $D \subset \F$ of $n = |D|$ distinct points~\cite{ReedSolomon1960}. For sixty years, the Johnson bound $\AJ = \sqrt{kn}$ stood as the standard deterministic barrier for list decoding~\cite{Johnson1962,GuruswamiSudan1999} and, more recently, for affine proximity gaps in interactive oracle proofs~\cite{BenSasson2023}. Recent breakthroughs by Shangguan and Tamo~\cite{ShangguanTamo2020}, Brakensiek, Gopi, and Makam~\cite{BrakensiekGopiMakam2023}, Guo and Zhang~\cite{GuoZhang2023}, and Alrabiah, Guruswami, and Li~\cite{AlrabiahGuruswamiLi2024} proved that \emph{generic} or \emph{randomly punctured} Reed-Solomon codes reach list-decoding capacity and satisfy the Generalized Singleton bound $\AGS = (Lk + n)/(L+1)$ for every list size~$L$.
 
-In cryptography and algebraic coding practice, however, one almost never evaluates on random points. Fast Fourier transforms demand structured evaluation domains, above all multiplicative subgroups $H_n = \langle \omega \rangle \subset \F_q^*$. On composite subgroups $H_n$ with a nontrivial divisor $d \mid n$, algebraic folding $x \mapsto x^d$ collapses codewords onto a smaller subgroup of order $n/d$ and creates large families of bad lines below the Johnson bound. This naturally points to the cleanest structured domain in algebra: a multiplicative subgroup $H_p \subset \F_q^*$ of \emph{prime} order~$p$. Because $H_p$ has no proper subgroups and Chebotarev's theorem (1926; see~\cite{Tao2005}) guarantees that every square minor of the $p \times p$ discrete Fourier matrix $(\zeta_p^{ij})$ is nonzero over~$\C$, prime-order subgroups are the prime suspect for deterministic, explicit beyond-Johnson Reed-Solomon codes.
+In cryptography and algebraic coding practice, however, one almost never evaluates on random points. Fast Fourier transforms demand structured evaluation domains, above all multiplicative subgroups $H_n = \langle \omega \rangle \subset \F_q^*$. On composite subgroups $H_n$ with a nontrivial divisor $d \mid n$, algebraic folding $x \mapsto x^d$ collapses codewords onto a smaller subgroup of order $n/d$ and creates large families of bad lines and bad balls below the Johnson bound. This naturally points to the cleanest structured domain in algebra: a multiplicative subgroup $H_p \subset \F_q^*$ of \emph{prime} order~$p$. Because $H_p$ has no proper subgroups and Chebotarev's theorem (1926; see~\cite{Tao2005}) guarantees that every square minor of the $p \times p$ discrete Fourier matrix $(\zeta_p^{ij})$ is nonzero over~$\C$, prime-order subgroups are the prime suspect for deterministic, explicit beyond-Johnson Reed-Solomon codes.
 
-This paper gives a complete, unified account of what actually happens on~$H_p$. Rather than a single yes-or-no verdict, prime-order subgroups exhibit a razor-sharp four-part structure summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}.
+This paper gives a unified, machine-verified account of what actually happens on~$H_p$. Rather than a single yes-or-no verdict, prime-order subgroups exhibit a razor-sharp four-part architecture summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}.
 
 \begin{figure}[t]
 \centering
@@ -154,7 +167,7 @@ This paper gives a complete, unified account of what actually happens on~$H_p$. 
   box/.style={
     rectangle, rounded corners=4pt, draw=#1, fill=#1!6,
     line width=0.8pt, align=left, inner sep=4.6pt,
-    font=\scriptsize\raggedright, text width=3.56cm, minimum height=3.02cm
+    font=\scriptsize\raggedright, text width=3.56cm, minimum height=3.52cm
   },
   arr/.style={-{Stealth[length=4.5pt]}, line width=0.85pt, color=slate}
 ]
@@ -170,44 +183,43 @@ This paper gives a complete, unified account of what actually happens on~$H_p$. 
   };
 
   \node[box=forest, right=of p1] (p2) {
-    {\scriptsize\bfseries\color{forest} II. Prime $L=2$ Rigidity}\\[0.35em]
-    $\bullet$ $z=1$ Transfer Law:\\
-    \hspace*{0.5em}$(1-\zeta_p)^v \mid \det S_{H_p}$\\[0.22em]
-    $\bullet$ Kummer Unit Rigidity:\\
-    \hspace*{0.5em}all $(a_0, k'{-}1, k'{-}1)$,\\
-    \hspace*{0.5em}all $\exc \ge k' - 4$\\[0.22em]
-    $\bullet$ Hermitian Reciprocity:\\
-    \hspace*{0.5em}$|\sigma(c)|=1$, uniform\\
-    \hspace*{0.5em}$Q_0 = 2^{k^2(p-1)/3}$
+    {\scriptsize\bfseries\color{forest} II. Galois-Pollard $L{=}2$}\\[0.35em]
+    $\bullet$ $z{=}1$ transfer, Kummer\\
+    \hspace*{0.5em}rigidity, uniform $Q_0$\\[0.22em]
+    $\bullet$ Real-circle $R_r : S^1{\to}\RP^1$\\
+    \hspace*{0.5em}+ Pollard in $\Z/p\Z$:\\
+    \hspace*{0.5em}$\exc \le \frac{22}{25}k' - 2$ ($c{=}0.88$)\\[0.22em]
+    $\bullet$ Beyond-$L{=}2$-MDS linear\\
+    \hspace*{0.5em}margin $> p/95$ ($\rho{=}1/3$)
   };
 
   \node[box=navy, right=of p2] (p3) {
-    {\scriptsize\bfseries\color{navy} III. Cosets \& Eulerian}\\[0.35em]
+    {\scriptsize\bfseries\color{navy} III. Cosets \& Units}\\[0.35em]
     $\bullet$ Dirichlet $L$-Exhaustion:\\
-    \hspace*{0.5em}$M_H^{\mathrm{cyc}} \mid U(x)$ ($\deg \le 9$)\\[0.22em]
-    $\bullet$ Exact Sporadic Primes:\\
-    \hspace*{0.5em}$31\,(+4), 41\,(+2), 43\,(+1)$,\\
+    \hspace*{0.5em}$31(+4), 41(+2), 43(+1)$,\\
     \hspace*{0.5em}global ceiling $\exc \le +4$\\[0.22em]
-    $\bullet$ Eulerian Congruence:\\
-    \hspace*{0.5em}$M_H \mid x A_{m-1}(x) \bmod p$
+    $\bullet$ Unit $M_H/x \in \Z[x]$,\\
+    \hspace*{0.5em}Half-Circle $M_H = x$,\\
+    \hspace*{0.5em}$m \in \{2,\dots,18\}$ closed\\[0.22em]
+    $\bullet$ Eulerian $M_H \mid x A_{m-1}$
   };
 
   \node[box=gold, right=of p3] (p4) {
-    {\scriptsize\bfseries\color{gold} IV. Frontier \& Lean~4}\\[0.35em]
+    {\scriptsize\bfseries\color{gold} IV. Barriers \& Lean~4}\\[0.35em]
     $\bullet$ $1.705\text{B}$ C99 audits:\\
     \hspace*{0.5em}$0$ non-coset $\exc \ge +1$\\[0.22em]
     $\bullet$ $11$ Beyond-Johnson\\
-    \hspace*{0.5em}plain RS codes on\\
-    \hspace*{0.5em}$H_{13}, H_{17}, H_{19}$\\[0.22em]
-    $\bullet$ Open: $\exc \le c k'$, $c{<}1/4$\\
-    \hspace*{0.5em}+ $5$ Lean~4.37.1 modules
+    \hspace*{0.5em}codes ($H_{13}, H_{17}, H_{19}$)\\[0.22em]
+    $\bullet$ $3$ barriers incl.\ $H_{199}$\\
+    \hspace*{0.5em}$\zdp = 38/198 < 1/3$\\[0.22em]
+    $\bullet$ $8$ Lean~4.37.1 ($75$ thms)
   };
 
   \draw[arr] (p1.east) to (p2.west);
   \draw[arr] (p2.east) to (p3.west);
   \draw[arr] (p3.east) to (p4.west);
 \end{tikzpicture}
-\caption{Architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. The results move from negative collapse and universal Order-$4$ obstructions (Panel~I), through unconditional algebraic rigidity and effective finite-field transfer for~$L=2$ (Panel~II), to exact cyclotomic-Eulerian classification over all primes (Panel~III), and finally to exhaustive beyond-Johnson certification, Lean~4 formalization, and the sharp open frontier (Panel~IV).}
+\caption{Architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. The results move from proximity-gap collapse and universal Order-$4$ obstructions (Panel~I), through unconditional algebraic rigidity and the Hermitian Galois-Pollard linear breach of Kummer's $c=1$ wall separating prime from composite RS codes (Panel~II), to cyclotomic-Eulerian classification, algebraic-unit integrality, and all-$m$ half-circle rigidity closing $m \in \{2, \dots, 18\}$ over all primes (Panel~III), and finally to exhaustive beyond-Johnson certification, three sharp metamathematical barriers, and eight standalone Lean~4.37.1 modules (Panel~IV).}
 \label{fig:architecture}
 \end{figure}
 
@@ -244,30 +256,43 @@ Because Order-$4$ MDS fails universally at $n \ge 7$, the natural flagship arena
 \[
   \exc := a_0 + a_1 + a_2 - 2k' \ge 3A - 2k - p.
 \]
-We prove three unconditional theorems covering every odd prime~$p$:
+We prove three foundational theorems covering every odd prime~$p$:
 \begin{enumerate}
   \item \textbf{Chebotarev-Sylvester $z=1$ Transfer (Theorem~\ref{thm:z1_transfer}):} Setting $z = 1 + t$ extracts the exact leading power $t^v$ ($v = d_0 d_1 + d_1 d_2 + d_2 d_0$ in the square case) times the integer exponent Sylvester determinant $\det S_\Z(E_0, E_1, E_2)$. Full column rank modulo~$p$ transfers to full rank over $\Q(\zeta_p)$, and $(1 - \zeta_p)^v \mid \det S_{H_p}$ in $\Z[\zeta_p]$.
   \item \textbf{Kummer Cyclotomic-Unit Rigidity (Theorem~\ref{thm:kummer}):} Using Kummer's multiplicative independence of real cyclotomic units $\{\sin(\pi a/p)/\sin(\pi/p)\}$, we resolve the entire infinite family $d_1 = d_2 = 1$ for every odd prime~$p$: $(2, k'-1, k'-1)$ is singular over $\Q(\zeta_p)$ if and only if $k'$ is odd and $(A_0, A_1, A_2)$ is dihedral, whereas $(a_0, k'-1, k'-1)$ with $a_0 \ge 3$ is \emph{never} singular. This settles all $k' \in \{3, 4\}$, all $k' = 5$ at $\exc \ge 1$, all $\exc \ge k' - 4$, and unconditional $(2, A)$-list decoding for $k \in \{4, 5\}$ across all odd primes~$p \ge 7$.
   \item \textbf{Hermitian Self-Reciprocity, Unit-Circle Root Rigidity, and Uniform $\F_q$ Transfer (Theorem~\ref{thm:hermitian}):} Every Sylvester kernel admits a canonical conjugate-linear involution~$\tau$. For every $(a_0, m, m+1)$ syzygy ($a_0 \ge 3$), the unique linear factor $q_1(x) = \lambda(x - c)$ has its root $c \in \Q(\zeta_p)$ strictly on the unit circle in \emph{every} Galois embedding ($|\sigma(c)| = 1$). Moreover, $\det S_{H_p}/(1-\zeta_p)^v \in \mu_p \cdot \Z[\zeta_p + \zeta_p^{-1}]$ is totally real up to a $p$-th root of unity, and every rectangular minor satisfies $q^2 \mid \Norm(\det S_{H_p, R}/(1-\zeta_p)^{v_R})$ whenever $S_{H_p}$ drops rank modulo a split prime $q \equiv 1 \pmod p$, even for non-symmetric row sets $R \neq R_{\mathrm{sym}}$. Combined with Cauchy-Schwarz, characteristic-$0$ $(2, A)$-list-decodability of $\RS[\Q(\zeta_p), H_p, k]$ transfers unconditionally to every prime field $\F_q$ ($q \equiv 1 \pmod p$) with $q > Q_0(p, k) := 2^{k^2(p-1)/3}$.
 \end{enumerate}
 
-\paragraph{3. Cyclotomic-Eulerian theory and exact sporadic classification over all primes (Sections~\ref{sec:cyclotomic} and~\ref{sec:eulerian}).}
-A natural early conjecture (supported by $1.3$~million exhaustive triples through $H_{13}$) held that all prime-$H_p$ Sylvester vanishings were dihedral, never occurred at even~$k'$, and never occurred at $\exc \ge +1$. We shatter all three claims via two distinct characteristic-$0$ families: Galois cosets of subgroups $H \le \F_p^*$, and non-dihedral short vanishing sums starting sharply at $p = 17$. For Galois cosets, we establish a complete unconditional classification across all primes in~$\N$:
+\paragraph{3. Unconditional breach of Kummer's $c = 1$ wall and linear separation of prime vs.\ composite RS codes (Section~\ref{sec:galois_pollard}).}
+Kummer rigidity achieves $\exc \le k' - 5$ (slope $c = 1$), which matches the $L = 2$ combinatorial MDS ceiling $A_{\mathrm{MDS}}^{(L=2)} = \min(k + n/3, (n+k)/2)$ attained by composite subgroups $H_{3m}$ at $\rho = 1/3$. By fusing Hermitian self-reciprocity simultaneously across all $p - 1$ Galois dilations $R_r = \sigma_r(R) : S^1 \to \RP^1$ with real-circle backtrack inequalities and Pollard's theorem (1974) in $\Z/p\Z$~\cite{Pollard1974}, we breach the $c = 1$ wall unconditionally for all odd primes~$p$ and separate prime subgroups from composite subgroups by an explicit linear margin:
 
-\begin{theorem}[Dirichlet $L$-Value Exhaustion and Exact Sporadic Classification; Theorems~\ref{thm:dirichlet_exhaustion} and~\ref{thm:sporadic}]
-\label{thm:intro_sporadic}
-Let $p > 3$ be prime, let $H \le \F_p^*$ be a subgroup of order $m \ge 2$ and index $e = (p-1)/m \ge 3$ with cosets $C_0, \dots, C_{e-1}$, and let $M_H(x) := \gcd_{j=1}^{e-1}(V_{C_j}(x) - V_{C_0}(x)) \in \Q[x]$. Let $M_H^{\mathrm{cyc}}(x)$ be the maximal divisor of $M_H(x)$ whose roots lie in $\{0\} \cup \mu_\infty$. Then unconditionally:
+\begin{theorem}[Hermitian Galois-Pollard Breach and Beyond-$L=2$-MDS Linear Separation; Theorems~\ref{thm:dense_breach} and~\ref{thm:linear_separation}]
+\label{thm:intro_galois_pollard}
+Let $p$ be any odd prime and let $A_0, A_1, A_2 \subset H_p$ be pairwise disjoint subsets ($a_j < k'$, $N = a_0 + a_1 + a_2$, $\exc = N - 2k' \ge 0$) admitting a nonzero characteristic-$0$ $L=2$ Sylvester syzygy over $\Q(\zeta_p)$. Then unconditionally:
 \begin{enumerate}
-  \item $M_H^{\mathrm{cyc}}(x)$ divides $U(x) := x(x+1)^2(x^2+1)(x^2-x+1)(x^2+x+1)$ ($\deg U = 9$), with exact bi-directional root multiplicities determined by membership of $-1, 2, -2, 3$ in~$H$.
-  \item Over all primes $p \in \N$ and $m \ge 2$ with $3m + 1 \le p$, the coset excess $\exc(p,m) = 2\deg M_H^{\mathrm{cyc}} - m$ is strictly positive if and only if
+  \item $(4N - 3p)_+^2 \le 24(p - 1)(3k' - 3 - N) + 9$. In particular, at full density $N = p$ ($p \ge 11$), $25\exc + 50 \le 22 k'$ ($\exc \le 0.88 k' - 2$), strictly breaching Kummer's $c = 1$ slope across all primes~$p$.
+  \item For every prime~$p \ge 59$, every rate $\rho = k/p \in \bigl(\frac{1}{4}, \frac{4 - \sqrt{3}}{6}\bigr) \approx (0.25, 0.37799)$, and every prime field $\F_q$ ($q \equiv 1 \pmod p$, $q > 2^{k^2(p-1)/3}$), $\RS[\F_q, H_p, k]$ is unconditionally $(2, A)$-list-decodable at
   \[
-    (p, m) \in \{(31, 10),\; (41, 8),\; (43, 7)\},
+    A = \left\lceil \left(\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4}\right) p \right\rceil,
   \]
-  achieving $\exc = +4, +2, +1$ respectively. In particular, $\exc(p,m) \le +4$ holds globally across all primes, while $(43, 14)$, $(61, 10)$, and $(127, 14)$ are the unique boundary $\exc = 0$ twins ($m \ge 3$).
+  strictly beating the exact $L = 2$ combinatorial MDS limit $\min(k + p/3, (p+k)/2)$ by a positive linear margin. At $\rho = 1/3$, this separates every prime subgroup~$H_p$ from composite subgroups~$H_{3m}$ by $\frac{4 - \sqrt{15}}{12} p > p/95$ (certified in \texttt{Lean6} for all $p \ge 500$, $285 A \ge 187 p$, and all triple overlaps $s \ge 0$).
 \end{enumerate}
 \end{theorem}
 
-On $H_{31}$ with $k = 14$ ($c = 1$), the sporadic $\exc = +4$ coset obstruction produces three distinct codewords at $A = 21 = \lceil \AGS \rceil + 1 > 20.83 = \sqrt{14 \cdot 31}$, crossing even the Johnson bound! On $H_{43}$ ($m = 7, k' = 10$), the coset obstruction is simultaneously non-dihedral, even-$k'$, and $\exc = +1$. Remarkably, the uniformizer reduction of these same coset differences connects directly to classical combinatorics:
+\paragraph{4. Cyclotomic-Eulerian theory, algebraic-unit integrality, half-circle rigidity, and all-primes closure for $m \in \{2, \dots, 18\}$ (Sections~\ref{sec:cyclotomic} and~\ref{sec:eulerian}).}
+Two distinct characteristic-$0$ families break the naive expectation that all prime-$H_p$ vanishings are dihedral: Galois cosets of subgroups $H \le \F_p^*$, and non-dihedral short vanishing sums turning on sharply at $p = 17$. For Galois cosets $C_0, \dots, C_{e-1}$ of $H \le \F_p^*$ ($|H| = m \ge 2$, $e = (p-1)/m \ge 3$), let $M_H(x) := \gcd_{j=1}^{e-1}(V_{C_j}(x) - V_{C_0}(x)) \in \Q[x]$. We classify both its cyclotomic and non-cyclotomic structure unconditionally:
+
+\begin{theorem}[Cyclotomic Exhaustion, Unit Integrality, Half-Circle Rigidity, and $m \in \{2,\dots,18\}$ Closure; Thms.~\ref{thm:dirichlet_exhaustion}, \ref{thm:sporadic}, \ref{thm:unit_integrality}, \ref{thm:half_circle}]
+\label{thm:intro_sporadic}
+Let $p > 3$ be prime, let $H \le \F_p^*$ be a subgroup of order $m \ge 2$ and index $e = (p-1)/m \ge 3$, and let $U(x) := x(x+1)^2(x^2+1)(x^2-x+1)(x^2+x+1)$ ($\deg U = 9$). Then unconditionally:
+\begin{enumerate}
+  \item \textbf{Dirichlet $L$-value exhaustion and sporadic primes:} The cyclotomic part $M_H^{\mathrm{cyc}}(x)$ divides $U(x)$ with exact bi-directional multiplicities governed by $-1, 2, -2, 3 \in H$. Across all primes $p \in \N$, the coset excess $\exc(p,m) = 2\deg M_H^{\mathrm{cyc}} - m$ is strictly positive if and only if $(p, m) \in \{(31, 10), (41, 8), (43, 7)\}$ ($\exc = +4, +2, +1$), giving global coset ceiling $\exc \le +4$ and unique boundary $\exc = 0$ twins $(43, 14)$, $(61, 10)$, $(127, 14)$ ($m \ge 3$).
+  \item \textbf{Monic algebraic-unit integrality:} $M_H(x)/x \in \Z[x]$ is monic with constant term $\pm 1$. Every nonzero root of $M_H(x)$ is an algebraic unit; hence by Kronecker's theorem~\cite{Kronecker1857}, no non-cyclotomic factor of $M_H(x)$ can have all conjugates on~$S^1$.
+  \item \textbf{All-$m$ Half-Circle Rigidity and complete $m \in \{2, \dots, 18\}$ closure:} For every $m \ge 2$, there is an explicit threshold $B(m)$ such that $M_H(x) = x$ identically for every prime $p \equiv 1 \pmod m$ with $p > B(m)$. Combining pure-algebraic elimination ($m \in \{2, \dots, 6\}$) with exact \texttt{\_\_int128} Bareiss norm enumeration and exact $\Z[x]$ GCD certification proves that for \emph{every} $m \in \{2, 3, \dots, 18\}$ (all orders where $2\deg U - m \ge 0$) and \emph{every} prime $p \in \N$, $M_H(x)$ has zero non-cyclotomic roots, and there are \emph{exactly $24$} nontrivial $(m, p)$ pairs with $M_H(x) \neq x$ in all of~$\N$, every one dividing $U(x)$.
+\end{enumerate}
+\end{theorem}
+
+On $H_{31}$ with $k = 14$ ($c = 1$), the sporadic $\exc = +4$ coset obstruction produces three distinct codewords at $A = 21 = \lceil \AGS \rceil + 1 > 20.83 = \sqrt{14 \cdot 31}$, crossing even the Johnson bound! On $H_{43}$ ($m = 7, k' = 10$), the coset obstruction is simultaneously non-dihedral, even-$k'$, and $\exc = +1$. Remarkably, the uniformizer reduction of these same coset differences connects directly to Eulerian combinatorics:
 
 \begin{theorem}[Eulerian Congruence Theorem; Theorem~\ref{thm:eulerian}]
 \label{thm:intro_eulerian}
@@ -278,15 +303,15 @@ For every odd prime~$p$ and every subgroup $H \le \F_p^*$ of order $1 < m < p - 
 where $A_{m-1}(x)$ is the $(m-1)$-th Eulerian polynomial. Consequently, the reduction $M_H(x) \bmod p$ always divides $x A_{m-1}(x) \bmod p$.
 \end{theorem}
 
-\paragraph{4. Large-scale falsification, $11$ beyond-Johnson RS codes, Lean~4 formalization, and exact open frontier (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
-Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct-$H_p$ configurations (plus all single cosets up to $p \le 250$ and disjoint coset unions up to $p \le 151$), we found \emph{zero} non-coset instances of $\exc \ge +1$, \emph{zero} instances of $\exc \ge +5$, and \emph{zero} positive-excess instances for any prime $p \notin \{31, 41, 43\}$. Combining Kummer rigidity with complete exhaustive $\exc = +1$ verification of $H_5, H_7, H_{11}, H_{13}, H_{17}, H_{19}$ certifies \textbf{$11$ unconditional beyond-Johnson plain Reed-Solomon codes} on $H_{13}$ ($k=5,8$), $H_{17}$ ($k=6,9,10,12$), and $H_{19}$ ($k=8,9,11,12,14$) over explicit prime fields $q > Q_0(p,k)$. Finally, we prove that beating $\AJ$ asymptotically for large~$p$ requires $\exc \le c k'$ with $c < 1/4$, show via Blaschke-Cayley maps on~$S^1$ and subgroup polynomials in $\F_p[u]$ why neither circle geometry nor $z=1$ reduction alone can cross $c < 1/4$, and ship five standalone zero-import Lean~4.37.1 files ($44$ named theorems, zero \texttt{sorry}, zero \texttt{native\_decide}) verifying the core algebraic, combinatorial, classification, and characteristic-$0$ certificates.
+\paragraph{5. Large-scale falsification, $11$ beyond-Johnson RS codes, three sharp barriers, and Lean~4 formalization (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
+Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct-$H_p$ configurations (plus all single cosets up to $p \le 250$ and disjoint coset unions up to $p \le 151$), we found \emph{zero} non-coset instances of $\exc \ge +1$, \emph{zero} instances of $\exc \ge +5$, and \emph{zero} positive-excess instances for any prime $p \notin \{31, 41, 43\}$. Combining Kummer rigidity with complete exhaustive $\exc = +1$ verification of $H_5, H_7, H_{11}, H_{13}, H_{17}, H_{19}$ certifies \textbf{$11$ unconditional beyond-Johnson plain Reed-Solomon codes} on $H_{13}$ ($k=5,8$), $H_{17}$ ($k=6,9,10,12$), and $H_{19}$ ($k=8,9,11,12,14$) over explicit prime fields $q > Q_0(p,k)$. Finally, we prove that beating $\AJ$ asymptotically for large~$p$ requires $\exc \le c k'$ with $c < 1/4$, establish three sharp metamathematical barriers (Blaschke-Cayley maps on~$S^1$, subgroup polynomials in $\F_p[u]$, and the exact $H_{199}$ cubic-coset real-circle ceiling $\zdp(rS) = 38$ across all $198$ Galois dilations, forcing $c \ge 61/118 \approx 0.517$ for purely topological $\zdp$ bounds), and ship eight standalone zero-import Lean~4.37.1 files ($75$ named theorems and kernel \texttt{rfl} certificates, zero \texttt{sorry}, zero \texttt{native\_decide}).
 
 \begin{table}[t]
 \centering
-\caption{Roadmap of main theorems and verification artifacts across the manuscript.}
+\caption{Roadmap of main theorems and verification artifacts across Version~2.0 of the manuscript.}
 \label{tab:roadmap}
 \small
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.14}
 \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c l@{}}
 \toprule
 \textcolor{navy}{\textbf{Result}} & \textcolor{navy}{\textbf{Headline Statement}} & \textcolor{navy}{\textbf{Scope}} & \textcolor{navy}{\textbf{Verification}} \\
@@ -297,10 +322,13 @@ Thm.~\ref{thm:ceva} & Universal Ceva identity in $R[w]$ refuting Order-$4$ MDS &
 Thm.~\ref{thm:z1_transfer} & Chebotarev-Sylvester $z=1$ transfer law \& $(1-\zeta_p)^v \mid \det S$ & All prime $p$ & Analytic + Py + \texttt{Lean2} \\
 Thm.~\ref{thm:kummer} & Kummer cyclotomic-unit rigidity for all $(a_0, k'{-}1, k'{-}1)$ & All odd $p$ & Analytic + C99 + \texttt{Lean2} \\
 Thm.~\ref{thm:hermitian} & Hermitian reciprocity, $|\sigma(c)|=1$, uniform $Q_0 = 2^{k^2(p-1)/3}$ & All odd $p$ & Analytic + Py + \texttt{Lean2} \\
-Thm.~\ref{thm:dirichlet_exhaustion} & Dirichlet $L$-value exhaustion: $M_H^{\mathrm{cyc}}(x) \mid U(x)$ (exact mult.) & All $p > 3$ & Analytic + $p \le 2000$ scan \\
-Thm.~\ref{thm:sporadic} & Exact sporadic primes $\{31,41,43\}$ \& global ceiling $\exc \le 4$ & All $p \in \N$ & Analytic + \texttt{Lean3} + \texttt{Lean4} \\
+Thms.~\ref{thm:hermitian_galois}, \ref{thm:real_circle_bounds} & Simultaneous real-circle $R_r : S^1{\to}\RP^1$, $\Bsimp \le 2\zdp$, IVT bridges & All odd $p$ & Analytic + Py + \texttt{Lean7} \\
+Thms.~\ref{thm:pollard_fp}, \ref{thm:dense_breach} & Pollard in $\Z/p\Z$ + Galois averaging: $\exc \le \frac{22}{25}k'{-}2$ ($c{=}0.88$) & All odd $p$ & Analytic + Py + \texttt{Lean6} \\
+Thm.~\ref{thm:linear_separation} & Prime vs.\ composite beyond-$L{=}2$-MDS linear margin ($>p/95$) & $\rho \in (\frac{1}{4}, \frac{4-\sqrt{3}}{6})$ & Analytic + Py + \texttt{Lean6} \\
+Thms.~\ref{thm:dirichlet_exhaustion}, \ref{thm:sporadic} & Dirichlet $L$-exhaustion, sporadic $\{31,41,43\}$, ceiling $\exc \le 4$ & All $p \in \N$ & Analytic + \texttt{Lean3}, \texttt{Lean4} \\
+Thms.~\ref{thm:unit_integrality}, \ref{thm:half_circle} & Monic unit $M_H/x$, Half-Circle Rigidity, $m \in \{2,\dots,18\}$ closed & All $p \in \N$ & C99 + Py + \texttt{Lean8} \\
 Thm.~\ref{thm:eulerian} & Eulerian congruence $(V_{C_j}-V_{C_0})/(\zeta_p-1)^m \propto x A_{m-1}(x)$ & All odd $p$ & Analytic + Py + \texttt{Lean4} \\
-Thm.~\ref{thm:11codes} & $11$ beyond-Johnson plain RS codes ($H_{13}, H_{17}, H_{19}$) & Explicit $\F_q$ & $1.705\text{B}$ C99 + Py \\
+Thms.~\ref{thm:11codes}, \ref{thm:three_barriers} & $11$ beyond-Johnson RS codes + $3$ sharp barriers ($H_{199}$ ceiling) & Explicit $\F_q$ & $1.705\text{B}$ C99 + \texttt{Lean7} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -325,9 +353,10 @@ The \emph{correlated agreement} $\Acorr(u, v)$ is the largest integer $t$ for wh
 \end{definition}
 
 \begin{definition}[List decoding, Generalized Singleton, and Order-$(L+1)$ MDS]
-A code $\RS[\F, D, k]$ is $(L, A)$-\emph{list-decodable} if each word $y \in \F^D$ agrees on at least~$A$ coordinates with at most~$L$ codewords $f \in \RS[\F, D, k]$. Three classical agreement benchmarks govern this property:
+A code $\RS[\F, D, k]$ is $(L, A)$-\emph{list-decodable} if each word $y \in \F^D$ agrees on at least~$A$ coordinates with at most~$L$ codewords $f \in \RS[\F, D, k]$. Four agreement benchmarks govern this property:
 \begin{itemize}
   \item \emph{Unique decoding:} $A > (k + n - 1)/2$ ($L = 1$).
+  \item \emph{$L = 2$ combinatorial MDS limit:} Using only pairwise intersections $|I_i \cap I_j| \le k - 1$ for an $[n, k]$ MDS code forces $(2, A)$-list-decodability only for $A > \min(k + n/3 - 1, (n + k - 1)/2)$ (asymptotically $\AMDS^{(L=2)}/n = \min(\rho + 1/3, (1 + \rho)/2)$).
   \item \emph{Johnson bound:} $A > \AJ := \sqrt{kn}$ guarantees list size $L \le \mathrm{poly}(n)$ for every domain~$D$.
   \item \emph{Generalized Singleton bound:} Shangguan and Tamo~\cite{ShangguanTamo2020} proved that the sharp combinatorial agreement threshold for list size~$L$ on an $[n, k]$ MDS code is
   \[
@@ -343,13 +372,13 @@ For $L = 2$ (Order-$3$ MDS), the Johnson bound $\sqrt{\rho}$ lies strictly above
 \]
 We now make the $L = 2$ Sylvester reduction explicit. Suppose three pairwise distinct codewords $f_0, f_1, f_2 \in \RS[\F, H_p, k]$ agree with a single received word $y \in \F^{H_p}$ on subsets $I_0, I_1, I_2 \subseteq H_p$ of size $|I_j| \ge A$. Set
 \[
-  C := I_0 \cap I_1 \cap I_2, \quad c := |C| < k, \quad k' := k - c,
+  C := I_0 \cap I_1 \cap I_2, \quad s := |C| < k, \quad k' := k - s,
 \]
 and define the three pairwise disjoint pairwise-agreement sets outside~$C$:
 \[
   A_0 := (I_1 \cap I_2) \setminus C, \qquad A_1 := (I_2 \cap I_0) \setminus C, \qquad A_2 := (I_0 \cap I_1) \setminus C.
 \]
-Write $a_j := |A_j|$. Because $f_i \neq f_j$ has degree $< k$ and vanishes on $C \cup A_\ell$ ($\{i, j, \ell\} = \{0, 1, 2\}$), we have $a_j \le k' - 1$, hence $d_j := k' - a_j \ge 1$. Write $V_T(x) := \prod_{a \in T} (x - a)$ for the monic vanishing polynomial of any subset $T \subseteq H_p$. Then
+Write $a_j := |A_j|$ and $N := a_0 + a_1 + a_2 \le p - s \le p$. Because $f_i \neq f_j$ has degree $< k$ and vanishes on $C \cup A_\ell$ ($\{i, j, \ell\} = \{0, 1, 2\}$), we have $a_j \le k' - 1$, hence $d_j := k' - a_j \ge 1$. Write $V_T(x) := \prod_{a \in T} (x - a)$ for the monic vanishing polynomial of any subset $T \subseteq H_p$. Then
 \[
   f_1 - f_2 = V_C V_{A_0} q_0, \qquad f_2 - f_0 = V_C V_{A_1} q_1, \qquad f_0 - f_1 = V_C V_{A_2} q_2
 \]
@@ -358,7 +387,7 @@ for nonzero polynomials $q_j \in \F[x]$ with $\deg q_j < d_j = k' - a_j$. Summin
 \label{eq:syzygy}
   V_{A_0}(x) q_0(x) + V_{A_1}(x) q_1(x) + V_{A_2}(x) q_2(x) = 0, \qquad \deg q_j < d_j = k' - a_j.
 \end{equation}
-Writing the coefficients of $q_0, q_1, q_2$ as a vector in $\F^{d_0 + d_1 + d_2}$, Eq.~\eqref{eq:syzygy} is equivalent to a nonzero kernel vector of the $k' \times (d_0 + d_1 + d_2)$ \emph{Sylvester polynomial matrix} $S_{H_p}(A_0, A_1, A_2)$, whose columns are the shifts $x^s V_{A_j}(x)$ for $0 \le s < d_j$, $j \in \{0, 1, 2\}$.
+Writing the coefficients of $q_0, q_1, q_2$ as a vector in $\F^{d_0 + d_1 + d_2}$, Eq.~\eqref{eq:syzygy} is equivalent to a nonzero kernel vector of the $k' \times (d_0 + d_1 + d_2)$ \emph{Sylvester polynomial matrix} $S_{H_p}(A_0, A_1, A_2)$, whose columns are the shifts $x^r V_{A_j}(x)$ for $0 \le r < d_j$, $j \in \{0, 1, 2\}$.
 
 \begin{definition}[Sylvester excess]
 \label{def:excess}
@@ -372,9 +401,9 @@ When $\exc \ge 0$, the matrix $S_{H_p}(A_0, A_1, A_2)$ is square ($\exc = 0$) or
 
 \begin{lemma}[Exact excess-agreement coupling and rational-function formulation]
 \label{lem:exc_coupling}
-Suppose three distinct codewords in $\RS[\F, H_p, k]$ agree with $y \in \F^{H_p}$ on sets $I_0, I_1, I_2$ of size at least~$A$. Then the reduced triple $(A_0, A_1, A_2)$ satisfies
+Suppose three distinct codewords in $\RS[\F, H_p, k]$ agree with $y \in \F^{H_p}$ on sets $I_0, I_1, I_2$ of size at least~$A$, with triple overlap $s = |I_0 \cap I_1 \cap I_2|$ and $k' = k - s$. Then the reduced triple $(A_0, A_1, A_2)$ of total size $N = a_0 + a_1 + a_2$ satisfies
 \[
-  \exc(k'; a_0, a_1, a_2) \ge 3A - 2k - p.
+  N \ge 3A - p - 2s, \qquad \exc(k'; a_0, a_1, a_2) \ge 3A - 2k - p.
 \]
 Equivalently, setting $F_j := V_{A_j} q_j$ and $R(x) := -F_0(x)/F_1(x)$ (a nonconstant rational function of degree $D \le k' - 1$), a syzygy~\eqref{eq:syzygy} with excess~$\exc$ exists if and only if
 \[
@@ -382,11 +411,11 @@ Equivalently, setting $F_j := V_{A_j} q_j$ and $R(x) := -F_0(x)/F_1(x)$ (a nonco
 \]
 \end{lemma}
 \begin{proof}
-Let $s_1$ be the number of coordinates in $H_p$ covered by exactly one of $I_0, I_1, I_2$. Counting coordinate multiplicities gives $|I_0| + |I_1| + |I_2| = 3c + 2(a_0 + a_1 + a_2) + s_1$, while $|I_0 \cup I_1 \cup I_2| = c + a_0 + a_1 + a_2 + s_1 \le p$. Subtracting gives
+Let $s_1$ be the number of coordinates in $H_p$ covered by exactly one of $I_0, I_1, I_2$. Counting coordinate multiplicities gives $|I_0| + |I_1| + |I_2| = 3s + 2N + s_1$, while $|I_0 \cup I_1 \cup I_2| = s + N + s_1 \le p$. Subtracting gives
 \[
-  3A \le |I_0| + |I_1| + |I_2| \le p + 2c + a_0 + a_1 + a_2 = p + 2c + 2(k - c) + \exc = p + 2k + \exc,
+  3A - p \le (3s + 2N + s_1) - (s + N + s_1) = 2s + N,
 \]
-where $2c$ cancels identically. For the rational-function form, $F_0 + F_1 + F_2 = 0$ implies $R(x) = 0$ on $A_0$, $R(x) = \infty$ on $A_1$, and $R(x) = 1$ on $A_2$ (after cancelling any common factor of $F_0, F_1, F_2$, which cannot vanish on $A_0 \cup A_1 \cup A_2$ since the sets are pairwise disjoint).
+whence $N \ge 3A - p - 2s$ and $\exc = N - 2(k - s) \ge 3A - 2k - p$, with $2s$ cancelling identically. For the rational-function form of an original $3$-codeword RS collision, $F_0 + F_1 + F_2 = 0$; for every $a \in A_0 = (I_1 \cap I_2) \setminus C$, we have $f_1(a) = f_2(a) = y(a) \neq f_0(a)$, so $F_1(a) = (f_2(a) - f_0(a))/V_C(a) \neq 0$ and $F_2(a) \neq 0$ (and symmetrically on $A_1, A_2$). Hence $\gcd(F_0, F_1, F_2)$ cannot vanish on $A_0 \cup A_1 \cup A_2$, so $R = -F_0/F_1$ maps $A_0 \to 0$, $A_1 \to \infty$, and $A_2 \to 1$. (For an abstract Sylvester syzygy~\eqref{eq:syzygy} where $G = \gcd(F_0, F_1, F_2)$ of degree~$g$ may vanish on $m \le g$ points of $A_0 \cup A_1 \cup A_2$, cancelling $G$ reduces the degree to $D \le k' - 1 - g$ and still gives $|R^{-1}(\{0, 1, \infty\}) \cap H_p| \ge N - m \ge 2D + 2 + \exc + (2g - m) \ge 2D + 2 + \exc$.)
 \end{proof}
 
 \begin{remark}[Single-word $L=2$ list decoding versus line proximity gaps]
@@ -450,7 +479,7 @@ for every $x \in T$ (formalized with zero axioms in \texttt{Lean5\_ZeroSumSteine
 
 \begin{table}[t]
 \centering
-\caption{Field-coverage phase transition and $100.000\%$ full-field saturation on prime~$H_p$ and composite~$H_n$ (\texttt{strike4}, \texttt{strike6}, verified with $0$ violations). Here $N_T$ is the number of characteristic-$0$ algebraic hits and $\lambda := N_T / q$.}
+\caption{Field-coverage phase transition and $100.000\%$ full-field saturation on prime~$H_p$ and composite~$H_n$ (verified with $0$ violations). Here $N_T$ is the number of characteristic-$0$ algebraic hits and $\lambda := N_T / q$.}
 \label{tab:saturation}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -506,7 +535,7 @@ Let $(u, v)$ be any line on~$H_n$ with $\Acorr(u, v) \le k$ and agreement sets $
 
 \begin{table}[t]
 \centering
-\caption{Gram spectrum, $L^3$ moment, and adversarial versus generic-scalar Line-RIM nullity across line families (\texttt{strike3}, \texttt{strike6}). Only \emph{ev$+1$} dihedral drops Line-RIM rank geometrically.}
+\caption{Gram spectrum, $L^3$ moment, and adversarial versus generic-scalar Line-RIM nullity across line families. Only \emph{ev$+1$} dihedral drops Line-RIM rank geometrically.}
 \label{tab:linerim}
 \footnotesize
 \setlength{\tabcolsep}{3.3pt}
@@ -566,7 +595,7 @@ The first two vanish trivially by substituting $c_{01}, c_{02}, c_{03}$, and the
 
 Two further prime-$H_p$ obstructions reinforce the Order-$(L+1)$ MDS wall for $L \ge 3$:
 \begin{itemize}
-  \item \textbf{Dihedral strict Generalized Singleton violations ($L \ge 3$):} Lifting from the dihedral quotient $t = x + x^{-1}$ yields explicit pairwise distinct codewords strictly exceeding $\AGS = (Lk+p)/(L+1)$ by an additive shift $< 1$: on $H_{17}, k = 6, L = 3$ we obtain $4$ words at $A = 9 > 8.75$; on $H_{19}, k = 5, L = 4$, $5$ words at $A = 8 > 7.80$; and on $H_{23}, k = 7, L = 5$, $6$ words at $A = 10 > 9.67$ (all verified with $0$ violations in \texttt{strike2\_deep\_prime\_rigidity}).
+  \item \textbf{Dihedral strict Generalized Singleton violations ($L \ge 3$):} Lifting from the dihedral quotient $t = x + x^{-1}$ yields explicit pairwise distinct codewords strictly exceeding $\AGS = (Lk+p)/(L+1)$ by an additive shift $< 1$: on $H_{17}, k = 6, L = 3$ we obtain $4$ words at $A = 9 > 8.75$; on $H_{19}, k = 5, L = 4$, $5$ words at $A = 8 > 7.80$; and on $H_{23}, k = 7, L = 5$, $6$ words at $A = 10 > 9.67$.
   \item \textbf{Non-dihedral Galois $3$-orbit obstruction ($L = 3$):} If $A_0, \dots, A_d \subset H_p$ are $d+1$ disjoint $d$-subsets with common element product $\gamma = \prod_{a \in A_j} a$, then every $V_{A_j}(x)$ lies in the $d$-dimensional space spanned by $x^d + (-1)^d\gamma$ and $x, x^2, \dots, x^{d-1}$, forcing a nontrivial linear syzygy $\sum c_j V_{A_j} = 0$. On $H_{13}$, the four Galois $3$-orbits $\{1,3,9\}, \{2,5,6\}, \{4,10,12\}, \{7,8,11\}$ give a non-dihedral $L = 3$ collision at $k = 5, A = 7 = \AGS$ over $\Q(\zeta_{13})$.
 \end{itemize}
 
@@ -575,7 +604,7 @@ Two further prime-$H_p$ obstructions reinforce the Order-$(L+1)$ MDS wall for $L
 \label{sec:positive}
 %=============================================================================
 
-With Order-$4$ MDS universally obstructed by Theorem~\ref{thm:ceva}, we focus on $L = 2$ list decoding (Order-$3$ MDS) on prime-order subgroups $H_p = \langle \zeta_p \rangle \subset \C^*$ and their reductions to prime fields $\F_q$ ($q \equiv 1 \pmod p$). This section establishes three general positive theorems valid for every odd prime~$p$.
+With Order-$4$ MDS universally obstructed by Theorem~\ref{thm:ceva}, we focus on $L = 2$ list decoding (Order-$3$ MDS) on prime-order subgroups $H_p = \langle \zeta_p \rangle \subset \C^*$ and their reductions to prime fields $\F_q$ ($q \equiv 1 \pmod p$). This section establishes three foundational positive theorems valid for every odd prime~$p$.
 
 \subsection{Chebotarev-Sylvester \texorpdfstring{$z = 1$}{z = 1} Transfer Theorem}
 
@@ -675,7 +704,7 @@ This single symmetry unlocks four simultaneous consequences: an involution on ev
 \label{thm:hermitian}
 Let $p$ be an odd prime and $A_0, A_1, A_2 \subset H_p$ pairwise disjoint with $a_j = |A_j| < k'$, $d_j = k' - a_j \ge 1$, $P_j = \prod_{a \in A_j} a = \zeta_p^{s_j}$, and $\exc = a_0 + a_1 + a_2 - 2k' \ge 0$.
 \begin{enumerate}
-  \item \textbf{Canonical conjugate-linear involution:} The map $\tau(q_0, q_1, q_2) := (\tilde{q}_0, \tilde{q}_1, \tilde{q}_2)$ defined by $\tilde{q}_j(x) := (-1)^{a_j} P_j^{-1} x^{d_j - 1} \overline{q_j}(x^{-1})$ is a conjugate-linear involution ($\tau^2 = \mathrm{id}$) on $\ker S_{H_p}$. Every nontrivial kernel contains a nonzero $\tau$-invariant syzygy.
+  \item \textbf{Canonical conjugate-linear involution:} The map $\tau(q_0, q_1, q_2) := (\tilde{q}_0, \tilde{q}_1, \tilde{q}_2)$ defined by $\tilde{q}_j(x) := (-1)^{a_j} P_j^{-1} x^{d_j - 1} \overline{q_j}(x^{-1})$ is a conjugate-linear involution ($\tau^2 = \mathrm{id}$) on $\ker S_{H_p}$ over $\Q(\zeta_p)$. Writing $\beta := \zeta_p - \zeta_p^{-1} \in \Q(\zeta_p)$ ($\bar{\beta} = -\beta$), for any nonzero $v \in \ker S_{H_p}$, at least one of $v + \tau(v)$ and $\beta(v - \tau(v))$ is a nonzero $\tau$-invariant syzygy defined over $\Q(\zeta_p)$.
   \item \textbf{Unit-circle root rigidity for $(a_0, m, m+1)$:} Whenever $d_1 = 2$, $d_2 = 1$ (so $a_0 \ge 3$), every nontrivial Sylvester kernel is $1$-dimensional, and its unique linear factor $q_1(x) = \lambda(x - c)$ has root $c \in \Q(\zeta_p)$ satisfying $c \bar{c} = 1$, hence $|\sigma(c)| = 1$ in every Galois embedding $\sigma \in \Gal(\Q(\zeta_p)/\Q)$.
   \item \textbf{Real-subfield factorization and rectangular conjugate-pair divisibility:}
   In the square case ($\exc = 0$, $v = d_0 d_1 + d_1 d_2 + d_2 d_0$),
@@ -699,7 +728,7 @@ Let $p$ be an odd prime and $A_0, A_1, A_2 \subset H_p$ pairwise disjoint with $
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-(1) Applying $f(x) \mapsto x^{k'-1}\overline{f}(x^{-1})$ to~\eqref{eq:syzygy} and substituting~\eqref{eq:V_recip} yields $\sum_{j=0}^2 V_{A_j}(x)\tilde{q}_j(x) = 0$. Since $\overline{P_j^{-1}} = P_j$, applying $\tau$ twice restores $(-1)^{2a_j} P_j^{-1} P_j q_j = q_j$. For any nonzero $q \in \ker S_{H_p}$, both $q + \tau(q)$ and $(\zeta_p - \zeta_p^{-1})(q - \tau(q))$ are fixed by $\tau$, and not both vanish.
+(1) Applying $f(x) \mapsto x^{k'-1}\overline{f}(x^{-1})$ to~\eqref{eq:syzygy} and substituting~\eqref{eq:V_recip} yields $\sum_{j=0}^2 V_{A_j}(x)\tilde{q}_j(x) = 0$. Since $\overline{P_j^{-1}} = P_j$, applying $\tau$ twice restores $(-1)^{2a_j} P_j^{-1} P_j q_j = q_j$. Because $\beta := \zeta_p - \zeta_p^{-1} \in \Q(\zeta_p)$ satisfies $\bar{\beta} = -\beta \neq 0$, both $w_1 := v + \tau(v)$ and $w_2 := \beta(v - \tau(v))$ lie in $\ker S_{H_p}$ over $\Q(\zeta_p)$ and satisfy $\tau(w_1) = w_1$ and $\tau(w_2) = (-\beta)(\tau(v) - v) = w_2$; since $v = \frac{1}{2}(w_1 + \beta^{-1} w_2)$, not both vanish.
 
 (2) If $\dim \ker S_{H_p} \ge 2$, a nontrivial linear combination cancels the scalar $q_2$, giving $V_{A_0} q_0 + V_{A_1} q_1 = 0$ with $\deg q_1 \le 1$. Since $A_0 \cap A_1 = \emptyset$ and $a_0 \ge 3 > \deg q_1$, this forces $q_1 = 0$ and $q_0 = 0$, contradiction. Thus $\dim \ker S_{H_p} = 1$, and its generator may be chosen $\tau$-invariant. Writing $q_1(x) = \lambda x + \mu$, invariance $\tilde{q}_1 = q_1$ reads $(-1)^{a_1} P_1^{-1}(\bar{\mu} x + \bar{\lambda}) = \lambda x + \mu$, forcing $\lambda, \mu \neq 0$ and $c = -\mu/\lambda$ to satisfy
 \[
@@ -722,15 +751,364 @@ Taking the norm over all $p - 1$ embeddings and using $q^2 \mid \Norm(D_R)$ give
 
 \begin{remark}[Extension fields and sharp bad-prime witnesses]
 \label{rem:ext_fields}
-For a general prime-power extension field $\F_{r^f}$ containing $H_p$ ($r \neq p$ prime, $f = \ord_p(r)$), $\overline{\mathfrak{r}} \neq \mathfrak{r}$ holds whenever $f$ is odd (preserving the square-root threshold $r^f > Q_0(p,k)$), whereas for even~$f$ we have $\overline{\mathfrak{r}} = \mathfrak{r}$ and the bound becomes $r^f > Q_0(p,k)^2$. Exact norm audits in \texttt{verify\_wave131\_exact.py} confirm the square-root savings sharply: on $H_7$ $(2,2,2)$ ($14$ non-dihedral orbits), every reduced norm is a perfect square with $\max N^+ = 8$, leaving \emph{zero} split bad primes $q \equiv 1 \pmod 7$; on $H_{11}$ $(2,2,2)$ ($372$ orbits), every reduced norm is a perfect square with sharp bad-prime witness $\{0,1\} \mid \{2,4\} \mid \{5,10\}$ having exact $\Norm(\det S) = 11^4 \cdot 67^2$ and vanishing identically modulo $q = 67$.
+For a general prime-power extension field $\F_{r^f}$ containing $H_p$ ($r \neq p$ prime, $f = \ord_p(r)$), $\overline{\mathfrak{r}} \neq \mathfrak{r}$ holds whenever $f$ is odd (preserving the square-root threshold $r^f > Q_0(p,k)$), whereas for even~$f$ we have $\overline{\mathfrak{r}} = \mathfrak{r}$ and the bound becomes $r^f > Q_0(p,k)^2$. Exact norm audits confirm the square-root savings sharply: on $H_7$ $(2,2,2)$ ($14$ non-dihedral orbits), every reduced norm is a perfect square with $\max N^+ = 8$, leaving \emph{zero} split bad primes $q \equiv 1 \pmod 7$; on $H_{11}$ $(2,2,2)$ ($372$ orbits), every reduced norm is a perfect square with sharp bad-prime witness $\{0,1\} \mid \{2,4\} \mid \{5,10\}$ having exact $\Norm(\det S) = 11^4 \cdot 67^2$ and vanishing identically modulo $q = 67$.
 \end{remark}
 
 %=============================================================================
-\section{Cyclotomic Evaluation Agreement, Dirichlet \texorpdfstring{$L$}{L}-Value Exhaustion, and Sporadic Classification}
+\section{Unconditional Breach of Kummer's \texorpdfstring{$c = 1$}{c = 1} Wall and Beyond-\texorpdfstring{$L=2$}{L=2}-MDS Linear Separation}
+\label{sec:galois_pollard}
+%=============================================================================
+
+Kummer cyclotomic-unit rigidity (Corollary~\ref{cor:kummer_consequences}) proves $\exc \le k' - 5$ across all odd primes~$p$, which has linear slope $c = 1$. As we will see in Section~\ref{sec:frontier}, both purely complex $S^1$-geometric relaxations (Blaschke-Cayley maps on composite $H_{3D}$) and purely local mod-$p$ ($z = 1$) relaxations reach slope $c = 1$. We now introduce a mechanism that fuses \emph{both} worlds simultaneously: Hermitian self-reciprocity turns every characteristic-$0$ syzygy into a real-valued circle map across all $p - 1$ Galois dilations at once, and Pollard's theorem in $\Z/p\Z$ forces linear backtrack surplus across those dilations, unconditionally breaking $c = 1$ and separating prime subgroups~$H_p$ from composite subgroups~$H_{3m}$ by a positive linear margin.
+
+\subsection{Hermitian Real-Circle Simultaneous Galois Principle}
+
+\begin{theorem}[Hermitian Real-Circle Simultaneous Galois Principle with GCD Reduction]
+\label{thm:hermitian_galois}
+Let $p$ be an odd prime, let $A_0, A_1, A_2 \subset H_p$ be pairwise disjoint subsets of sizes $a_j < k'$ with $\exc = a_0 + a_1 + a_2 - 2k' \ge 0$, and suppose there exists a nonzero $L = 2$ Sylvester syzygy $V_{A_0} q_0 + V_{A_1} q_1 + V_{A_2} q_2 = 0$ ($\deg q_j < d_j = k' - a_j$) over $\Q(\zeta_p)$. Let $(q_0, q_1, q_2)$ be a nonzero $\tau$-invariant syzygy over $\Q(\zeta_p)$, let $F_j := V_{A_j} q_j$, let $G := \gcd(F_0, F_1, F_2)$ of degree $g \ge 0$, and set $M_j := \{a \in A_j : G(a) = 0\}$, $\tilde{A}_j := A_j \setminus M_j$, $m := |M_0| + |M_1| + |M_2|$, and $\tilde{N} := N - m$ (where $N = a_0 + a_1 + a_2$). Then $m \le g$, $\tilde{N} \ge k' + 1 \ge 1$, and the reduced rational map $R(x) := -(F_0/G)/(F_1/G) \in \Q(\zeta_p)(x)$ has degree $1 \le D \le k' - 1 - g$ (hence $3D - \tilde{N} \le (3k' - 3 - N) - 2m$) such that, for \emph{every} Galois dilation $r \in \F_p^*$ with automorphism $\sigma_r(\zeta_p) = \zeta_p^r$, the conjugate map $R_r := \sigma_r(R)$ satisfies:
+\begin{enumerate}
+  \item $R_r(S^1) \subseteq \RP^1 = \R \cup \{\infty\}$ (that is, $\overline{R_r(x)} = R_r(x)$ for all $x \in S^1$);
+  \item $\deg R_r = D \le k' - 1 - g$;
+  \item $R_r(\zeta_p^{ra}) = 0$ for all $a \in \tilde{E}_0$, $R_r(\zeta_p^{ra}) = \infty$ for all $a \in \tilde{E}_1$, and $R_r(\zeta_p^{ra}) = 1$ for all $a \in \tilde{E}_2$, where $\tilde{A}_j = \{\zeta_p^a : a \in \tilde{E}_j\}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:hermitian}(1), applying the $\beta = \zeta_p - \zeta_p^{-1}$ sign fix produces a nonzero $\tau$-invariant syzygy $(q_0, q_1, q_2)$ defined over $\Q(\zeta_p)$. Because $\exc \ge 0$, every pair satisfies $a_i + a_\ell \ge k' + 1 > k' - 1$, so all three $q_j$ and $F_j := V_{A_j} q_j$ are automatically nonzero (even after symmetrization). Using~\eqref{eq:V_recip} and $\tilde{q}_j = q_j$, we compute for every $j \in \{0, 1, 2\}$:
+\[
+  x^{k'-1}\overline{F_j}(x^{-1})
+  = \bigl(x^{a_j}\overline{V_{A_j}}(x^{-1})\bigr)\bigl(x^{d_j - 1}\overline{q_j}(x^{-1})\bigr)
+  = \bigl((-1)^{a_j} P_j^{-1} V_{A_j}(x)\bigr)\bigl((-1)^{a_j} P_j q_j(x)\bigr)
+  = F_j(x).
+\]
+Because $A_0, A_1, A_2$ are pairwise disjoint, $M_0, M_1, M_2$ are pairwise disjoint root sets of~$G$, so $m = |M_0| + |M_1| + |M_2| \le \deg G = g \le k' - 1$. Since $N \ge 2k'$, we have $\tilde{N} = N - m \ge k' + 1 \ge 1$. Cancelling $G$ leaves coprime nonzero polynomials $\tilde{F}_j := F_j / G$ of degree at most $k' - 1 - g$ summing to~$0$, with $\tilde{F}_j$ vanishing on $\tilde{A}_j$. Because $\tilde{N} \ge 1$, at least one $\tilde{F}_j$ has a root, so $R(x) := -\tilde{F}_0(x)/\tilde{F}_1(x) = -F_0(x)/F_1(x)$ is nonconstant of degree $1 \le D \le k' - 1 - g$, giving $3D - \tilde{N} \le (3k' - 3 - N) - (3g - m) \le (3k' - 3 - N) - 2m$. Moreover $1 - R(x) = -\tilde{F}_2(x)/\tilde{F}_1(x)$, so $R$ maps $\tilde{A}_0 \to 0$, $\tilde{A}_1 \to \infty$, and $\tilde{A}_2 \to 1$. For every $x \in S^1$ ($\bar{x} = x^{-1}$),
+\[
+  \overline{R(x)} = -\frac{\overline{F_0}(x^{-1})}{\overline{F_1}(x^{-1})} = -\frac{x^{-(k'-1)} F_0(x)}{x^{-(k'-1)} F_1(x)} = R(x),
+\]
+so $R : S^1 \to \RP^1$ is unaffected by cancelling~$G$. Finally, $\Gal(\Q(\zeta_p)/\Q) \cong \F_p^*$ is abelian, so every $\sigma_r$ commutes with complex conjugation: $\overline{\sigma_r(F_j)}(x^{-1}) = \sigma_r(\overline{F_j})(x^{-1}) = x^{-(k'-1)} \sigma_r(F_j)(x)$. Hence every $R_r := \sigma_r(R) = -\sigma_r(\tilde{F}_0)/\sigma_r(\tilde{F}_1)$ inherits degree~$D$, real-valuedness on all of~$S^1$, and the dilated interpolation values on $\sigma_r(\tilde{A}_0), \sigma_r(\tilde{A}_1), \sigma_r(\tilde{A}_2)$.
+\end{proof}
+
+\subsection{Exact Real-Circle Surplus, Backtrack Bounds, and IVT Bridges}
+
+Consider any degree-$D$ real rational map $R : S^1 \to \RP^1$ sending pairwise disjoint finite subsets $A_0, A_1, A_2 \subset S^1$ ($|A_j| = a_j$, $N = a_0 + a_1 + a_2 \ge 1$) to $0, \infty, 1$ respectively. In $\CP^1$, each value in $\{0, 1, \infty\}$ has total preimage multiplicity~$D$, so the total number of \emph{surplus} preimages outside the simple occurrences in $A_0, A_1, A_2$ (counting extra multiplicity $\mathrm{mult}_x(R) - 1$ at $x \in A_j$, all preimages on $S^1 \setminus A_j$, and all conjugate pairs in $\CP^1 \setminus S^1$) satisfies
+\begin{equation}
+\label{eq:surplus_budget}
+  Z_{\mathrm{tot}} := (D - a_0) + (D - a_1) + (D - a_2) = 3D - N \le 3k' - 3 - N = k' - 3 - \exc.
+\end{equation}
+
+Order the three target values cyclically around $\RP^1$ as $0 \to 1 \to \infty \to 0$, assigning cyclic color $0$ to $A_0$ (value~$0$), color~$1$ to $A_2$ (value~$1$), and color~$2$ to $A_1$ (value~$\infty$). Let $x_0, x_1, \dots, x_{N-1}$ list $S = A_0 \cup A_1 \cup A_2$ counterclockwise around~$S^1$ with cyclic coloring $c : \Z/N\Z \to \{0, 1, 2\}$. Each value $u \in \{0, 1, 2\}$ separates two adjacent open intervals of $\RP^1 \setminus \{0, 1, \infty\}$: the preceding interval $I(u, \mathrm{false}) := (u-1, u)$ and the following interval $I(u, \mathrm{true}) := (u, u+1)$ (indices mod~$3$). Define the local vertex cost, transition arrival state, and arc cost for $u, v \in \{0, 1, 2\}$ and $s_{\mathrm{in}}, s_{\mathrm{out}} \in \{\mathrm{false}, \mathrm{true}\}$:
+\[
+  \mathrm{vCost}(s_{\mathrm{in}}, s_{\mathrm{out}}) := \mathbf{1}[s_{\mathrm{in}} = s_{\mathrm{out}}], \qquad
+  \mathrm{edgeArr}(u, v, s_{\mathrm{out}}) := \begin{cases} s_{\mathrm{out}} & u = v, \\ \neg s_{\mathrm{out}} & u \neq v, \end{cases}
+\]
+\[
+  \mathrm{aCost}(u, v, s_{\mathrm{out}}) := \begin{cases}
+    0 & u = v, \\
+    \mathbf{1}[s_{\mathrm{out}} = \mathrm{false}] & v \equiv u + 1 \pmod 3, \\
+    \mathbf{1}[s_{\mathrm{out}} = \mathrm{true}] & v \equiv u + 2 \pmod 3.
+  \end{cases}
+\]
+A \emph{valid realization} $(s_{\mathrm{in}}, s_{\mathrm{out}})$ satisfies $s_{\mathrm{in}}(i+1) = \mathrm{edgeArr}(c(i), c(i+1), s_{\mathrm{out}}(i))$ for all $i \in \Z/N\Z$, with total cost
+\[
+  \mathrm{totalSurplus}(c, s_{\mathrm{in}}, s_{\mathrm{out}}) := \sum_{i=0}^{N-1} \Bigl(\mathrm{vCost}\bigl(s_{\mathrm{in}}(i), s_{\mathrm{out}}(i)\bigr) + \mathrm{aCost}\bigl(c(i), c(i+1), s_{\mathrm{out}}(i)\bigr)\Bigr).
+\]
+Let $\zdp(c)$ be the minimum of $\mathrm{totalSurplus}(c, s_{\mathrm{in}}, s_{\mathrm{out}})$ over all valid realizations (computable in $O(N)$ time by $2$-state cyclic dynamic programming). Finally, define the \emph{simple backtrack count} $\Bsimp(c)$, the \emph{$4$-term alternating count} $\Qalt(c)$, and the \emph{heterochromatic edge counts} $e_{ab}(c)$ ($a \neq b \in \{0, 1, 2\}$):
+\begin{align*}
+  \Bsimp(c) &:= \#\{i \in \Z/N\Z : c(i-1) = c(i+1) \neq c(i)\}, \\
+  \Qalt(c)  &:= \#\{i \in \Z/N\Z : i \text{ and } i+1 \text{ are both backtracks}\}, \\
+  e_{ab}(c) &:= \#\bigl\{i \in \Z/N\Z : \{c(i), c(i+1)\} = \{a, b\}\bigr\}.
+\end{align*}
+
+\begin{theorem}[Real-Circle Surplus, Backtrack, and IVT Bridge Bounds]
+\label{thm:real_circle_bounds}
+Let $c : \Z/N\Z \to \{0, 1, 2\}$ be the cyclic $3$-coloring of $S = A_0 \cup A_1 \cup A_2 \subset S^1$ ($N \ge 1$).
+\begin{enumerate}
+  \item \textbf{Exact topological DP lower bound:} If a degree-$D$ real rational map $R : S^1 \to \RP^1$ realizes~$c$, then $c$ admits a valid realization $(s_{\mathrm{in}}, s_{\mathrm{out}})$ with
+  \[
+    \zdp(c) \le \mathrm{totalSurplus}(c, s_{\mathrm{in}}, s_{\mathrm{out}}) \le 3D - N \le 3k' - 3 - N.
+  \]
+  \item \textbf{Local Backtrack Lemma:} For every $u \neq v \in \{0, 1, 2\}$ and all $s_{\mathrm{out}}^{\mathrm{prev}}, s_{\mathrm{out}} \in \{\mathrm{false}, \mathrm{true}\}$,
+  \[
+    1 \le \mathrm{aCost}(u, v, s_{\mathrm{out}}^{\mathrm{prev}}) + \mathrm{vCost}\bigl(\mathrm{edgeArr}(u, v, s_{\mathrm{out}}^{\mathrm{prev}}), s_{\mathrm{out}}\bigr) + \mathrm{aCost}(v, u, s_{\mathrm{out}}).
+  \]
+  \item \textbf{Universal Backtrack Bounds:} For every valid realization $(s_{\mathrm{in}}, s_{\mathrm{out}})$ of~$c$ with total surplus $Z = \mathrm{totalSurplus}(c, s_{\mathrm{in}}, s_{\mathrm{out}})$,
+  \[
+    \Bsimp(c) \le 2 Z \qquad \text{and} \qquad \Bsimp(c) \le Z + \Qalt(c).
+  \]
+  In particular, $\Bsimp(c) \le 2\zdp(c) \le 2(3D - N)$.
+  \item \textbf{IVT Bridge Bounds:} Every degree-$D$ real realization~$R$ of~$c$ obeys
+  \[
+    e_{01}(c) + a_1 \le 2D, \qquad e_{12}(c) + a_0 \le 2D, \qquad e_{02}(c) + a_2 \le 2D,
+  \]
+  where $(0, 1, 2)$ denote cyclic colors $(A_0, A_2, A_1)$ (so $e_{01}$ counts direct $\{A_0, A_2\}$ edges, $e_{12}$ counts $\{A_2, A_1\}$ edges, and $e_{02}$ counts $\{A_0, A_1\}$ edges).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Let $s_{\mathrm{in}}^{\mathrm{true}}(i), s_{\mathrm{out}}^{\mathrm{true}}(i) \in \{\mathrm{false}, \mathrm{true}\}$ record the open intervals of $\RP^1 \setminus \{0, 1, \infty\}$ immediately before and after $x_i$ under~$R$. If $R$ departs into the same interval from which it arrived ($s_{\mathrm{in}}^{\mathrm{true}}(i) = s_{\mathrm{out}}^{\mathrm{true}}(i)$), the local multiplicity $\mathrm{mult}_{x_i}(R)$ must be even ($\ge 2$), so $\mathrm{mult}_{x_i}(R) - 1 \ge \mathrm{vCost}(s_{\mathrm{in}}^{\mathrm{true}}(i), s_{\mathrm{out}}^{\mathrm{true}}(i))$. On each open arc $\gamma_i = (x_i, x_{i+1})$ from color $u = c(i)$ to color $v = c(i+1)$, let $m_{\gamma_i}$ be the total multiplicity of preimages of $\{0, 1, \infty\}$ inside~$\gamma_i$. Because the three intervals of $\RP^1 \setminus \{0, 1, \infty\}$ form a $3$-cycle, either $I(u, s_{\mathrm{out}}^{\mathrm{true}}(i)) = I(v, s_{\mathrm{in}}^{\mathrm{true}}(i+1))$ (already valid with $\mathrm{aCost} = 0 \le m_{\gamma_i}$), or the two intervals are distinct and separated by a unique target value $w_i \in \{0, 1, 2\}$, forcing $m_{\gamma_i} \ge 1$. If $w_i \notin \{u, v\}$, then $s_{\mathrm{in}}^{\mathrm{true}}(i+1) = \mathrm{edgeArr}(u, v, s_{\mathrm{out}}^{\mathrm{true}}(i))$ and $\mathrm{aCost} = 1 \le m_{\gamma_i}$ with no adjustment. If $w_i = u$, flip $s_{\mathrm{out}}(i)$ (recording $b_i^{\mathrm{out}} = 1, b_{i+1}^{\mathrm{in}} = 0$); if $w_i = v \neq u$, flip $s_{\mathrm{in}}(i+1)$ (recording $b_i^{\mathrm{out}} = 0, b_{i+1}^{\mathrm{in}} = 1$). Each flip moves one endpoint across $w_i$ so the two intervals coincide, making $(s_{\mathrm{in}}^{\mathrm{new}}, s_{\mathrm{out}}^{\mathrm{new}})$ a valid realization with $\mathrm{aCost}(c(i), c(i+1), s_{\mathrm{out}}^{\mathrm{new}}(i)) + b_i^{\mathrm{out}} + b_{i+1}^{\mathrm{in}} \le m_{\gamma_i}$ on every arc~$\gamma_i$. At each vertex~$i$, flipping $b_i^{\mathrm{in}}$ and $b_i^{\mathrm{out}}$ changes $\mathrm{vCost}$ by at most $b_i^{\mathrm{in}} + b_i^{\mathrm{out}}$ (in fact by~$0$ when both flip). Summing over $i \in \Z/N\Z$ yields $\mathrm{totalSurplus}(c, s_{\mathrm{in}}^{\mathrm{new}}, s_{\mathrm{out}}^{\mathrm{new}}) \le \sum_{i=0}^{N-1}((\mathrm{mult}_{x_i}(R) - 1) + m_{\gamma_i}) \le 3D - N$. Equivalently, in the min-plus semiring $(\Z \cup \{+\infty\}, \min, +)$, let $V = \begin{psmallmatrix} 1 & 0 \\ 0 & 1 \end{psmallmatrix}$ be the vertex-cost matrix, let $E_{\mathrm{unrest}}(u, v)$ be the $2 \times 2$ unrestricted minimum-crossing matrix on an arc from~$u$ to~$v$, and let $E_{\mathrm{Lean7}}(u, v)$ forbid arrivals $s_{\mathrm{in}} \neq \mathrm{edgeArr}(u, v, s_{\mathrm{out}})$ (entry $+\infty$). Direct evaluation across all $9$ pairs $(u, v) \in \{0, 1, 2\}^2$ confirms the exact entrywise min-plus identity
+\[
+  V \otimes E_{\mathrm{unrest}}(u, v) \otimes V = V \otimes E_{\mathrm{Lean7}}(u, v) \otimes V \qquad \forall (u, v) \in \{0, 1, 2\}^2,
+\]
+with $\mathrm{tr}_{\min}(V \otimes E_{\mathrm{unrest}}(u, u)) = \mathrm{tr}_{\min}(V \otimes E_{\mathrm{Lean7}}(u, u)) = 1$ for $N = 1$. Swapping each $E_{\mathrm{unrest}}$ for $E_{\mathrm{Lean7}}$ one arc at a time inside the cyclic min-plus trace $\mathrm{tr}_{\min}(V \otimes E_0 \otimes \dots \otimes V \otimes E_{N-1})$ gives $z_{\mathrm{unrest}}(c) = \zdp(c)$ identically for every cyclic $3$-coloring of every length $N \ge 1$.
+
+(2) and (3) The local inequality is verified exhaustively over all $6 \times 4 = 24$ cases of $(u, v, s_{\mathrm{out}}^{\mathrm{prev}}, s_{\mathrm{out}})$ in \texttt{Lean7\_RealCircleSurplusAndBacktracks.lean} (\texttt{backtrack\_local\_cost}). Summing the local bound over all backtrack indices~$i$ charges each vertex~$i$ at most once (contributing $\le \sum_i \mathrm{vCost}_i$) and each arc~$i$ at most twice (once from backtrack~$i$ and once from backtrack~$i+1$), proving $\Bsimp(c) \le \sum_i \mathrm{vCost}_i + 2\sum_i \mathrm{aCost}_i \le 2Z$ (\texttt{backtrack\_le\_two\_mul\_surplus}). Moreover, an arc~$i$ with $\mathrm{aCost}_i \le 1$ is charged twice if and only if both $i$ and $i+1$ are backtracks, so the extra charge over $\sum_i \mathrm{aCost}_i$ is at most $\Qalt(c)$, proving $\Bsimp(c) \le Z + \Qalt(c)$ (\texttt{backtrack\_le\_surplus\_add\_Q}).
+
+(4) Along any open arc $(x_i, x_{i+1})$ whose endpoints lie in $A_0$ (value~$0$) and $A_2$ (value~$1$), the real Intermediate Value Theorem on $\RP^1$ forces $R$ to take either the value $1/2 \in (0, 1)$ or the value $\infty \in \RP^1 \setminus [0, 1]$ inside $(x_i, x_{i+1})$. Since these open arcs are pairwise disjoint and $R$ has at most $D$ preimages of $1/2$ and at most $D - a_1$ surplus poles outside $A_1$, we obtain $e_{01}(c) \le D + (D - a_1) = 2D - a_1$. Permuting $\{0, 1, \infty\}$ by $\mathrm{PGL}_2(\R)$ gives the other two inequalities.
+\end{proof}
+
+\begin{remark}[Exact saturation on canonical characteristic-$0$ syzygies]
+\label{rem:zdp_saturation}
+Each canonical characteristic-$0$ syzygy from Sections~\ref{sec:cyclotomic} and~\ref{sec:computational} saturates the bound $\max_{r \in \F_p^*} \zdp(rS) \le 3D - N$ to the exact integer (all six certified by pure kernel \texttt{rfl} with empty axiom set \texttt{[]} in \texttt{Lean7}):
+\begin{itemize}
+  \item $H_{31}$ cosets ($m = 10$, $\exc = +4$, $D = 12$, $N = 30$): $\zdp = 6 / 6$ at $r = 1$;
+  \item $H_{41}$ cosets ($m = 8$, $\exc = +2$, $D = 10$, $N = 24$): $\zdp = 6 / 6$ at $r = 7$;
+  \item $H_{17}(3,3,4)$ ($2/2$ at $r=2$), $H_{19}(3,4,5)$ ($3/3$ at $r=2$), $H_{19}(3,5,6)$ ($4/4$ at $r=1$), and $H_{23}(3,4,5)$ ($3/3$ at $r=2$); while $H_{43}$ cosets ($m = 7$, $D = 9$, $N = 21$) reach $5 / 6$.
+\end{itemize}
+\end{remark}
+
+\subsection{Pollard's Theorem in \texorpdfstring{$\Z/p\Z$}{Z/pZ}, Galois Double-Counting, and Breach of \texorpdfstring{$c = 1$}{c = 1}}
+
+To convert Theorem~\ref{thm:real_circle_bounds} into an unconditional theorem for \emph{arbitrary} triples $(A_0, A_1, A_2) \subset H_p$, we average $\Bsimp(rS)$ over all $r \in \F_p^*$ and lower-bound the resulting additive energy via Pollard's theorem~\cite{Pollard1974} (which generalizes the Cauchy-Davenport theorem to $t$-truncated representation counts). Because we formalize the entire proof from scratch with zero imports in \texttt{Lean6\_\allowbreak PollardTheoremFp.lean}, we include the self-contained proof via Dyson's $e$-transform~\cite{Dyson1945}.
+
+For subsets $A, B \subseteq \Z/p\Z$ and $s \in \Z/p\Z$, let $r_{A+B}(s) := \#\{(a, b) \in A \times B : a + b \equiv s \pmod p\}$. Given $e \in \Z/p\Z$, define the Dyson transform pair and its complement:
+\[
+  A_e := A \cap (B + e), \qquad B_e := B \cup (A - e), \qquad
+  A' := A \setminus A_e, \qquad B' := B \setminus (A - e).
+\]
+
+\begin{theorem}[Pollard's Theorem in $\Z/p\Z$ and Quarter-Square Complement Bound]
+\label{thm:pollard_fp}
+Let $p$ be any prime and let $A, B \subseteq \Z/p\Z$.
+\begin{enumerate}
+  \item \textbf{Exact pointwise Dyson involution identity:} For every $e, s \in \Z/p\Z$,
+  \[
+    r_{A_e + B_e}(s) + r_{A' + B'}(s) = r_{A + B}(s).
+  \]
+  \item \textbf{Pollard's theorem (1974):} For every integer $1 \le t \le \min(|A|, |B|)$,
+  \[
+    \sum_{s \in \Z/p\Z} \min\bigl(r_{A + B}(s), t\bigr) \ge t \cdot \min\bigl(p,\; |A| + |B| - t\bigr).
+  \]
+  \item \textbf{Quarter-square complement bound:} For every $A, Z \subseteq \Z/p\Z$ with $2|A| \le p$ and $|Z| = |A| + U$ ($U \ge 0$),
+  \[
+    (|A| - U)_+^2 \le 4 \sum_{s \notin Z} r_{A + A}(s) + 1.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For fixed $e, s \in \Z/p\Z$, the map $y \mapsto y' := s + e - y \pmod p$ is an involution on $\Z/p\Z$. Set $u := \mathbf{1}_A(y)$, $v := \mathbf{1}_B(s - y)$, $u' := \mathbf{1}_A(y')$, and $v' := \mathbf{1}_B(y - e)$ (noting $s - y' = y - e$ and $y' - e = s - y$). Summing the $y$ and $y'$ contributions to $r_{A_e + B_e}(s) + r_{A' + B'}(s)$ gives
+\[
+  [(u \wedge v') \wedge (v \vee u')] + [(u' \wedge v) \wedge (v' \vee u)]
+  + [(u \wedge \neg v') \wedge (v \wedge \neg u')] + [(u' \wedge \neg v) \wedge (v' \wedge \neg u)]
+  = [u \wedge v] + [u' \wedge v'],
+\]
+which holds identically across all $16$ Boolean assignments to $(u, v, u', v')$, as formalized in \texttt{Lean6} (\texttt{dyson\_rep\_exact\_identity}). Summing over $y \in \Z/p\Z$ and dividing by~$2$ yields $r_{A_e + B_e}(s) + r_{A' + B'}(s) = r_{A + B}(s)$.
+
+(2) Induct on $|A|$. If $|B| = p$, then $r_{A+B}(s) = |A| \ge t$ for all~$s$, giving sum $t p$. If $|A| = 1$, then $t = 1$ and the sum is $|B| = 1 \cdot \min(p, 1 + |B| - 1)$. Now assume $2 \le |A|$ and $|B| < p$. Pick distinct $a_1, a_2 \in A$ and set $d := a_2 - a_1 \not\equiv 0 \pmod p$. Because $p$ is prime, $d$ generates $\Z/p\Z$; since $0 < |B| < p$, $B$ cannot be $d$-periodic, so there exists $b \in B$ with $b + d \notin B$. Setting $e := a_1 - b$ gives $a_1 \in A_e$ and $a_2 \notin A_e$, hence $0 < r := |A_e| < |A|$. Note also $|A_e| + |B_e| = |A| + |B|$, $|A'| = |A| - r$, and $|B'| = |B| - r$.
+\begin{itemize}
+  \item If $r \ge t$: by~(1), $r_{A_e + B_e}(s) \le r_{A + B}(s)$, and the induction hypothesis on $(A_e, B_e, t)$ directly gives $\sum_s \min(r_{A+B}(s), t) \ge \sum_s \min(r_{A_e+B_e}(s), t) \ge t \min(p, |A_e| + |B_e| - t) = t \min(p, |A| + |B| - t)$.
+  \item If $0 < r < t$: using $\min(x + y, t) \ge \min(x, r) + \min(y, t - r)$ pointwise with~(1),
+  \[
+    \sum_{s \in \Z/p\Z} \min\bigl(r_{A+B}(s), t\bigr)
+    \ge \sum_{s \in \Z/p\Z} \min\bigl(r_{A_e+B_e}(s), r\bigr) + \sum_{s \in \Z/p\Z} \min\bigl(r_{A'+B'}(s), t - r\bigr).
+  \]
+  Since $r_{A_e+B_e}(s) \le |A_e| = r$, the first sum equals $\sum_s r_{A_e+B_e}(s) = r M$, where $M := |B_e| \le p$. By induction on $(A', B', t - r)$ (noting $|A'| + |B'| - (t - r) = |A| + |B| - r - t = M - t < p$), the second sum is at least $(t - r)(M - t)$. Adding the two yields
+  \[
+    r M + (t - r)(M - t) = t(M + r - t) = t(|A| + |B| - t) \ge t \min\bigl(p, |A| + |B| - t\bigr).
+  \]
+\end{itemize}
+(3) Set $m := (|A| - U)_+$. If $m \le 1$, then $m^2 \le 1$ and the bound holds trivially. If $m \ge 2$, let $t := \lfloor m/2 \rfloor$, so $1 \le t \le |A|$ and $2|A| \le p < p + t$. Applying~(2) to $A = B$ and splitting $s \in Z$ ($\min(r, t) \le t$) from $s \notin Z$ ($\min(r, t) \le r$) gives
+\[
+  t(2|A| - t) \le |Z| t + \sum_{s \notin Z} r_{A+A}(s) = (|A| + U) t + \sum_{s \notin Z} r_{A+A}(s).
+\]
+Subtracting $(|A| + U)t$ leaves $\sum_{s \notin Z} r_{A+A}(s) \ge t(m - t) = \lfloor m/2 \rfloor \lceil m/2 \rceil \ge (m^2 - 1)/4$, whence $m^2 \le 4\sum_{s \notin Z} r_{A+A}(s) + 1$ (\texttt{pollard\_quarter\_square\_bound} in \texttt{Lean6}).
+\end{proof}
+
+We now assemble Theorem~\ref{thm:hermitian_galois}, Theorem~\ref{thm:real_circle_bounds}, and Theorem~\ref{thm:pollard_fp} to breach Kummer's $c = 1$ wall unconditionally across all odd primes~$p$.
+
+\begin{theorem}[Unconditional Hermitian Galois-Pollard Breach of the $c = 1$ Kummer Wall]
+\label{thm:dense_breach}
+Let $p$ be any odd prime, and let $A_0, A_1, A_2 \subset H_p$ be pairwise disjoint subsets ($a_j = |A_j| < k'$, $N = a_0 + a_1 + a_2$, $\exc = N - 2k'$) admitting a nonzero characteristic-$0$ $L = 2$ Sylvester syzygy over $\Q(\zeta_p)$. Write $S = E_0 \cup E_1 \cup E_2 \subseteq \Z/p\Z$ for the corresponding exponent sets and $W = (\Z/p\Z) \setminus S$ ($U := |W| = p - N$). Then:
+\begin{enumerate}
+  \item \textbf{Galois backtrack double-counting:}
+  \[
+    \sum_{r=1}^{p-1} \Bsimp(rS) \ge \sum_{i=0}^2 \sum_{s \notin 2(E_i \cup W)} r_{E_i + E_i}(s),
+  \]
+  with exact equality when $U = 0$ ($N = p$).
+  \item \textbf{Dense breach inequality:}
+  \begin{equation}
+  \label{eq:dense_breach}
+    (4N - 3p)_+^2 \le 24(p - 1)(3k' - 3 - N) + 9.
+  \end{equation}
+  \item \textbf{Unconditional breach of $c = 1$:} For every odd prime $p \ge 11$ at full density $N = p$,
+  \[
+    72 k' \ge 25 p + 50 \iff 25\,\exc + 50 \le 22 k' \iff \exc \le \frac{22}{25}k' - 2 = 0.88 k' - 2.
+  \]
+  More generally, for every dense triple $N = \delta p$ with $\delta \in (3/4, 1]$, we obtain $6 k'/p \ge 2\delta + (4\delta - 3)^2/12 + o(1)$, strictly breaking the $c = 1$ Kummer wall across the entire dense regime $\delta \in (3/4, 1]$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For each $r \in \F_p^*$, set $d := r^{-1} \bmod p \in \{1, \dots, p-1\}$. Whenever $x \in S \setminus E_i = (\Z/p\Z) \setminus (E_i \cup W)$ satisfies $x - d \in E_i$ and $x + d \in E_i$, multiplying by~$r$ maps $(x - d, x, x + d)$ to $(rx - 1, rx, rx + 1)$ in $\Z/p\Z$. Because those three residues are immediately consecutive in $\Z/p\Z$, no other element of $rS$ can intervene, so $rx$ is a simple backtrack in the cyclic $3$-coloring $rS$ (and when $W = \emptyset$, every simple backtrack of $rS$ arises uniquely in this way). Setting $Z_i := E_i \cup W$ and summing over $d \in \{1, \dots, p-1\}$ (noting $d = 0$ contributes~$0$ since $E_i \subseteq Z_i$), swapping sums, substituting $u = x + d$ (so $x - d = 2x - u$), and applying the odd-$p$ bijection $x \mapsto 2x \bmod p$ yields
+\[
+  \sum_{r=1}^{p-1} \Bsimp(rS)
+  \ge \sum_{i=0}^2 \sum_{x \notin Z_i} \sum_{d=0}^{p-1} \mathbf{1}[x - d \in E_i \wedge x + d \in E_i]
+  = \sum_{i=0}^2 \sum_{x \notin Z_i} r_{E_i + E_i}(2x)
+  = \sum_{i=0}^2 \sum_{s \notin 2 Z_i} r_{E_i + E_i}(s)
+\]
+(\texttt{galois\_backtrack\_averaging\_identity} in \texttt{Lean6}).
+
+(2) Suppose for contradiction that~\eqref{eq:dense_breach} fails: setting $X := 4N - 3p$ and $Y := 3k' - 3 - N \ge 0$, we must have $X > 0$ (so $4N \ge 3p + 1$ and $X \le p$) and $X^2 > 24(p - 1) Y + 9$. If $p = 3$, then $X \le 3$ gives $X^2 \le 9 \le 24(p - 1) Y + 9$, impossible; hence $p \ge 5$. Moreover, $\exc \ge 0$ holds automatically: if $\exc < 0$, then $2k' \ge N + 1$ gives $Y = 3(k' - 1) - N \ge (N - 3)/2 \ge (3p - 11)/8$ (and in particular if $2a_i > p$ for some~$i$, then $k' - 1 \ge (p + 1)/2$ gives $Y \ge (p + 3)/2$), so $24(p - 1) Y \ge 3(p - 1)(3p - 11) > p^2 \ge X^2$ for every prime $p \ge 5$ (checking $48 > 25$ at $p = 5$ and $8p^2 - 42p + 33 = (p - 5)(8p - 2) + 23 > 0$ for $p \ge 7$), contradiction! Thus $\exc \ge 0$, which guarantees $2a_i \le 2k' - 2 < N \le p$ for all $i \in \{0, 1, 2\}$.
+
+Now apply Theorem~\ref{thm:hermitian_galois} to obtain the reduced real-circle maps $R_r : S^1 \to \RP^1$ of degree $1 \le D \le k' - 1 - g$ on the reduced subsets $(\tilde{A}_0, \tilde{A}_1, \tilde{A}_2)$ of sizes $\tilde{a}_i \le a_i$ (so $2\tilde{a}_i \le 2a_i \le p$) and total size $\tilde{N} = N - m$ ($m \le g$), with reduced surplus $3D - \tilde{N} \le Y - (3g - m) \le Y - 2m$. Because $3D - \tilde{N} \ge 0$, we have $2m \le Y$. Moreover, $24(p - 1) Y < X^2 \le p X$ and $p \ge 5$ ($24(p - 1) > 2p$) give $2Y < X$, hence $4m \le 2Y < X$ and $4\tilde{N} - 3p = X - 4m > 0$. Applying part~(1), Theorem~\ref{thm:pollard_fp}(3) to $(\tilde{E}_i, 2(\tilde{E}_i \cup \tilde{W}))$ ($\tilde{U} = p - \tilde{N}$), Theorem~\ref{thm:real_circle_bounds}(3) ($\Bsimp(r\tilde{S}) \le 2(3D - \tilde{N}) \le 2(Y - 2m)$), and Cauchy-Schwarz across $i = 0, 1, 2$ yields
+\[
+  (X - 4m)^2 \le 3 \sum_{i=0}^2 (\tilde{a}_i - \tilde{U})_+^2 \le 12 \cdot 2(p - 1)(Y - 2m) + 9 = 24(p - 1)(Y - 2m) + 9
+\]
+(\texttt{hermitian\_galois\_pollard\_dense\_bound} in \texttt{Lean6}). Yet since $X \le p$ and $p \ge 5$,
+\begin{align*}
+  (X - 4m)^2 - 24(p - 1)(Y - 2m)
+  &= \bigl(X^2 - 24(p - 1) Y\bigr) + m\bigl(48(p - 1) - 8X + 16m\bigr) \\
+  &> 9 + m(40p - 48 + 16m) \ge 9,
+\end{align*}
+contradiction! Thus~\eqref{eq:dense_breach} holds unconditionally.
+
+(3) Setting $N = p = 2k' + \exc$ in~\eqref{eq:dense_breach} yields $p^2 \le 24(p - 1)(3k' - 3 - p) + 9$, which forces $3k' \ge p + 3$ (since $p \ge 11 \implies p^2 > 9$) and rearranges to $25p^2 + 48p + 72k' - 81 \le 72pk'$. Using $72k' \ge 24(p + 3) = 24p + 72 \ge 2p + 81$ gives $25p^2 + 50p \le 72pk'$, so $25p + 50 \le 72k'$, and substituting $p = 2k' + \exc$ gives $25\exc + 50 \le 22k'$ (\texttt{breach\_c1\_at\_full\_density} in \texttt{Lean6}). Dividing~\eqref{eq:dense_breach} by $p^2$ at $N = \delta p$ yields $(4\delta - 3)^2 \le 24(3k'/p - \delta) + O(1/p)$, i.e.\ $6k'/p \ge 2\delta + (4\delta - 3)^2/12 + o(1)$.
+\end{proof}
+
+\subsection{Unconditional Beyond-\texorpdfstring{$L=2$}{L=2}-MDS Linear Separation of Prime vs.\ Composite RS Codes}
+
+Does Theorem~\ref{thm:dense_breach} already yield a genuine asymptotic coding-theoretic separation between prime-order subgroups~$H_p$ and composite subgroups~$H_{3m}$? Yes: it breaks strictly below the exact $L = 2$ combinatorial MDS limit $\AMDS^{(L=2)}/n = \min(\rho + 1/3, (1 + \rho)/2)$ across an entire open band of rates!
+
+\begin{theorem}[Unconditional Beyond-$L=2$-MDS Linear Separation of Prime vs.\ Composite RS Codes]
+\label{thm:linear_separation}
+Compare plain Reed-Solomon codes on composite subgroups $H_{3m}$ versus prime subgroups $H_p$:
+\begin{enumerate}
+  \item \textbf{Composite tightness at the $L = 2$ MDS limit:} For any $[n, k]$ MDS code, pairwise intersection bounds $|I_i \cap I_j| \le k - 1$ alone guarantee $(2, A)$-list-decodability only for $A > \min(k + n/3 - 1, (n + k - 1)/2)$. On every composite subgroup $H_{3m}$ ($n = 3m$) with $k = m + 1$ ($\rho = 1/3 + O(1/n)$) over any field containing~$H_{3m}$, $\RS[\F, H_{3m}, m + 1]$ fails $(2, A)$-list-decodability at the exact $L = 2$ combinatorial MDS ceiling $A = 2m = k + n/3 - 1 = \frac{2}{3}n$.
+  \item \textbf{Prime-$H_p$ unconditional separation curve:} Let $p \ge 59$ be prime, let $k \in \N$ have rate $\rho = k/p \in \bigl(\frac{1}{4}, \frac{4 - \sqrt{3}}{6}\bigr) \approx (0.25, 0.37799)$, and let $\F_q$ be any prime field with $q \equiv 1 \pmod p$ and $q > Q_0(p, k) = 2^{k^2(p-1)/3}$. Then $\RS[\F_q, H_p, k]$ is unconditionally $(2, A)$-list-decodable at
+  \begin{equation}
+  \label{eq:hgp_curve}
+    A = \left\lceil \left(\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4}\right) p \right\rceil,
+  \end{equation}
+  strictly beating $\AMDS^{(L=2)}(\rho)/p = \min(\rho + 1/3, (1 + \rho)/2)$ by a positive linear margin across the entire rate interval $\rho \in (1/4, (4 - \sqrt{3})/6)$.
+  \item \textbf{Peak margin at $\rho = 1/3$ and $\rho = 25/72$:} At $\rho = 1/3$ ($k \le p/3$), Eq.~\eqref{eq:hgp_curve} achieves
+  \[
+    \frac{\AHGP(1/3)}{p} = \frac{1}{3} + \frac{\sqrt{15}}{12} \approx 0.65608 < \frac{2}{3},
+  \]
+  separating prime~$H_p$ from composite~$H_{3m}$ by the linear margin $\frac{4 - \sqrt{15}}{12}p > p/95$; explicitly, for every prime $p \ge 500$, $k \le p/3$, and $285 A \ge 187 p$, no $3$-codeword collision occurs for any triple overlap $s \ge 0$ (formalized in \texttt{Lean6}, \texttt{beyond\_L2\_mds\_at\_rate\_one\_third}). At $\rho = 25/72$, $\AHGP/p = 2/3 < 97/144 = (1+\rho)/2$, beating the unique-decoding ceiling by $p/144$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For any three codewords of an $[n, k]$ MDS code, writing $s = |I_0 \cap I_1 \cap I_2|$ and $a_j = |(I_i \cap I_\ell) \setminus C|$ gives $s + a_j \le k - 1$, so $3A \le n + 2s + a_0 + a_1 + a_2 = n + \sum_{j=0}^2(s + a_j) - s \le n + 3k - 3$, i.e.\ $A \le k + n/3 - 1$ (alongside unique decoding $A \le (n + k - 1)/2$). On $H_{3m}$ partitioned into the three cosets $C_0, C_1, C_2$ of $H_m$ ($x^m = 1, \omega, \omega^2$ with $\omega^3 = 1 \neq \omega$), set $f_0(x) := 0$, $f_1(x) := (\omega^2 - 1)(x^m - \omega)$, and $f_2(x) := -(1 - \omega)(x^m - \omega^2)$. All three are pairwise distinct of degree $\le m < k = m + 1$, and $f_1 - f_2 = -(\omega - \omega^2)(x^m - 1)$ vanishes on~$C_0$. Defining $y := 0$ on $C_1 \cup C_2$ and $y := f_1 = f_2$ on~$C_0$ makes all three codewords agree with~$y$ on $2m = k + n/3 - 1 = \frac{2}{3}n$ points.
+
+(2) By Theorem~\ref{thm:hermitian}(4), it suffices to prove $(2, A)$-list-decodability over $\Q(\zeta_p)$ for $A_0 := \lceil (\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4}) p \rceil$ (since list-decodability is monotone in~$A$). Suppose three distinct codewords agree with $y$ on sets of size $\ge A_0$, with triple overlap $s \ge 0$, $k' = k - s$, and pairwise total $N = a_0 + a_1 + a_2$. By Lemma~\ref{lem:exc_coupling}, $N \ge N_{\min}(s) := 3A_0 - p - 2s$, while $a_j \le k' - 1$ gives $N_{\min}(s) \le N \le 3(k - s) - 3$, forcing $0 \le s \le s_{\max} := p + 3k - 3A_0 - 3$. Since $\rho \in (1/4, (4-\sqrt{3})/6)$, setting $v := \sqrt{8\rho - 1} \in \bigl(1,\; 2 - 1/\sqrt{3}\bigr) \subset (1, 2)$ gives:
+\begin{itemize}
+  \item $12A_0 - 7p - 8s \ge 12A_0 - 7p - 8s_{\max} = 36A_0 - 15p - 24k + 24 \ge -3p(v - 1)(v - 2) + 24 > 0$ for every feasible $0 \le s \le s_{\max}$, so $4N - 3p \ge 12A_0 - 7p - 8s > 0$;
+  \item because $\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4} \le \frac{4 - \sqrt{3} + 6}{12} \approx 0.688996$ and $\frac{17}{24} - 0.688996 = 0.019337 > \frac{9}{8p}$ for all $p \ge 59$, we have $A_0 \le \frac{17p - 3}{24}$, i.e.\ $136p - 192A_0 - 24 \ge 0$.
+\end{itemize}
+Define $F(s) := (12A_0 - 7p - 8s)^2 - 24(p - 1)(p + 3k - 3A_0 - 3 - s) - 9$. Substituting $N \ge N_{\min}(s)$ into Theorem~\ref{thm:dense_breach}(2) requires $F(s) \le 0$. Yet direct expansion gives
+\[
+  F(s) - F(0) = s\bigl(64s + 136p - 192A_0 - 24\bigr) \ge 0 \qquad \forall s \ge 0,
+\]
+while completing the square at $s = 0$ yields the exact identity
+\[
+  F(0) = \bigl[(12A_0 - 4p)^2 - 9p(8k - p)\bigr] + 24(p + 3k - 3A_0 - 3) + 72p - 9.
+\]
+By definition of $A_0$, $(12A_0 - 4p)^2 \ge 9p(8k - p)$, and since $s_{\max} = p + 3k - 3A_0 - 3 \ge 0$, we obtain $F(s) \ge F(0) \ge 72p - 9 > 0$, contradicting $F(s) \le 0$! Finally, $\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4} < \rho + \frac{1}{3} \iff (4\rho - 1)^2 > 0$ (all $\rho > 1/4$), and $\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4} < \frac{1 + \rho}{2} \iff 36\rho^2 - 48\rho + 13 > 0 \iff \rho < \frac{4 - \sqrt{3}}{6}$.
+
+(3) Substituting $\rho = 1/3$ gives $\frac{1}{3} + \frac{\sqrt{5/3}}{4} = \frac{1}{3} + \frac{\sqrt{15}}{12}$, with margin $\frac{2}{3} - (\frac{1}{3} + \frac{\sqrt{15}}{12}) = \frac{4 - \sqrt{15}}{12} \approx 0.010585 > \frac{1}{95} \approx 0.010526$; the exact integer inequality for all $p \ge 500$, $3k \le p$, $285 A \ge 187 p$, and all $s \ge 0$ is verified in \texttt{Lean6} (\texttt{beyond\_L2\_mds\_at\_rate\_one\_third}). At $\rho = 25/72$, $8\rho - 1 = 16/9$, giving $\AHGP/p = \frac{1}{3} + \frac{1}{3} = \frac{2}{3} = \frac{96}{144} < \frac{97}{144} = \frac{1+\rho}{2}$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=52cm, y=25.5cm, font=\footnotesize]
+  \begin{scope}[shift={(-0.22, -0.46)}]
+    % Shaded linear separation wedge: A_HGP(rho) <= alpha <= min(rho + 1/3, (1+rho)/2)
+    % over rho in [0.25, (4 - sqrt(3))/6 = 0.3779915]
+    \fill[softblue]
+      plot[domain=0.25:0.37799, samples=70] (\x, {1/3 + sqrt(8*\x - 1)/4})
+      to (0.37799, 0.688996)
+      to (0.333333, 0.666667)
+      to (0.25, 0.583333);
+
+    % Subtle green beyond-Johnson wedge below Johnson curve
+    \fill[softgreen]
+      plot[domain=0.25:0.42, samples=60] (\x, {sqrt(\x)})
+      to (0.42, {(2*0.42 + 1)/3})
+      to (0.25, 0.50);
+
+    % Grid
+    \foreach \x/\lbl in {0.25/{$1/4$}, 0.30/{$0.30$}, 0.333333/{$1/3$}, 0.37799/{$0.378$}, 0.40/{$0.40$}} {
+      \draw[color=rulegray, thin, densely dotted] (\x, 0.46) to (\x, 0.745);
+      \draw[color=navy] (\x, 0.456) to (\x, 0.464);
+      \node[below, color=slate, font=\scriptsize] at (\x, 0.455) {\lbl};
+    }
+    \foreach \y/\lbl in {0.50/{$0.50$}, 0.55/{$0.55$}, 0.60/{$0.60$}, 0.65/{$0.65$}, 0.70/{$0.70$}} {
+      \draw[color=rulegray, thin, densely dotted] (0.22, \y) to (0.42, \y);
+      \draw[color=navy] (0.2185, \y) to (0.2215, \y);
+      \node[left, color=slate, font=\scriptsize] at (0.2175, \y) {\lbl};
+    }
+
+    % Axes
+    \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0.22, 0.46) to (0.428, 0.46) node[right, font=\footnotesize\bfseries] {Rate $\rho = k/p$};
+    \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0.22, 0.46) to (0.22, 0.755) node[above, font=\footnotesize\bfseries] {Normalized agreement $\alpha = A/p$};
+
+    % L = 2 Combinatorial MDS ceiling: min(rho + 1/3, (1 + rho)/2)
+    \draw[color=crimson, line width=1.25pt] (0.22, 0.55333) to (0.333333, 0.666667) to (0.42, 0.71);
+    \node[color=crimson, font=\scriptsize\bfseries, anchor=south east] at (0.422, 0.716) {$L=2$ MDS ceiling $\min(\rho + \frac{1}{3}, \frac{1+\rho}{2})$};
+
+    % Continuation of unique decoding (1+rho)/2 dashed left of 1/3
+    \draw[color=crimson!55, densely dashed, line width=0.7pt] (0.22, 0.61) to (0.333333, 0.666667);
+
+    % Prime H_p Hermitian Galois-Pollard curve A_HGP(rho) = 1/3 + sqrt(8*rho - 1)/4
+    \draw[color=navy, line width=1.35pt] plot[domain=0.25:0.405, samples=90] (\x, {1/3 + sqrt(8*\x - 1)/4});
+    \node[color=navy, font=\scriptsize\bfseries, anchor=west] at (0.365, 0.658) {Prime $H_p$: $\frac{1}{3} + \frac{\sqrt{8\rho - 1}}{4}$};
+    \draw[color=navy, -{Stealth[length=3.6pt]}, line width=0.65pt] (0.391, 0.671) to (0.386, 0.691);
+
+    % Johnson bound sqrt(rho)
+    \draw[color=slate, dashed, line width=1.05pt] plot[domain=0.22:0.42, samples=80] (\x, {sqrt(\x)});
+    \node[color=slate, font=\scriptsize\bfseries, anchor=north east] at (0.421, 0.626) {Johnson $\sqrt{\rho}$};
+
+    % L = 2 Generalized Singleton (2*rho + 1)/3
+    \draw[color=forest, line width=1.1pt] (0.22, 0.48) to (0.42, 0.61333);
+    \node[color=forest, font=\scriptsize\bfseries, anchor=north east] at (0.422, 0.566) {$L=2$ Gen.\ Singleton $\frac{2\rho+1}{3}$};
+
+    % Composite H_{3m} diamond at (1/3, 2/3)
+    \node[diamond, fill=crimson, inner sep=2.4pt] (h3m) at (0.333333, 0.666667) {};
+    \draw[color=crimson, -{Stealth[length=4pt]}, line width=0.75pt] (0.285, 0.713) to (0.330, 0.669);
+    \node[color=crimson, font=\scriptsize\bfseries, align=left, anchor=south west] at (0.224, 0.713) {Composite $H_{3m}$ ($k{=}m{+}1$)\\hits exact $L=2$ MDS ceiling};
+
+    % Peak separation vertical bar at rho = 1/3: from 0.65608 to 0.66667
+    \draw[color=navy, line width=1.2pt] (0.333333, 0.65608) to (0.333333, 0.66667);
+    \fill[navy] (0.333333, 0.65608) circle (2.2pt);
+    \draw[color=navy, -{Stealth[length=4pt]}, line width=0.75pt] (0.304, 0.600) to (0.331, 0.653);
+    \node[color=navy, font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.94, text opacity=1, inner sep=2.2pt, rounded corners=2pt, draw=navy!40] at (0.284, 0.586) {Peak margin $> p/95$\\at $\rho = 1/3$ (\texttt{Lean6})};
+
+    % Endpoint dots (1/4, 7/12) and ((4-sqrt(3))/6, (10-sqrt(3))/12)
+    \fill[navy] (0.25, 0.583333) circle (2.0pt);
+    \fill[navy] (0.37799, 0.688996) circle (2.0pt);
+
+    % Landmark point (25/72, 2/3)
+    \fill[gold] (0.347222, 0.666667) circle (2.2pt);
+    \draw[color=gold, -{Stealth[length=3.8pt]}, line width=0.7pt] (0.347222, 0.635) to (0.347222, 0.663);
+    \node[color=gold, font=\scriptsize\bfseries, anchor=north] at (0.347222, 0.635) {$(\frac{25}{72}, \frac{2}{3})$};
+
+    % Legend box
+    \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=3.8pt, font=\scriptsize, anchor=south west] at (0.225, 0.466) {
+      \begin{tabular}{@{}cl@{}}
+        \tikz\fill[softblue, draw=navy!50, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Unconditional prime-vs.-composite $L=2$ separation wedge \\
+        \tikz\fill[softgreen, draw=forest!50, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Beyond-Johnson $L=2$ regime $\frac{2\rho+1}{3} < \alpha < \sqrt{\rho}$
+      \end{tabular}
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Unconditional prime-versus-composite $L = 2$ rate-radius separation (Theorem~\ref{thm:linear_separation}). Composite subgroups $H_{3m}$ attain the exact $L = 2$ combinatorial MDS ceiling $\min(\rho + 1/3, (1+\rho)/2)$ at $(\rho, \alpha) = (1/3, 2/3)$, whereas every prime subgroup~$H_p$ over explicit $\F_q$ ($q > Q_0(p, k)$) achieves $(2, A)$-list-decodability along $\alpha_{\mathrm{HGP}}(\rho) = \frac{1}{3} + \frac{1}{4}\sqrt{8\rho - 1}$, carving out the shaded separation wedge across $\rho \in (1/4, (4-\sqrt{3})/6) \approx (0.25, 0.37799)$ with peak margin $\frac{4 - \sqrt{15}}{12}p > p/95$ at $\rho = 1/3$.}
+\label{fig:separation}
+\end{figure}
+
+Figure~\ref{fig:separation} displays the exact separation geometry: while composite subgroups $H_{3m}$ hit the kink $(1/3, 2/3)$ of the $L = 2$ MDS ceiling, prime subgroups~$H_p$ drop strictly below it throughout $(1/4, (4-\sqrt{3})/6)$ with an explicit linear margin.
+
+%=============================================================================
+\section{Cyclotomic Evaluation Agreement, Dirichlet \texorpdfstring{$L$}{L}-Value Exhaustion, Algebraic-Unit Integrality, and All-Primes Closure for \texorpdfstring{$m \in \{2, \dots, 18\}$}{m in {2..18}}}
 \label{sec:cyclotomic}
 %=============================================================================
 
-Exhaustive audits through $H_{13}$ ($1{,}318{,}107$ triples) initially suggested that prime~$H_p$ might admit only dihedral $\exc = 0$ vanishings at odd~$k'$, and zero vanishings at even~$k'$ or $\exc \ge +1$. We now develop the Galois-cyclotomic mechanism that breaks all three expectations simultaneously and classify every cyclotomic coset obstruction across all primes $p \in \N$.
+Exhaustive audits through $H_{13}$ ($1{,}318{,}107$ triples) initially suggested that prime~$H_p$ might admit only dihedral $\exc = 0$ vanishings at odd~$k'$, and zero vanishings at even~$k'$ or $\exc \ge +1$. We now develop the Galois-cyclotomic mechanism that breaks all three expectations simultaneously, classify every cyclotomic coset obstruction across all primes $p \in \N$, and prove monic algebraic-unit integrality plus All-$m$ Half-Circle Rigidity, closing the non-cyclotomic root problem completely for every $m \in \{2, \dots, 18\}$ and every prime $p \in \N$.
 
 \subsection{The Cyclotomic Evaluation Agreement Theorem}
 
@@ -890,14 +1268,14 @@ All three parts are formally proved over all $p, m \in \N$ (including Euclid's L
 
 \begin{table}[t]
 \centering
-\caption{Exact sporadic positive-excess coset obstructions on $H_{31}, H_{41}, H_{43}$ (all certified in characteristic~$0$ in \texttt{Lean4} and verified end-to-end as explicit $3$-codeword RS collisions in \texttt{strike4}, $0$ violations).}
+\caption{Exact sporadic positive-excess coset obstructions on $H_{31}, H_{41}, H_{43}$ (all certified in characteristic~$0$ in \texttt{Lean4} and verified end-to-end as explicit $3$-codeword RS collisions, $0$ violations).}
 \label{tab:sporadic}
 \footnotesize
 \setlength{\tabcolsep}{3.8pt}
 \renewcommand{\arraystretch}{1.15}
 \begin{tabular}{@{}l l c c c c l@{}}
 \toprule
-{\color{navy}\textbf{Prime}} & {\color{navy}\textbf{Subgroup ($m, e$)}} & {\color{navy}\textbf{$\deg M_H$}} & {\color{navy}\textbf{$k'$ ($c$)}} & {\color{navy}\textbf{$\exc$}} & {\color{navy}\textbf{Dih?}} & {\color{navy}\textbf{Verified $3$-Codeword Impact}} \\
+{\color{navy}\textbf{Prime}} & {\color{navy}\textbf{Subgroup ($m, e$)}} & {\color{navy}\textbf{$\deg M_H$}} & {\color{navy}\textbf{$k'$ ($s$)}} & {\color{navy}\textbf{$\exc$}} & {\color{navy}\textbf{Dih?}} & {\color{navy}\textbf{Verified $3$-Codeword Impact}} \\
 \midrule
 $H_{31}$ & $\langle -2 \rangle$ ($10, 3$) & $7$ & $13$ ($0$) & $+4$ & Yes & $A = 20 > 19.00 = \AGS$ ($< 20.07 = \AJ$) \\
 $\mathbf{H_{31}}$ & $\langle -2 \rangle$ ($10, 3$) & $7$ & $13$ ($1$) & $\mathbf{+4}$ & Yes & $\mathbf{k=14: A = 21 = \lceil \AGS\rceil+1 > 20.83 = \AJ}$ \\
@@ -974,11 +1352,11 @@ Table~\ref{tab:sporadic} records the concrete coding-theoretic impact of these t
   \draw[color=navy, -{Stealth[length=3.5pt]}, thin] (11.65, 0.54) to (11.33, 0.12);
   \draw[color=navy, -{Stealth[length=3.5pt]}, thin] (12.15, 0.54) to (12.47, 0.12);
 
-  % Legend box (cleanly positioned in upper right away from stems)
+  % Legend box
   \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=4pt, font=\scriptsize, anchor=north east] at (13.15, 3.82) {
     \begin{tabular}{@{}cl@{}}
-      \tikz\node[diamond,fill=crimson,inner sep=1.8pt]{}; & Sporadic coset peak ($\exc > 0$) \\
-      \tikz\node[rectangle,fill=navy,inner sep=1.8pt]{}; & Coset boundary twin ($\exc = 0$) \\
+      \tikz\node[diamond,fill=crimson,inner sep=1.8pt,rounded corners=0pt]{}; & Sporadic coset peak ($\exc > 0$) \\
+      \tikz\node[rectangle,fill=navy,inner sep=1.8pt,rounded corners=0pt]{}; & Coset boundary twin ($\exc = 0$) \\
       \tikz\fill[gold] (0,0) circle (2.3pt); & Non-dih.\ short sum ($\exc = 0$) \\
       \tikz\fill[forest] (0,0) circle (2.2pt); & Dihedral-only $\exc = 0$
     \end{tabular}
@@ -987,6 +1365,130 @@ Table~\ref{tab:sporadic} records the concrete coding-theoretic impact of these t
 \caption{Prime-subgroup Sylvester excess landscape across primes~$p$. Among all primes in~$\N$, only $(31,10)$, $(41,8)$, and $(43,7)$ produce positive cyclotomic coset excess ($\exc = +4, +2, +1$); non-dihedral short vanishing sums turn on at $p = 17$ ($\exc = 0$); and exhaustive certification through $H_{19}$ proves $\exc \le 0$ for every prime $p \le 19$.}
 \label{fig:landscape}
 \end{figure}
+
+\subsection{Monic Algebraic-Unit Integrality, All-\texorpdfstring{$m$}{m} Half-Circle Rigidity, and Complete All-Primes Closure for \texorpdfstring{$m \in \{2, \dots, 18\}$}{m in {2..18}}}
+
+Theorem~\ref{thm:dirichlet_exhaustion} determines every root of unity dividing $M_H(x)$, leaving the question of whether $M_H(x)$ can ever have a \emph{non-cyclotomic} algebraic root outside $\{0\} \cup \mu_\infty$. We now reveal the exact integer-polynomial structure of $M_H(x)$, prove that every nonzero root is an algebraic unit, prove All-$m$ Half-Circle Rigidity for all $m \ge 2$ above an explicit threshold $B(m)$, and close the non-cyclotomic question across \emph{all} primes $p \in \N$ for every $m \in \{2, 3, \dots, 18\}$.
+
+\begin{theorem}[{Exact $\Z[x]$ Character Decomposition, Monic Unit Integrality, and Kronecker Elimination}]
+\label{thm:unit_integrality}
+Let $p > 3$ be prime, let $H \le \F_p^*$ have order $m \ge 2$ and index $e = (p-1)/m \ge 3$, and let $G = \F_p^*/H$ index the cosets $C_k$ ($k \in G$, $C_0 = H$). For $1 \le d \le m - 1$ and $k \in G$, define
+\[
+  n_d(k) := \frac{1}{m}\#\left\{S \subset H : |S| = d,\; \sum_{a \in S} a \in C_k\right\}.
+\]
+Then unconditionally:
+\begin{enumerate}
+  \item \textbf{Free-action integrality:} $n_d(k) \in \Z_{\ge 0}$ is an exact nonnegative integer for every $1 \le d \le m - 1$ and $k \in G$, with $n_1(k) = \mathbf{1}[k = 0]$ and $n_{m-1}(k) = \mathbf{1}[k = -1]$.
+  \item \textbf{Exact $\Z[x]$ and character decompositions:} Setting $Q_k(x) := \sum_{d=1}^{m-1} (-1)^d n_d(k) x^{m-d} \in \Z[x]$, $R_{k_1, k_2}(x) := Q_{k_1}(x) - Q_{k_2}(x) \in \Z[x]$, and $P_{H, \psi}(x) := \sum_{k \in G} \overline{\psi}(k) Q_k(x) \in \Z[\zeta_e][x]$ for each nontrivial character $\psi \in G^\wedge \setminus \{1\}$, we have $\sum_{j \in G} \psi(j) V_{C_j}(x) = \tau(\psi) P_{H, \psi}(x)$ and
+  \[
+    M_H(x) = \gcd_{\psi \neq 1} P_{H, \psi}(x) = \gcd_{k \in G \setminus \{0\}} R_{0, k}(x) \in \Z[x],
+  \]
+  where $-P_{H, \psi}(x)/x \in \Z[\zeta_e][x]$ is monic of degree $m - 2$ with constant term $(-1)^m \psi(-1) \in \{+1, -1\}$.
+  \item \textbf{Algebraic-unit roots and Kronecker unit-circle elimination:} The quotient $M_H(x)/x$ is a \emph{monic} polynomial in $\Z[x]$ with constant term $\pm 1$. Consequently, every nonzero root of $M_H(x)$ is an algebraic unit; by Kronecker's theorem~\cite{Kronecker1857}, no non-cyclotomic irreducible factor of $M_H(x)$ can have all its Galois conjugates on~$S^1$ (every non-cyclotomic factor must have a root $r \in \C$ with $|r| > 1$ and a conjugate with modulus $< 1$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The subgroup $H$ acts on $\{S \subset H : |S| = d,\; \sum_{a \in S} a \in C_k\}$ by multiplication $S \mapsto hS$. If $h \in H \setminus \{1\}$ stabilizes~$S$, then $h(\sum_{a \in S} a) = \sum_{a \in S} a$, so $(h - 1)\sum_{a \in S} a = 0$ in the field $\F_p$, forcing $\sum_{a \in S} a = 0 \notin C_k$ (formalized over any integral domain with empty axiom set \texttt{[]} in \texttt{Lean8\_MH\_UnitIntegralityAndHalfCircle.lean}, \texttt{stabilizer\_forces\_zero\_sum}). Hence the action is free, every orbit has size~$m$, and $n_d(k) \in \Z_{\ge 0}$. For $d = 1$, $S = \{a\}$ sums to $a \in C_0$; for $d = m - 1$, $\sum_{a \in H} a = 0$ gives $\sum(H \setminus \{a\}) = -a \in C_{-1}$.
+
+(2) Writing $\eta_r := \sum_{b \in C_r} \zeta_p^b$ for the Gauss periods and $N_d(0) := \#\{S \subset H : |S| = d, \sum S = 0\}$, each $H$-orbit counted by $n_d(k)$ produces sums sweeping over $C_{jk}$ once when multiplied by $c_j \in C_j$, yielding $e_d(C_j) = N_d(0) + \sum_{k \in G} n_d(k) \eta_{jk}$ for $1 \le d \le m - 1$ (and $e_0(C_j) = e_m(C_j) = 1$). Summing against any nontrivial character $\psi \in G^\wedge \setminus \{1\}$ kills $1$ and $N_d(0)$ while turning $\sum_{j \in G} \psi(j)\eta_{jk}$ into $\overline{\psi}(k)\tau(\psi)$ ($\tau(\psi) \neq 0$), so $\sum_{j \in G} \psi(j) V_{C_j}(x) = \tau(\psi) P_{H, \psi}(x)$. By Fourier inversion on the $(e-1)$-dimensional zero-mean subspace of $\C^G$, the families $\{V_{C_j} - V_{C_0}\}_{j \neq 0}$, $\{P_{H, \psi}\}_{\psi \neq 1}$, and $\{R_{0, k}\}_{k \neq 0}$ generate the exact same ideal in $\Q(\zeta_e)[x]$, hence share the exact same monic GCD $M_H(x) \in \Q[x]$. From $n_1(0) = 1$ and $n_{m-1}(-1) = 1$, $-P_{H, \psi}(x)/x$ is monic in $\Z[\zeta_e][x]$ with constant term $(-1)^m \psi(-1) \in \{\pm 1\}$.
+
+(3) Because $M_H(x)/x \in \Q[x]$ is monic and divides the monic polynomial $-P_{H, \psi}(x)/x \in \Z[\zeta_e][x]$, all roots of $M_H(x)/x$ are algebraic integers, so $M_H(x)/x \in \Z[x]$ by Gauss's Lemma. Its constant term $c_0 \in \Z$ divides $\pm 1$ in $\Z[\zeta_e]$, forcing $c_0^{\varphi(e)} \mid 1$ in $\Z$ and hence $c_0 \in \{\pm 1\}$. Therefore every nonzero root of $M_H(x)$ is an algebraic unit; Kronecker's theorem~\cite{Kronecker1857} immediately rules out any non-cyclotomic factor whose conjugates all lie on~$S^1$.
+\end{proof}
+
+As a first payoff of the character polynomials $P_{H, \psi}(x)$, we close all $m \in \{2, 3, 4, 5, 6\}$ purely algebraically for every prime $p \in \N$.
+
+\begin{proposition}[Pure-Algebraic All-Primes Closure for $m \in \{2, 3, 4, 5, 6\}$]
+\label{prop:m2_to_6}
+For every $m \in \{2, 3, 4, 5, 6\}$ and every prime $p \equiv 1 \pmod m$ with $e = (p-1)/m \ge 3$, $M_H(x) \mid U(x)$ unconditionally. Specifically, $M_H(x) = x$ for every such pair except $(m, p) = (5, 31)$, where $M_H(x) = x(x + 1)$.
+\end{proposition}
+\begin{proof}
+We examine each $m$ via $P_{H, \psi}(x)$:
+\begin{itemize}
+  \item $m = 2$ ($p \ge 7$): $P_{H, \psi}(x) = -x$, so $M_H(x) = x$.
+  \item $m = 3$ ($p \ge 13$): $m$ is odd, so $e \ge 4$ is even and $G^\wedge$ contains both a nontrivial even character $\psi_e$ ($P_{H, \psi_e}(x) = -x(x - 1)$) and an odd character $\psi_o$ ($P_{H, \psi_o}(x) = -x(x + 1)$). Hence $M_H(x) \mid \gcd(x(x-1), x(x+1)) = x$.
+  \item $m = 4$ ($p \ge 13$, $e \ge 3$): Writing $H = \{1, \omega, -1, -\omega\}$ ($\omega^2 = -1$), the $2$-subsets with nonzero sum form the single orbit $H \cdot \{1, \omega\}$, giving $P_{H, \psi}(x) = -x(x^2 - \overline{\psi}(1 + \omega) x + 1)$. Any nonzero root~$r$ of $M_H$ forces $r + r^{-1} = \overline{\psi}(1 + \omega)$ constant across all $\psi \neq 1$; taking a generator $\psi_1$ of $G^\wedge$ and $\psi_1^2 \neq 1$ (since $e \ge 3$) forces $\psi_1(1 + \omega) = 1$, i.e.\ $1 + \omega \in H$. Then $(1 + \omega)^4 = (2\omega)^2 = -4 \equiv 1 \pmod p \implies p \mid 5$, impossible for $p \ge 13$. Thus $M_H(x) = x$.
+  \item $m = 5$ ($p \ge 31$, $e \ge 6$ even): Writing $H = \langle h \rangle$, $-1 \notin H$, the $10$ pairs split into $H \cdot \{1, h\}$ and $H \cdot \{1, h^2\}$, and complementation $S \mapsto H \setminus S$ gives $n_3(k) = n_2(-k)$. Setting $c_2(\psi) := \overline{\psi}(1 + h) + \overline{\psi}(1 + h^2)$ yields
+  \[
+    P_{H, \psi}(x) = -x\bigl(x - \psi(-1)\bigr)\bigl(x^2 + (\psi(-1) - c_2(\psi)) x + 1\bigr).
+  \]
+  If $M_H(x)$ has any root $r \notin \{0, \pm 1\}$, then $t := r + r^{-1} = c_2(\psi) - \psi(-1)$ is constant across all $\psi \neq 1$ and invariant under $\Gal(\Q(\zeta_e)/\Q)$, hence $t \in \Z[\zeta_e] \cap \Q = \Z$. Summing $c_2(\psi) = t + \psi(-1)$ over all $\psi \in G^\wedge$ (using $c_2(1) = 2$ and $\sum_\psi \psi(-1) = 0$) gives
+  \[
+    (e - 1) t + 1 = e\bigl(\mathbf{1}[1 + h \in H] + \mathbf{1}[1 + h^2 \in H]\bigr) \in \{0, e, 2e\}.
+  \]
+  By \texttt{Lean8} (\texttt{m5\_orthogonality\_forces\_t1}), for every $e \ge 4$ this uniquely forces $t = 1$ ($r = \zeta_6^{\pm 1}$, dividing $U(x)$). Hence $M_H(x) \mid U(x)$; by Theorem~\ref{thm:dirichlet_exhaustion}, the only nontrivial pair with $m = 5, e \ge 3$ is $p \mid 2^5 - 1 = 31$, giving $M_H(x) = x(x + 1)$ at $(5, 31)$.
+  \item $m = 6$ ($p \ge 19$, $e \ge 3$): Writing $H = \langle \omega \rangle$ ($\omega^2 - \omega + 1 = 0$), direct orbit counting yields $c_2(\psi) = c_4(\psi) = 1 + \overline{\psi}(1 + \omega)$ (from $1 + \omega^2 = \omega \in H$ and $1 + \omega$) and $c_3(\psi) = 2 + \overline{\psi}(2)$ (from antipodal triples and $1 + \omega + \omega^2 = 2\omega$). Dividing $P_{H, \psi}(x)$ by $-x^3$ and substituting $t := x + x^{-1}$ cancels the constant terms:
+  \[
+    -\frac{P_{H, \psi}(x)}{x^3} = t^2 - \bigl(1 + \overline{\psi}(1 + \omega)\bigr) t + \overline{\psi}(2).
+  \]
+  For every prime $p \ge 19$, $(1 + \omega)^6 = (3\omega)^3 = -27 \not\equiv 1 \pmod p$ ($p \nmid 28$) and $2^6 = 64 \not\equiv 1 \pmod p$ ($p \nmid 63$), so $1 + \omega \notin H$ and $2 \notin H$. Because $2 \notin H$, the constant term $\overline{\psi}(2)$ varies nontrivially across $\psi \neq 1$, ruling out $\deg(M_H/x) = 4$; hence any nonzero root~$r$ of $M_H$ yields a unique common root $t = r + r^{-1}$ of the quadratics $T^2 - (1 + \overline{\psi}(1+\omega))T + \overline{\psi}(2) \in \Z[\zeta_e][T]$, which is therefore $\Gal(\Q(\zeta_e)/\Q)$-invariant and thus $t \in \Z$. Summing over all $e - 1$ nontrivial characters $\psi \neq 1$ yields
+  \[
+    (e - 1) t^2 - (e - 2) t - 1 = \bigl((e - 1) t + 1\bigr)(t - 1) = 0.
+  \]
+  By \texttt{Lean8} (\texttt{m6\_orthogonality\_forces\_t1}), for every $e \ge 3$ and $t \in \Z$ this forces $t = 1$. Substituting $t = 1$ back gives $\overline{\psi}(1 + \omega) = \overline{\psi}(2)$ for all $\psi \neq 1$, forcing $2(1 + \omega)^{-1} \in H$, hence $(2/(1 + \omega))^6 = -64/27 \equiv 1 \pmod p \implies p \mid 91 = 7 \cdot 13$, impossible for $p \ge 19$. Thus $M_H(x) = x$. \qedhere
+\end{itemize}
+\end{proof}
+
+We now prove the All-$m$ Half-Circle Rigidity Theorem, which forces $M_H(x) = x$ identically for every $m \ge 2$ above an explicit prime threshold $B(m)$, reducing the entire infinite family of primes for any fixed~$m$ to a finite, exact norm-factorization computation.
+
+\begin{theorem}[All-$m$ Half-Circle Rigidity Theorem]
+\label{thm:half_circle}
+Let $m \ge 2$, let $d_{\max} := \lceil m/2 \rceil = \lfloor (m+1)/2 \rfloor$, and define the half-circle arc $S_{\max} := \{1, \zeta_m, \dots, \zeta_m^{d_{\max} - 1}\} \subset \mu_m$ with arc sum $s_{\max} := \sum_{a \in S_{\max}} a \in \Z[\zeta_m]$. Set
+\begin{align*}
+  \mathrm{unhit}(m) &:= \begin{cases}
+    2^m - 1 & (m \text{ odd}), \\
+    2^{m-1} + 2^{m/2 - 1} & (m \ge 4 \text{ even}),
+  \end{cases} \\
+  B(m) &:= \max\!\left(\mathrm{unhit}(m),\; \prod_{\substack{1 \le r \le m \\ \gcd(r, m) = 1}} \bigl(|s_{\max}| + |\sigma_r(s_{\max})|\bigr)\right).
+\end{align*}
+Then:
+\begin{enumerate}
+  \item \textbf{Strict half-circle separation:} Setting $u := e^{i\pi(d_{\max} - 1)/m}$, we have $\mathrm{Re}(\zeta_m^j \bar{u}) > 0$ strictly for $0 \le j < d_{\max}$ and $\mathrm{Re}(\zeta_m^j \bar{u}) < 0$ strictly for $d_{\max} \le j < m$. Consequently, $s_{\max} \neq 0$, $S_{\max}$ is the unique subset of~$\mu_m$ summing to $s_{\max}$, and $\alpha(S) := \sum_{a \in S} a - s_{\max} \neq 0$ in $\Z[\zeta_m]$ for every $S \neq S_{\max}$.
+  \item \textbf{Exact unhit-coset threshold:} For every prime $p \equiv 1 \pmod m$ ($e = (p-1)/m \ge 3$) with $p > \mathrm{unhit}(m)$, there exists an unhit coset $C_{k^*}$ with $n_d(k^*) = 0$ for all $1 \le d \le m - 1$, so $M_H(x) \mid Q_k(x)$ for every coset $k \in G$.
+  \item \textbf{All-large-$p$ triviality:} If $p > \mathrm{unhit}(m)$ divides neither $N_{\Q(\zeta_m)/\Q}(s_{\max})$ nor $N_{\Q(\zeta_m)/\Q}(\alpha(S))$ for any nonempty proper subset $S \subsetneq \mu_m$ with $|S| \neq d_{\max}$ (automatically satisfied for every prime $p > B(m)$), then $Q_{k_{\max}}(x) = (-1)^{d_{\max}} n_{d_{\max}}(k_{\max}) x^{m - d_{\max}}$ is a nonzero pure monomial, forcing $M_H(x) = x$ identically.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For $0 \le j < m$, $\mathrm{Re}(\zeta_m^j \bar{u}) = \cos\bigl(\frac{\pi}{m}(2j - (d_{\max} - 1))\bigr)$. By \texttt{Lean8} (\texttt{half\_circle\_\allowbreak non\_orthogonal}), $4j \neq 2(d_{\max} - 1) + m$ and $4j + m \neq 2(d_{\max} - 1)$ for all $m \ge 2$ and all $j \in \N$, so the angle never hits $\pm\pi/2$: it lies strictly inside $(-\pi/2, \pi/2)$ for $0 \le j < d_{\max}$ and strictly inside $(\pi/2, 3\pi/2)$ for $d_{\max} \le j < m$. Hence $\mathrm{Re}(\bar{u} \sum_{a \in S} a) < \mathrm{Re}(\bar{u} s_{\max}) = |s_{\max}|$ strictly for every $S \neq S_{\max}$, proving both $s_{\max} \neq 0$ and $\alpha(S) \neq 0$.
+
+(2) By Theorem~\ref{thm:unit_integrality}(1), each hit coset absorbs at least one $H$-orbit of size~$m$ among the $2^m - 2$ nonempty proper subsets of~$H$. For odd~$m$, $p > 2^m - 1$ gives $me = p - 1 > 2^m - 2$, forcing an unhit coset $C_{k^*}$. For even $m = 2\ell \ge 4$, $-1 \in H$ makes complementation $S \mapsto H \setminus S$ preserve the coset of $\sum S$. Let $P$ be the number of hit cosets containing an orbit whose complement is a distinct $H$-orbit (contributing $\ge 2m$ subsets) and $F$ be the number of hit cosets containing only complement-invariant orbits ($H \setminus S = h S$ for some $h \in H$). For any such~$S$, $h^2 S = S$; since $\sum S \neq 0$, free-action integrality forces $h^2 = 1$, hence $h = -1$ ($H \setminus S = -S$), meaning $S$ picks one element from each of the $\ell$ antipodal pairs $\{a, -a\} \subset H$. There are exactly $2^\ell$ such subsets, giving $m F \le 2^\ell$ and $m(2P + F) \le 2^m - 2$. Any prime $p > \mathrm{unhit}(m) = 2^{m-1} + 2^{\ell - 1}$ satisfies $me = p - 1 > 2^{m-1} + 2^{\ell - 1} - 1$, which by \texttt{Lean8} (\texttt{even\_m\_unhit\_\allowbreak coset\_bound}) implies $P + F < e$, guaranteeing an unhit coset $C_{k^*}$ ($Q_{k^*} = 0$, hence $M_H \mid R_{k, k^*} = Q_k$ for all $k \in G$).
+
+(3) Since $p \equiv 1 \pmod m$ splits completely in $\Q(\zeta_m)$, pick a prime ideal $\mathfrak{p} \mid p$ in $\Z[\zeta_m]$ with $\Z[\zeta_m]/\mathfrak{p} \cong \F_p$ mapping $\mu_m$ onto $H$. If $p \nmid N_{\Q(\zeta_m)/\Q}(s_{\max})$, then $\bar{s}_{\max} := s_{\max} \bmod \mathfrak{p} \neq 0$ defines a coset $C_{k_{\max}}$ with $n_{d_{\max}}(k_{\max}) \ge 1$. If $n_d(k_{\max}) > 0$ for some $d \neq d_{\max}$, then some $S \subset \mu_m$ of size~$d$ satisfies $\sum_{a \in S} a \equiv h s_{\max} \pmod{\mathfrak{p}}$ ($h \in \mu_m$), so replacing $S$ by $h^{-1} S$ gives $\alpha(h^{-1} S) \equiv 0 \pmod{\mathfrak{p}}$ and hence $p \mid N_{\Q(\zeta_m)/\Q}(\alpha(h^{-1} S))$. Excluding all such primes makes $Q_{k_{\max}}(x) = (-1)^{d_{\max}} n_{d_{\max}}(k_{\max}) x^{m - d_{\max}}$ a nonzero pure monomial. Since every open half-plane contains at most $d_{\max}$ roots of unity, $|\sum_{a \in T} a| \le |s_{\max}|$ for every $T \subseteq \mu_m$, so $|\sigma_r(\alpha(S))| \le |s_{\max}| + |\sigma_r(s_{\max})|$ for every $\sigma_r \in \Gal(\Q(\zeta_m)/\Q)$, ensuring $|N_{\Q(\zeta_m)/\Q}(\alpha(S))| \le B(m)$ and $|N_{\Q(\zeta_m)/\Q}(s_{\max})| \le B(m)$. Finally, $M_H(x) \mid x^{m - d_{\max}}$ together with $v_0(M_H) = 1$ (Theorem~\ref{thm:dirichlet_exhaustion}) forces $M_H(x) = x$.
+\end{proof}
+
+\begin{corollary}[Complete All-Primes Closure of Non-Cyclotomic Roots for Every $m \in \{2, \dots, 18\}$]
+\label{cor:m2_to_18_closure}
+Since $\deg U = 9$, the subgroup orders $m \in \{2, 3, \dots, 18\}$ exhaust all $17$ orders for which $2\deg M_H^{\mathrm{cyc}} - m \ge 0$ is arithmetically possible. Combining Proposition~\ref{prop:m2_to_6} ($m = 2, \dots, 6$) with exact \texttt{\_\_int128} Bareiss norm enumeration (\texttt{certify\_target2\_c99.c}, \texttt{certify\_m17\_c99.c}) and exact $\Z[x]$ GCD verification (\texttt{verify\_wave140\_exact.py}) across all $552$ remaining candidate pairs yields Table~\ref{tab:target2_closure}: for \emph{every} $m \in \{2, 3, \dots, 18\}$ and \emph{every} prime $p \in \N$ ($e \ge 3$), $M_H(x)$ has \textbf{zero} non-cyclotomic roots ($M_H(x) \mid U(x)$ unconditionally), and there are \textbf{exactly $24$} nontrivial $(m, p)$ pairs with $M_H(x) \neq x$ in all of~$\N$.
+\end{corollary}
+
+\begin{table}[t]
+\centering
+\caption{Complete all-primes closure of non-cyclotomic roots of $M_H(x)$ for every $m \in \{2, \dots, 18\}$ (\texttt{certify\_target2\_c99.c}, \texttt{certify\_m17\_c99.c}, \texttt{verify\_wave140\_exact.py}, \texttt{Lean8}). Every single one of the exact $24$ nontrivial pairs across all $p \in \N$ divides $U(x)$, including the Mersenne primes $127, 8191, 131071$, the Fermat prime $257$, and the Wieferich prime $1093$.}
+\label{tab:target2_closure}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}c c r r r r r >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textcolor{navy}{\textbf{$m$}} & \textcolor{navy}{\textbf{$\varphi(m)$}} & \textcolor{navy}{\textbf{$\mathrm{unhit}(m)$}} & \textcolor{navy}{\textbf{Max $|N(\alpha)|$}} & \textcolor{navy}{\textbf{Cand.\ $p$}} & \textcolor{navy}{\textbf{Monom.}} & \textcolor{navy}{\textbf{$\Z[x]$}} & \textcolor{navy}{\textbf{All Nontrivial $M_H \neq x$ Across ALL $p \in \N$ (ALL $\mid U$)}} \\
+\midrule
+$2\dots 6$ & $1\dots 4$ & $2\dots 36$ & $\le 53$ & All $p$ & Alg. & $36$ & $(5, 31): x(x+1)$ only \\
+$7$ & $6$ & $127$ & $169$ & $5$ & $1$ & $4$ & $(7, 43): x(x^3{+}1)$; $(7, 127): x(x{+}1)$ \\
+$8$ & $4$ & $136$ & $137$ & $6$ & $4$ & $2$ & $(8, 41): x(x^4{+}x^2{+}1)$ \\
+$9$ & $6$ & $511$ & $433$ & $13$ & $5$ & $8$ & $(9, 73): x(x{+}1)$ \\
+$10$ & $4$ & $528$ & $361$ & $22$ & $13$ & $9$ & $(10, 31): \deg 7$; $(10, 61): x(x^4{+}x^2{+}1)$ \\
+$11$ & $10$ & $2{,}047$ & $16{,}721$ & $71$ & $58$ & $13$ & $(11, 89): x(x{+}1)$; $(11, 683): x(x^3{+}1)$ \\
+$12$ & $4$ & $2{,}080$ & $577$ & $72$ & $60$ & $12$ & $(12, 73): x(x^4{+}x^2{+}1)$ \\
+$13$ & $12$ & $8{,}191$ & $196{,}769$ & $282$ & $251$ & $31$ & $(13, 2731): x(x^3{+}1)$; $(13, 8191): x(x{+}1)$ \\
+$14$ & $6$ & $8{,}256$ & $10{,}991$ & $170$ & $138$ & $32$ & $(14, 43), (14, 127): \deg 7$; $(14, 547), (14, 1093): x(x^4{+}x^2{+}1)$ \\
+$15$ & $8$ & $32{,}767$ & $35{,}851$ & $430$ & $330$ & $100$ & $(15, 151): x(x{+}1)$; $(15, 331): x(x^3{+}1)$ \\
+$16$ & $8$ & $32{,}896$ & $130{,}577$ & $470$ & $418$ & $52$ & $(16, 193): x(x^4{+}x^2{+}1)$; $(16, 257): \deg 7$ \\
+$17$ & $16$ & $131{,}071$ & $50{,}709{,}199$ & $5{,}976$ & $5{,}810$ & $166$ & $(17, 43691): x(x^3{+}1)$; $(17, 131071): x(x{+}1)$ \\
+$18$ & $6$ & $131{,}328$ & $30{,}673$ & $2{,}038$ & $1{,}951$ & $87$ & $(18, 73): \deg 7$; $(18, 757): x(x^4{+}x^2{+}1)$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All four nontrivial polynomial patterns appearing across the $24$ pairs in Table~\ref{tab:target2_closure} ($x(x+1)$, $x(x^3+1)$, $x(x^4+x^2+1)$, and the $\deg 7$ factor $x(x+1)^2(x^2+1)(x^2-x+1)$), together with exact $\Z[x]$ B\'ezout-GCD identities for the three sporadic positive-excess orders $(31, 10)$, $(41, 8)$, and $(43, 7)$, are kernel-checked by pure \texttt{rfl} with empty axiom set \texttt{[]} in \texttt{Lean8\_MH\_UnitIntegralityAndHalfCircle.lean}.
 
 %=============================================================================
 \section{The Eulerian Congruence Theorem for Cyclotomic Coset Differences}
@@ -1039,7 +1541,7 @@ Apply the differential operator $(x\frac{d}{dx})^m = \sum_{k=1}^m S(m, k) x^k \f
 \[
   x A_{m-1}(x) = \sum_{k=1}^m (k-1)!\, S(m, k)\, x^k (1 - x)^{m - k}.
 \]
-Applying the reciprocal involution $x \mapsto x^{-1}$ and multiplying by $x^m$ turns the right-hand side into $\sum_{k=1}^m (k-1)!\, S(m, k)\,(x - 1)^{m - k}$, while palindromicity $x^{m-2} A_{m-1}(x^{-1}) = A_{m-1}(x)$ preserves $x^m \cdot x^{-1} A_{m-1}(x^{-1}) = x A_{m-1}(x)$! Substituting~\eqref{eq:stirling_eulerian} yields~\eqref{eq:eulerian_cong}. Finally, since $M_H(x) \mid (V_{C_j} - V_{C_0})$ in $\Z[\zeta_p][x]$ (as $M_H$ is monic in $\Z[x]$) and $M_H(x)$ is coprime to~$\pi$, $M_H(x)$ divides $(V_{C_j} - V_{C_0})/\pi^m$, hence $M_H(x) \bmod p \mid x A_{m-1}(x) \bmod p$.
+Applying the reciprocal involution $x \mapsto x^{-1}$ and multiplying by $x^m$ turns the right-hand side into $\sum_{k=1}^m (k-1)!\, S(m, k)\,(x - 1)^{m - k}$, while palindromicity $x^{m-2} A_{m-1}(x^{-1}) = A_{m-1}(x)$ preserves $x^m \cdot x^{-1} A_{m-1}(x^{-1}) = x A_{m-1}(x)$! Substituting~\eqref{eq:stirling_eulerian} yields~\eqref{eq:eulerian_cong}. Finally, since $M_H(x) \in \Z[x]$ is monic (Theorem~\ref{thm:unit_integrality}) and divides $V_{C_j} - V_{C_0}$ in $\Z[\zeta_p][x]$ while remaining coprime to~$\pi$, $M_H(x)$ divides $(V_{C_j} - V_{C_0})/\pi^m$, hence $M_H(x) \bmod p \mid x A_{m-1}(x) \bmod p$.
 \end{proof}
 
 \begin{example}[Worked Eulerian verification on the sporadic and boundary primes]
@@ -1055,7 +1557,7 @@ displaying $M_H(x) = x(x+1)(x^2 - x + 1) = x^4 + x$ explicitly! All five modular
 \label{sec:computational}
 %=============================================================================
 
-The analytic results of Sections~\ref{sec:positive} to~\ref{sec:eulerian} resolve all $d_1 = d_2 = 1$ triples and all cyclotomic cosets across all primes~$p$. What about arbitrary \emph{non-coset} triples $(A_0, A_1, A_2) \subset H_p$ with $d_1, d_2 \ge 2$? To probe this frontier ruthlessly, we executed two complementary C99 campaigns compiled with \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}, checking every zero modulo two independent $\sim 10^9$ split primes $q_1, q_2 \equiv 1 \pmod p$ and lifting every candidate to exact $\Z[\zeta_p]/(\Phi_p)$ arithmetic.
+The analytic results of Sections~\ref{sec:positive} to~\ref{sec:eulerian} resolve all $d_1 = d_2 = 1$ triples, breach $c = 1$ in the dense regime $N > \frac{3}{4}p$, and classify all cyclotomic cosets across all primes~$p$. What about arbitrary \emph{non-coset} triples $(A_0, A_1, A_2) \subset H_p$ with $d_1, d_2 \ge 2$? To probe this frontier ruthlessly, we executed two complementary C99 campaigns compiled with \texttt{clang -O3 -Wall -Wextra -Werror -std=c99}, checking every zero modulo two independent $\sim 10^9$ split primes $q_1, q_2 \equiv 1 \pmod p$ and lifting every candidate to exact $\Z[\zeta_p]/(\Phi_p)$ arithmetic.
 
 \subsection{Cosine-Space Amplification and 1.705~Billion Falsification Configurations}
 
@@ -1067,7 +1569,7 @@ Any syzygy $R(x) = S(x + x^{-1})$ factoring through the dihedral quotient $t = x
 
 \begin{table}[t]
 \centering
-\caption{Verbatim compiled C99 and Python falsification ledger ($1{,}705{,}291{,}516$ C99 orbits in Wave~137, zero warnings, dual-$10^9$-prime certified). Across all $1.705+$~billion configurations, zero non-coset $\exc \ge +1$ hits and zero $\exc \ge +5$ hits occurred.}
+\caption{Verbatim compiled C99 and Python falsification ledger ($1{,}705{,}291{,}516$ C99 orbits, zero warnings, dual-$10^9$-prime certified). Across all $1.705+$~billion configurations, zero non-coset $\exc \ge +1$ hits and zero $\exc \ge +5$ hits occurred.}
 \label{tab:falsification}
 \footnotesize
 \setlength{\tabcolsep}{4.5pt}
@@ -1089,7 +1591,7 @@ Direct $H_{19}$ $(4,5,5)$ \& $(5,5,5)$ ($k' = 7$) & $51{,}459{,}408$ & $0$ & $0$
 Direct $H_{19}$ $(4,6,6)$ \& $(5,6,6)$ ($k' = 8$) & $28{,}588{,}560$ & $0$ & $0$ & $\mathbf{0}$ \\
 Direct $H_{19}$ $(4,5,7)$ \& $(5,5,7)$ ($k' = 8$) & $49{,}008{,}960$ & $0$ & $0$ & $\mathbf{0}$ \\
 \midrule
-\textbf{C99 Subtotal (Wave~137)} & $\mathbf{1{,}705{,}291{,}516}$ & $\mathbf{192}$ & $\mathbf{7}$ (coset) & $\mathbf{0}$ \\
+\textbf{C99 Subtotal} & $\mathbf{1{,}705{,}291{,}516}$ & $\mathbf{192}$ & $\mathbf{7}$ (coset) & $\mathbf{0}$ \\
 Single cosets ($+\{1\}$), all $7 \le p \le 250$ & All subgroups & $120$ & $3$ ($\{31,41,43\}$) & $\mathbf{0}$ \\
 Coset unions ($+\{1\}$), $p \le 151$ ($4 \le e \le 9$) & All unions & $20{,}705$ & $2$ ($H_{31}$ only) & $\mathbf{0}$ \\
 \bottomrule
@@ -1108,9 +1610,19 @@ Table~\ref{tab:falsification} reveals a striking dichotomy:
   \item \textbf{Complete rigidity at $\exc \ge +1$:} Not a single one of those hundreds of non-dihedral $\exc = 0$ hits extends by even one extra point to $\exc = +1$. On $H_{31}$ cosine $(5,5,5)$, the unique hit is $\langle -2 \rangle$ at $\exc_x = +4$ (zero at $+5$); on $H_{41}$ cosine $(4,4,4)$, all $6$ hits among $436.5$~million orbits are the $6$ coset triples of $\langle 3 \rangle$.
 \end{enumerate}
 
+\begin{remark}[Honest ledger of falsified intermediate hypotheses]
+\label{rem:falsified_dead_ends}
+To save future investigators from unproductive routes, we record five natural hypotheses explicitly falsified during the construction of Sections~\ref{sec:galois_pollard} and~\ref{sec:cyclotomic}:
+(i)~On all $7$ characteristic-$0$ $(3, m, m+1)$ hits in \texttt{verify\_wave137\_exact.py}, the unit-circle root $c \in \Q(\zeta_p)$ of $q_1(x) = x - c$ has full degree $p - 1$ and large denominator ($> 500$), so $c$ is \emph{not} an algebraic integer and Kronecker's theorem does not classify $d_1 = 2, d_2 = 1$.
+(ii)~A $2$-color symmetric Loewner matrix on $A_0 \cup A_2$ has rank $\le D$ whenever $a_0 + a_2 \le 2D$ (automatic since $a_j \le D$); any Loewner obstruction must couple all three colors simultaneously.
+(iii)~For $p = 61, m = 20, e = 3$, numerical search locates $r \approx 1.0373\, e^{2.2410 i}$ with $\max_j |\log|V_{C_j}(r)/V_{C_0}(r)|| < 5.2 \times 10^{-6}$ (with large phase discrepancy $2.252$), showing that modulus equality alone cannot exclude $|r| > 1$ for $e = 3$ without phase or $\Z[x]$ rigidity.
+(iv)~Although $a(a-1) - T_3(A) \ge a^2/2$ holds empirically for $a \le p/3$, simulated annealing on $p = 31$ beats intervals at $a/p \in \{0.387, 0.452, 0.484\}$ (dropping to $0.427 a^2$ at $a = 15$), validating Pollard's universal $a^2/4$ bound across all $2a \le p$.
+(v)~In the sparse regime $N \ll p$, naive global averaging over all $r \in \F_p^*$ is swamped by clumping dilations (such as $r = 1$ on contiguous intervals), even though simulated annealing never drove $\max_r \zdp(rS)/N$ below $0.25$ on sparse sets.
+\end{remark}
+
 \subsection{Eleven Unconditional Beyond-Johnson Plain Reed-Solomon Codes}
 
-Combining Corollary~\ref{cor:kummer_consequences} (settling all $k' \le 5$ at $\exc \ge +1$ and all $(3, k'-1, k'-1)$) with complete exhaustive $\exc = +1$ C99 verification across all remaining partitions of $H_{13}$ ($k' = 6$: $0/8{,}316$), $H_{17}$ ($k' \in \{6, 7, 8\}$: $0/18{,}227{,}580$), and $H_{19}$ ($k' = 9$: $0/8{,}168{,}160$; $k' \in \{6, 7, 8\}$ in Table~\ref{tab:falsification}: $0/204{,}304{,}000$), together with the uniform transfer bound of Theorem~\ref{thm:hermitian}(4), yields our flagship explicit code family:
+Combining Corollary~\ref{cor:kummer_consequences} (settling all $k' \le 5$ at $\exc \ge +1$ and all $(3, k'-1, k'-1)$) with complete exhaustive $\exc = +1$ C99 verification across all remaining partitions of $H_{13}$ ($k' = 6$: $0/8{,}316$), $H_{17}$ ($k' \in \{6, 7, 8\}$: $0/18{,}227{,}580$), and $H_{19}$ ($k' = 9$: $0/8{,}168{,}160$; $k' \in \{6, 7, 8\}$ in Table~\ref{tab:falsification}: $0/204{,}304{,}000$), together with the uniform transfer bound of Theorem~\ref{thm:hermitian}(4), yields our flagship explicit finite-length beyond-Johnson code family:
 
 \begin{theorem}[Eleven Unconditional Beyond-Johnson Plain RS Codes]
 \label{thm:11codes}
@@ -1145,7 +1657,7 @@ $H_{19}$ & $14$ & $0.737$ & $16$ & $16.310$ & $0.310$ & Kummer + Exhaustive & $1
 \end{tabular}
 \end{table}
 
-Figure~\ref{fig:phase_diagram} plots all $11$ certified beyond-Johnson points inside the rate-agreement wedge between $(2\rho + 1)/3$ and $\sqrt{\rho}$, contrasting them directly with the sporadic $H_{31}$ $(k=14, A=21)$ excursion above $\sqrt{\rho}$ and the Zero-Sum $100\%$ proximity-gap saturation point on $H_{23}$ $(k=6, A=8)$.
+Figure~\ref{fig:phase_diagram} plots the global rate-agreement phase diagram: all $11$ certified beyond-Johnson points inside the wedge between $(2\rho + 1)/3$ and $\sqrt{\rho}$, the unconditional prime-$H_p$ Galois-Pollard separation arc from Theorem~\ref{thm:linear_separation} (zoomed in Figure~\ref{fig:separation}), the sporadic $H_{31}$ $(k=14, A=21)$ excursion above $\sqrt{\rho}$, and the Zero-Sum $100\%$ proximity-gap saturation point on $H_{23}$ $(k=6, A=8)$.
 
 \begin{figure}[t]
 \centering
@@ -1173,15 +1685,18 @@ Figure~\ref{fig:phase_diagram} plots all $11$ certified beyond-Johnson points in
 
   % Capacity diagonal alpha = rho
   \draw[color=slate!55, dotted, line width=0.75pt] (0, 0) to (1, 1);
-  \node[color=slate, font=\scriptsize, rotate=34] at (0.14, 0.10) {Capacity $\alpha = \rho$};
+  \node[color=slate, font=\scriptsize, rotate=34] at (0.115, 0.082) {Capacity $\alpha = \rho$};
 
   % Unique decoding (1 + rho)/2
   \draw[color=slate, dashed, line width=0.8pt] plot[domain=0:1, samples=2] (\x, {0.5 + 0.5*\x});
   \node[color=slate, font=\scriptsize, rotate=19, anchor=south] at (0.68, 0.865) {Unique decoding $(1+\rho)/2$};
 
+  % Prime H_p Galois-Pollard arc on [0.25, 0.378]
+  \draw[color=navy, line width=1.4pt] plot[domain=0.25:0.37799, samples=40] (\x, {1/3 + sqrt(8*\x - 1)/4});
+
   % Johnson bound sqrt(rho)
-  \draw[color=navy, line width=1.25pt] plot[domain=0:1, samples=120] (\x, {sqrt(\x)});
-  \node[color=navy, font=\scriptsize\bfseries, anchor=west] at (0.095, 0.285) {Johnson $\sqrt{\rho}$};
+  \draw[color=navy, line width=1.15pt] plot[domain=0:1, samples=120] (\x, {sqrt(\x)});
+  \node[color=navy, font=\scriptsize\bfseries, align=center, anchor=west] at (0.090, 0.248) {Johnson\\$\sqrt{\rho}$};
 
   % Critical c = 1/4 tangent line (9*rho + 4)/12
   \draw[color=gold, densely dashed, line width=0.95pt] plot[domain=0:1, samples=2] (\x, {(9*\x + 4)/12});
@@ -1215,25 +1730,26 @@ Figure~\ref{fig:phase_diagram} plots all $11$ certified beyond-Johnson points in
   \node[color=crimson, font=\scriptsize\bfseries, align=left, anchor=west] at (0.47, 0.42) {Zero-Sum $H_{23}$ ($k=6, A=8$):\\$100\%$ of $\F_{2347}$ bad!};
 
   % Legend
-  \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=4.5pt, font=\scriptsize, anchor=south east] at (0.985, 0.04) {
+  \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=3.4pt, font=\scriptsize, anchor=south east] at (0.985, 0.03) {
     \begin{tabular}{@{}cl@{}}
-      \tikz\fill[forest] (0,0) circle (2.3pt); & $11$ certified beyond-Johnson RS codes ($H_{13}, H_{17}, H_{19}$) \\
-      \tikz\node[diamond,fill=crimson,inner sep=1.7pt]{}; & Sporadic $H_{31}$ coset violation above $\AJ$ \\
-      \tikz\node[rectangle,fill=crimson,inner sep=1.7pt]{}; & Zero-Sum $100\%$ proximity-gap saturation ($H_{23}$) \\
+      \tikz\fill[forest] (0,0) circle (2.2pt); & $11$ certified beyond-Johnson codes ($H_{13}, H_{17}, H_{19}$) \\
+      \tikz\draw[navy, line width=1.4pt] (0,0) to (0.26cm,0); & Galois-Pollard arc $\AHGP(\rho)/p$ (Fig.~\ref{fig:separation}) \\
+      \tikz\node[diamond,fill=crimson,inner sep=1.7pt,rounded corners=0pt]{}; & Sporadic $H_{31}$ coset violation above $\AJ$ \\
+      \tikz\node[rectangle,fill=crimson,inner sep=1.7pt,rounded corners=0pt]{}; & Zero-Sum $100\%$ proximity-gap saturation ($H_{23}$) \\
       \tikz\fill[gold] (0,0) circle (2.0pt); & Exact $c = 1/4$ tangency point $(\rho, \alpha) = (4/9, 2/3)$
     \end{tabular}
   };
 \end{tikzpicture}
-\caption{Rate-agreement phase diagram for plain Reed-Solomon codes on prime-order subgroups~$H_p$. The shaded wedge marks the $L=2$ beyond-Johnson region $(2\rho+1)/3 < \alpha < \sqrt{\rho}$ for $\rho \in (1/4, 1)$, containing all $11$ certified codes on $H_{13}, H_{17}, H_{19}$. The dashed gold line $(9\rho+4)/12$ marks the exact $c = 1/4$ linear-margin threshold tangent to $\sqrt{\rho}$ at $\rho = 4/9$.}
+\caption{Global rate-agreement phase diagram for plain Reed-Solomon codes on prime-order subgroups~$H_p$. The shaded wedge marks the $L=2$ beyond-Johnson region $(2\rho+1)/3 < \alpha < \sqrt{\rho}$ for $\rho \in (1/4, 1)$, containing all $11$ certified codes on $H_{13}, H_{17}, H_{19}$; the navy arc above $\sqrt{\rho}$ marks the unconditional Galois-Pollard separation curve (zoomed in Figure~\ref{fig:separation}), and the dashed gold line $(9\rho+4)/12$ marks the exact $c = 1/4$ asymptotic Johnson threshold tangent to $\sqrt{\rho}$ at $\rho = 4/9$.}
 \label{fig:phase_diagram}
 \end{figure}
 
 %=============================================================================
-\section{The Exact Open Frontier and Metamathematical Barriers}
+\section{The Exact Open Frontier and Three Metamathematical Barriers}
 \label{sec:frontier}
 %=============================================================================
 
-To leave no ambiguity between what is proved unconditionally and what remains open, we isolate the precise quantitative threshold needed for an asymptotic prime-subgroup theorem and prove why two standard approaches cannot cross it.
+To leave no ambiguity between what is proved unconditionally and what remains open, we isolate the precise quantitative threshold needed for an asymptotic beyond-Johnson prime-subgroup theorem and prove three sharp metamathematical barriers mapping the exact reach of circle geometry, local mod-$p$ reduction, and pure real-circle topology.
 
 \begin{proposition}[Exact Linear-Margin Threshold $c < 1/4$]
 \label{prop:c_quarter}
@@ -1244,35 +1760,40 @@ Suppose that for a prime~$p$ and a constant $c \ge 0$, every singular $L=2$ Sylv
 Asymptotically as $p \to \infty$, this agreement bound beats the Johnson bound $\sqrt{kp}$ for some rate $\rho = k/p \in (0, 1)$ if and only if $c < 1/4$. At the boundary $c = 1/4$, $(9k + 4p)^2 \ge 144 k p$ holds for all $k, p \in \N$, with equality at $\rho = 4/9$.
 \end{proposition}
 \begin{proof}
-By Lemma~\ref{lem:exc_coupling} and $k' = k - c_3 \le k$, any $3$-codeword collision at agreement~$A$ satisfies $3A - 2k - p \le \exc \le c k' \le c k$, hence $A \le ((2+c)k + p)/3$. Dividing by~$p$, AM-GM gives
+By Lemma~\ref{lem:exc_coupling} and $k' = k - s \le k$, any $3$-codeword collision at agreement~$A$ satisfies $3A - 2k - p \le \exc \le c k' \le c k$, hence $A \le ((2+c)k + p)/3$. Dividing by~$p$, AM-GM gives
 \[
   \frac{(2+c)\rho + 1}{3} \ge \frac{2\sqrt{2+c}}{3}\sqrt{\rho},
 \]
 with equality at $\rho_* = 1/(2+c) \in (0, 1)$. The factor $\frac{2\sqrt{2+c}}{3}$ is strictly less than~$1$ iff $4(2+c) < 9 \iff c < 1/4$. At $c = 1/4$, $(9k + 4p)^2 - 144kp = (9k - 4p)^2 \ge 0$ (formalized in \texttt{Lean2}, Theorem~\texttt{johnson\_linear\_margin\_threshold}).
 \end{proof}
 
-Kummer cyclotomic-unit rigidity (Corollary~\ref{cor:kummer_consequences}) currently achieves $\exc \le k' - 5$, which corresponds to slope $c = 1$. Why do neither purely complex-analytic circle arguments nor local $z = 1$ reduction methods lower the slope from $c = 1$ below $c = 1/4$?
+Section~\ref{sec:galois_pollard} proved that simultaneous real-circle Galois dilations break the $c = 1$ wall unconditionally down to $c = 22/25 = 0.88$ at full density. How far can purely topological real-circle obstructions push $c$? We now prove a sharp three-barrier theorem establishing that neither complex $S^1$-geometry, nor local $z = 1$ ($\F_p[u]$) reduction, nor purely topological real-circle surplus $\max_r \zdp(rS)$ alone can cross the Johnson threshold $c < 1/4$.
 
-\begin{proposition}[{Blaschke-Cayley $S^1$ and $\F_p[u]$ Barriers}]
-\label{prop:barriers}
-Both relaxations of $H_p \subset \Q(\zeta_p)$ admit unbounded linear excess approaching slope $c = 1$:
+\begin{theorem}[{Three Metamathematical Barriers: $S^1$ Blaschke-Cayley, Local $\F_p[u]$, and the $H_{199}$ Real-Circle Topology Ceiling}]
+\label{thm:three_barriers}
+Three natural relaxations of prime-order cyclotomic rigidity hit sharp quantitative walls above $c = 1/4$:
 \begin{enumerate}
-  \item \textbf{Unit-circle (and composite subgroup) barrier:} For any $D \ge 2$ and any M\"obius transformation $M \in \mathrm{PGL}_2(\C)$ mapping three distinct points of~$S^1$ to $\{0, 1, \infty\}$, the Blaschke-Cayley rational function $R(x) := M(x^D)$ has degree~$D$ and pulls back $\{0, 1, \infty\}$ to $3D$ distinct points on~$S^1$ (in fact inside the composite subgroup $H_{3D}$), giving $\exc = 3D - 2(D+1) = D - 2 = k' - 3$.
-  \item \textbf{Local $z = 1$ ($\F_p[u]$) barrier:} For any prime $p \equiv 1 \pmod 3$ and the index-$3$ subgroup $H \le \F_p^*$ of order $m = (p-1)/3$, the three exponent polynomials $W_{C_j}(u) = \prod_{a \in C_j}(u - a) \equiv u^m - c_j^m \pmod p$ satisfy a constant-coefficient linear relation in $\F_p[u]$ at $k' = m + 1$, giving $\exc_{\F_p} = 3m - 2(m+1) = m - 2 = (p - 7)/3$.
+  \item \textbf{Unit-circle (and composite subgroup) Blaschke-Cayley barrier ($c = 1$):} For any $D \ge 2$ and any M\"obius transformation $M \in \mathrm{PGL}_2(\C)$ mapping three distinct points of~$S^1$ to $\{0, 1, \infty\}$, the Blaschke-Cayley rational function $R(x) := M(x^D)$ has degree~$D$ and pulls back $\{0, 1, \infty\}$ to $3D$ distinct points on~$S^1$ (inside the composite subgroup $H_{3D}$), giving $\exc = 3D - 2(D+1) = D - 2 = k' - 3$.
+  \item \textbf{Local $z = 1$ ($\F_p[u]$) barrier ($c = 1$):} For any prime $p \equiv 1 \pmod 3$ and the index-$3$ subgroup $H \le \F_p^*$ of order $m = (p-1)/3$, the three exponent polynomials $W_{C_j}(u) = \prod_{a \in C_j}(u - a) \equiv u^m - c_j^m \pmod p$ satisfy a constant-coefficient linear relation in $\F_p[u]$ at $k' = m + 1$, giving $\exc_{\F_p} = 3m - 2(m+1) = m - 2 = (p - 7)/3$.
+  \item \textbf{Sharp pure real-circle topology ceiling on $H_{199}$ ($c \ge 61/118 \approx 0.517 > 1/4$):} Any purely topological bound of the form $\max_{r \in \F_p^*} \zdp(rS) \ge \alpha N$ implies via $3k' - 3 - N \ge \alpha N$ an excess bound $\exc \le c(\alpha) k' - \frac{3}{1 + \alpha}$ with exact slope $c(\alpha) = \frac{1 - 2\alpha}{1 + \alpha}$, crossing the Johnson threshold $c < 1/4$ if and only if $\alpha > 1/3$. However, on $p = 199$, the three cubic cosets $C_0, C_1, C_2$ of $H \le \F_{199}^*$ ($m = 66$, $N = 198$, $e = 3$) satisfy
+  \[
+    \zdp(rS) = 38 \qquad \text{identically for EVERY } r \in \F_{199}^*,
+  \]
+  giving $\alpha = 38/198 = 19/99 \approx 0.1919 < 1/3$ and proving that no purely topological $\zdp(rS)$ lower bound can push below slope $c(19/99) = 61/118 \approx 0.51695$ (kernel-certified by pure \texttt{rfl} with empty axiom set \texttt{[]} in \texttt{Lean7}, Theorems~\texttt{cert\_H199\_\allowbreak cols\_match} and \texttt{cert\_H199\_\allowbreak cubic\_cosets\_\allowbreak ceiling}).
 \end{enumerate}
-\end{proposition}
+\end{theorem}
 \begin{proof}
-In~(1), $x^D$ is $D$-to-$1$ on~$S^1$, so $R^{-1}(\{0, 1, \infty\})$ consists of three disjoint $D$-element cosets of $H_D$ on~$S^1$; their union lies in $H_{3D}$ when the three points are chosen as cube roots of unity. Thus $a_0 = a_1 = a_2 = D$, $k' = D + 1$, and $\exc = 3D - 2(D+1) = D - 2$. In~(2), every $a \in C_j = c_j H$ satisfies $a^m \equiv c_j^m \pmod p$, so $W_{C_j}(u) = u^m - c_j^m$ in $\F_p[u]$ lies in the $2$-dimensional space $\mathrm{span}\{u^m, 1\}$, yielding a scalar syzygy at $k' = m + 1$ with $\exc = m - 2$.
+In~(1), $x^D$ is $D$-to-$1$ on~$S^1$, so $R^{-1}(\{0, 1, \infty\})$ consists of three disjoint $D$-element cosets of $H_D$ on~$S^1$ (lying in $H_{3D}$ when the three points are cube roots of unity), giving $a_0 = a_1 = a_2 = D$, $k' = D + 1$, and $\exc = 3D - 2(D+1) = D - 2$. In~(2), every $a \in C_j = c_j H$ satisfies $a^m \equiv c_j^m \pmod p$, so $W_{C_j}(u) = u^m - c_j^m$ lies in the $2$-dimensional space $\mathrm{span}\{u^m, 1\} \subset \F_p[u]$, giving a scalar syzygy at $k' = m + 1$ with $\exc = m - 2$. In~(3), substituting $N = 2k' + \exc$ into $3k' - 3 - N \ge \alpha N$ yields $(1 + \alpha)\exc \le (1 - 2\alpha)k' - 3$, so $c(\alpha) = (1 - 2\alpha)/(1 + \alpha) < 1/4 \iff 4 - 8\alpha < 1 + \alpha \iff \alpha > 1/3$. For $p = 199$ and cubic cosets $C_0, C_1, C_2$ ($m = 66, N = 198$), multiplying by any $r \in \F_{199}^*$ permutes the three cosets $C_0, C_1, C_2$ cyclically (a global color permutation preserving $\zdp$ identically). Thus $\zdp(rS) = \zdp(S) = 38$ for all $198$ Galois dilations~$r$, where $\zdp(S) = 38$ is verified by exact kernel reduction in \texttt{Lean7} and independently across all $198$ dilations in \texttt{verify\_wave140\_exact.py}.
 \end{proof}
 
-Proposition~\ref{prop:barriers} draws the sharp line of the open frontier. Any proof of $\exc \le c k'$ with $c < 1/4$ must genuinely use the global arithmetic of prime-order cyclotomic fields $\Q(\zeta_p)$ rather than $S^1$-geometry or $z = 1$ reduction alone. Three concrete open problems stand directly ahead:
+Theorem~\ref{thm:three_barriers} crystallizes the exact post-Version-2.0 frontier into three sharply narrowed open problems:
 
-\begin{problem}[Non-cyclotomic roots of $M_H(x)$]
-Theorem~\ref{thm:dirichlet_exhaustion} rules out all roots of unity (and~$0$) outside~$U(x)$ for every prime~$p$. Prove that $M_H(x) = \gcd_{j=1}^{e-1}(V_{C_j}(x) - V_{C_0}(x))$ never has an irreducible factor over~$\Q$ with non-cyclotomic roots outside $\{0\} \cup \mu_\infty$ (empirically $0$ occurrences across all $1{,}588$ subgroups up to $p = 2{,}000$).
+\begin{problem}[Uniform non-cyclotomic closure for $m \ge 19$ below $B(m)$]
+Theorem~\ref{thm:half_circle} proves $M_H(x) = x$ for every $m \ge 2$ and every prime $p > B(m)$, and Corollary~\ref{cor:m2_to_18_closure} closes all $17$ orders $m \in \{2, \dots, 18\}$ over every prime $p \in \N$. Prove uniformly that for all $m \ge 19$ and all $p \le B(m)$, the monic algebraic-unit polynomial $M_H(x)/x \in \Z[x]$ has no non-cyclotomic factor (ruling out algebraic units~$r$ with $1 < |r| \le 1/\sin(\pi/m)$).
 \end{problem}
 
-\begin{problem}[Global prime excess ceiling]
-Prove that for every odd prime~$p$ and every singular $L=2$ Sylvester triple $(A_0, A_1, A_2) \subset H_p$ over $\Q(\zeta_p)$, one has $\exc \le c k'$ for some constant $c < 1/4$ (establishing unconditional deterministic beyond-Johnson $2$-list decoding on every large prime subgroup~$H_p$ over explicit prime fields $q > Q_0(p,k)$). Even more sharply, determine whether $\exc \le +4$ holds universally for every prime~$p$, and whether $\exc \le 0$ holds for every prime $p \notin \{31, 41, 43\}$.
+\begin{problem}[Crossing from $c = 0.88$ dense to $c < 1/4$ uniform]
+Extend the Hermitian Galois-Pollard breach (Theorem~\ref{thm:dense_breach}) from dense triples $N > \frac{3}{4}p$ to sparse triples $N \le \frac{3}{4}p$ (for example via a Bohr-set or Freiman-dichotomy refinement of Galois dilation averaging), and combine simultaneous Galois dilations with metric or $\Q(\zeta_p)$-algebraic constraints beyond $\zdp$ to surpass the $H_{199}$ topological floor $c = 61/118 \approx 0.517$ and reach $\exc \le c k'$ with $c < 1/4$ (proving unconditional deterministic beyond-Johnson $2$-list decoding on every large prime subgroup~$H_p$). Even more sharply, determine whether $\exc \le +4$ holds universally for every prime~$p$, and whether $\exc \le 0$ holds for every prime $p \notin \{31, 41, 43\}$.
 \end{problem}
 
 \begin{problem}[Constant-gap proximity regime at $q = \mathrm{poly}(n)$]
@@ -1284,16 +1805,16 @@ Section~\ref{sec:collapse} proves total proximity-gap collapse ($|S|/q \to 1$) a
 \label{sec:formal}
 %=============================================================================
 
-Every core algebraic identity, combinatorial reduction, all-primes sporadic classification, and exact cyclotomic or Eulerian certificate in this paper has been formalized from scratch in \textbf{five standalone, zero-import Lean~4.37.1 modules} ($44$ named theorems and kernel \texttt{rfl} certificates), paired with the zero-dependency Python exact certifier \texttt{verify\_wave137\_\allowbreak exact.py}. Every Lean module compiles with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero external libraries (no Mathlib), passing both \texttt{lean -o} and \texttt{leanchecker} with empty \texttt{[]} or standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+Every core algebraic identity, combinatorial reduction, first-principles proof of Pollard's theorem in $\Z/p\Z$, real-circle backtrack bound, all-primes sporadic classification, monic unit-integrality lemma, half-circle separation lemma, and exact cyclotomic, Eulerian, or $H_{199}$ certificate in this paper has been formalized from scratch in \textbf{eight standalone, zero-import Lean~4.37.1 modules} ($75$ named theorems and kernel \texttt{rfl} certificates), paired with two zero-dependency Python exact certifiers (\texttt{verify\_wave137\_exact.py}, \texttt{verify\_wave140\_exact.py}) and two exact \texttt{\_\_int128} Bareiss C99 certifiers (\texttt{certify\_target2\_c99.c}, \texttt{certify\_m17\_c99.c}). Every Lean module compiles with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero external libraries (no Mathlib), passing both \texttt{lean -o} and \texttt{leanchecker} with empty \texttt{[]} or standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
 
 \begin{table}[t]
 \centering
-\caption{Complete inventory of the five standalone zero-import Lean~4.37.1 formalization modules ($44$ theorems/certificates, zero \texttt{sorry}, zero \texttt{native\_decide}).}
+\caption{Complete inventory of all eight standalone zero-import Lean~4.37.1 formalization modules ($75$ named theorems/certificates, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $8/8$ \texttt{leanchecker} PASS).}
 \label{tab:lean}
 \footnotesize
-\setlength{\tabcolsep}{4pt}
-\renewcommand{\arraystretch}{1.18}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{4.30cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\setlength{\tabcolsep}{3.8pt}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{4.35cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.90cm}@{}}
 \toprule
 \normalfont\footnotesize\textcolor{navy}{\textbf{Module (\texttt{anc/*.lean})}} & \textcolor{navy}{\textbf{Thms}} & \textcolor{navy}{\textbf{Formalized Content}} & \textcolor{navy}{\textbf{Axiom Footprint}} \\
 \midrule
@@ -1302,19 +1823,25 @@ Lean2\_PrimeL2AlgebraicCore & $10$ & $z=1$ valuation, Hermitian sign cancellatio
 Lean3\_SporadicClassification\newline 31\_41\_43 & $4$ & Euclid's Lemma, exact all-primes $\{31,41,43\}$ classification, global ceiling $\exc \le +4$, boundary twins $\{43,61,127\}$ & All $4$: standard \\
 Lean4\_ExactCyclotomic\newline Certificates & $20$ & Structural \texttt{List Int} kernel \texttt{rfl} char-$0$ certificates: $H_{31}, H_{41}$ ($L{=}2,3$), $H_{43}$, $10$ non-dih.\ $(3,3,4)/(3,4,5)/(3,5,6)$ hits, Stirling-Eulerian ($2 \le m \le 12$), $M_H \mid x A_{m-1} \bmod p$ & All $20$: standard (kernel \texttt{rfl}) \\
 Lean5\_ZeroSumSteinerAndGram & $4$ & Zero-Sum $3$-monomial ring identity, binomial absorption, exact Steiner ratio, Johnson-scheme Gram trace & $1$: \texttt{[]}; $1$: \texttt{[propext]}; $2$: standard \\
+Lean6\_PollardTheoremFp & $8$ & Exact $4$-Boolean Dyson involution, full first-principles Pollard's theorem in $\Z/p\Z$, Galois backtrack averaging, quarter-square complement bound, dense breach, $\exc \le \frac{22}{25}k'-2$, beyond-$L{=}2$-MDS separation ($p \ge 500$, all $s \ge 0$) & All $8$: standard \\
+Lean7\_RealCircleSurplus\newline AndBacktracks & $11$ & Local backtrack cost, $\Bsimp \le 2Z$, $\Bsimp \le Z + \Qalt$, $6$ exact $\zdp$ saturation certs, and $H_{199}$ cubic-coset topological ceiling $\zdp = 38$ & $8$: \texttt{[]} (zero axioms); $3$: standard \\
+Lean8\_MH\_UnitIntegrality\newline AndHalfCircle & $12$ & Free-action orbit integrality (\texttt{[]}), half-circle non-orthogonality, $m = 5, 6$ orthogonality elimination, even-$m$ unhit bound, $4$ $M_H \mid U$ certs, $3$ exact $\Z[x]$ B\'ezout GCDs & $8$: \texttt{[]} (zero axioms); $4$: standard \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Reproducibility protocol.}
-Unpacking the release archive \texttt{fields\_rs\_prime\_hp\_hexagon.zip} produces \texttt{paper/main.tex}, the five Lean files in \texttt{anc/}, and \texttt{anc/verify\_wave137\_exact.py}. An independent referee can verify every machine-checked claim from scratch via three commands:
+Unpacking the Version~2.0 release archive \texttt{fields\_rs\_prime\_hp\_\allowbreak v2\_hexagon.zip} produces \texttt{paper/main.tex}, \texttt{paper/main.pdf}, all eight Lean~4.37.1 modules in \texttt{anc/}, both exact Python certifiers, and both exact \texttt{\_\_int128} Bareiss C99 certifiers. An independent referee can verify every machine-checked claim from scratch via four commands:
 \begin{enumerate}
   \item \texttt{tectonic -X compile paper/main.tex -{}-keep-logs}\\
-  Reproduces the manuscript with zero errors, zero warnings, and zero overfull or underfull hboxes.
-  \item \texttt{python3 -W error anc/verify\_wave137\_exact.py}\\
-  Verifies the Stirling-Eulerian identity for $2 \le m \le 15$, the Eulerian congruence across $15$ prime subgroups, square and non-symmetric rectangular Hermitian reciprocity, exact $|\sigma(c)|=1$ unit-circle root rigidity on $7$ characteristic-$0$ hits, and all $11$ beyond-Johnson RS parameter sets.
+  Reproduces the A4 manuscript with zero errors, zero warnings, and zero overfull or underfull hboxes.
+  \item \texttt{python3 -W error anc/verify\_wave137\_exact.py} and\\
+  \texttt{python3 -W error anc/verify\_wave140\_exact.py}\\
+  Verifies the Stirling-Eulerian identity ($2 \le m \le 15$), Eulerian congruence ($15$ subgroups), square and rectangular Hermitian reciprocity, unit-circle root rigidity on $7$ char-$0$ hits, all $11$ beyond-Johnson RS codes, Dyson/Pollard and Galois averaging, the $H_{199}$ ceiling across all $198$ dilations, the beyond-$L=2$-MDS curve, and all $552$ exact $\Z[x]$ candidate pairs across $m \in \{2, \dots, 18\}$ (confirming zero non-cyclotomic roots and exactly $24$ nontrivial pairs).
+  \item \texttt{clang -O3 -Wall -Wextra -Werror -std=c99 anc/<cert>.c -o <cert> -lm}\\
+  Run for both \texttt{certify\_target2\_c99} and \texttt{certify\_m17\_c99}, compiles both exact \texttt{\_\_int128} Bareiss norm-enumeration certifiers with zero warnings; running them independently regenerates the exact $516$ remaining candidate pairs for $m \in \{7, \dots, 18\}$.
   \item \texttt{lean -o <mod>.olean anc/<mod>.lean \&\& leanchecker <mod>}\\
-  Run across all five modules in Table~\ref{tab:lean}, verifies all $44$ theorems and prints exact axiom footprints via \texttt{\#print axioms}.
+  Run across all eight modules in Table~\ref{tab:lean}, verifies all $75$ theorems and prints exact axiom footprints via \texttt{\#print axioms}.
 \end{enumerate}
 
 \section*{Acknowledgments}
@@ -1345,6 +1872,11 @@ J.~H.~Conway and A.~J.~Jones,
 \emph{Trigonometric Diophantine equations (On vanishing sums of roots of unity)},
 Acta Arithmetica \textbf{30} (1976), no.~3, pp.~229-240.
 
+\bibitem{Dyson1945}
+F.~J.~Dyson,
+\emph{A theorem on the densities of sets of integers},
+Journal of the London Mathematical Society \textbf{20} (1945), no.~1, pp.~8-14.
+
 \bibitem{GuoZhang2023}
 Z.~Guo and Z.~Zhang,
 \emph{Randomly punctured Reed-Solomon codes achieve the list decoding capacity over polynomial-size alphabets},
@@ -1360,10 +1892,20 @@ S.~M.~Johnson,
 \emph{A new upper bound for error-correcting codes},
 IRE Transactions on Information Theory \textbf{8} (1962), no.~3, pp.~203-207.
 
+\bibitem{Kronecker1857}
+L.~Kronecker,
+\emph{Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten},
+Journal f\"ur die reine und angewandte Mathematik \textbf{53} (1857), pp.~173-175.
+
 \bibitem{Petersen2015}
 T.~K.~Petersen,
 \emph{Eulerian Numbers},
 Birkh\"auser Advanced Texts, Birkh\"auser, Cham, 2015.
+
+\bibitem{Pollard1974}
+J.~M.~Pollard,
+\emph{A generalisation of the theorem of Cauchy and Davenport},
+Journal of the London Mathematical Society (2) \textbf{8} (1974), no.~3, pp.~460-462.
 
 \bibitem{ReedSolomon1960}
 I.~S.~Reed and G.~Solomon,

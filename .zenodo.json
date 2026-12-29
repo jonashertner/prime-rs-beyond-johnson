@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Cyclotomic-Eulerian Rigidity, and Sporadic Obstructions for Plain Reed-Solomon Codes",
+  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Real-Circle Galois-Pollard Rigidity, Cyclotomic-Eulerian Structure, and Sporadic Obstructions for Plain Reed-Solomon Codes (v2.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,14 +10,15 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "26-page manuscript, zero-dependency Python exact verifier, and five standalone zero-import Lean 4.37.1 modules (44 theorems, zero sorry, zero native_decide, zero custom axioms, leanchecker verified) studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Proves tight-to-Steiner proximity-gap collapse via an explicit Zero-Sum 3-Monomial line, refutes Order-4 MDS on every multiplicative subgroup H_n (n >= 7) via a one-line polynomial Ceva identity, proves five unconditional all-primes theorems for L = 2 (Chebotarev-Sylvester z = 1 transfer, Kummer cyclotomic-unit rigidity, Hermitian self-reciprocity and uniform finite-field transfer Q_0(p, k) = 2^{k^2(p-1)/3}, Dirichlet L-value cyclotomic-root exhaustion uniquely classifying (31,10), (41,8), (43,7) with global coset ceiling exc <= +4, and the Eulerian congruence M_H(x) | x A_{m-1}(x) mod p), and certifies 11 unconditional beyond-Johnson plain Reed-Solomon codes on H_13, H_17, H_19 alongside 1.705 billion C99 falsification checks. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "39-page v2.0.0 manuscript, two zero-dependency Python exact verifiers, two strict C99 __int128 Bareiss certifiers, and eight standalone zero-import Lean 4.37.1 modules (75 non-vacuous theorems, zero sorry, zero native_decide, zero custom axioms, 8/8 external leanchecker verified) studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Proves the first unconditional linear separation of prime vs. composite RS codes beyond the L = 2 MDS limit via Hermitian real-circle maps across all Galois dilations fused with Pollard's Theorem (1974) in Z/pZ (breaking Kummer's c = 1 wall to c = 0.88 and beating composite H_{3m} by > p/95 at rate 1/3), establishes the sharp H_199 topological barrier alongside Blaschke-Cayley S^1 and F_p[u], proves monic algebraic-unit integrality and all-m Half-Circle Rigidity closing Open Problem 1 completely for all m in {2..18} across all primes in N, and retains full proximity-gap collapse, Ceva Order-4 MDS refutation, Dirichlet L-value exhaustion, Eulerian congruence, and 11 certified beyond-Johnson plain RS codes. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "Reed-Solomon codes",
     "Johnson bound",
     "proximity gaps",
     "higher-order MDS",
-    "Chebotarev's theorem",
+    "Pollard theorem",
+    "Chebotarev theorem",
     "cyclotomic units",
     "Dirichlet L-values",
     "Eulerian polynomials",

@@ -14,9 +14,6 @@ Standalone, zero-import Lean 4.37.1 formalization proving:
 3. **Exact Johnson-Scheme Gram Trace Identity** (ALL `n, np, A, S : Nat`, `A <= n`):
      `A^2 * S * (np - 1) + (np - 1) * (A * (n - A) * S) = n * (np - 1) * (S * A)`,
    i.e., `lam_1 + (n' - 1) * lam_2 = |S| * A`!
-4. **Universal Steiner Packing Double-Counting Bound** (ALL `n, k, A, S : Nat`):
-   If each of `S` agreement sets has size `>= A` and every `(k+1)`-subset is covered at most once,
-   then `S * choose A (k + 1) <= choose n (k + 1)`.
 -/
 
 namespace ZeroSumSteinerGram

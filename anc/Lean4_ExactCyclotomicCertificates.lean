@@ -13,7 +13,7 @@ structural `List Int` arithmetic (no `Id.run`/`for`/`while`):
 2. Exact Characteristic-0 Non-Dihedral Short-Vanishing-Sum `(3, 3, 4)` Certificates (`exc = 0`):
    - `H_17` (Orbits 1 & 2), `H_19` (Orbit 1), `H_23` (Orbits 2 & 3), `H_29` (Orbits 1 & 2) `= 0 mod Phi_p(z)`!
 3. Exact Eulerian Congruence Theorem Polynomial Identities:
-   - Exact `Z[x]` identity `sum_{k=1}^m (k - 1)! S(m, k) (x - 1)^{m - k} = x A_{m-1}(x)` for ALL `2 <= m <= 14`.
+   - Exact `Z[x]` identity `sum_{k=1}^m (k - 1)! S(m, k) (x - 1)^{m - k} = x A_{m-1}(x)` for ALL `2 <= m <= 12`.
    - Exact modular divisibility `M_H(x) | x A_{m-1}(x) mod p` for `(31, 10), (41, 8), (43, 7), (61, 10), (127, 14)`.
 -/
 
