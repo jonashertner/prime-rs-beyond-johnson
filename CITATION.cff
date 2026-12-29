@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Real-Circle Galois-Pollard & Fourier Odd-Gap Rigidity, Cyclotomic-Eulerian Towers, and Sporadic Obstructions for Plain Reed-Solomon Codes"
-version: "3.0.0"
+title: "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Cube-Root Fourier & Galois-Dilation Separation, Universal Stirling-Bernoulli Hankel Rigidity, and All-m Eulerian Coprimality for Plain Reed-Solomon Codes"
+version: "4.0.0"
 date-released: "2026-12-29"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/prime-rs-beyond-johnson"
@@ -17,10 +17,6 @@ keywords:
   - "Johnson bound"
   - "proximity gaps"
   - "higher-order MDS"
-  - "Pollard theorem"
-  - "Fourier discrepancy"
-  - "Chebotarev theorem"
-  - "cyclotomic units"
-  - "Dirichlet L-values"
+  - "Bernoulli numbers"
   - "Eulerian polynomials"
   - "Lean 4 formalization"
