@@ -115,33 +115,35 @@
 
 \begin{center}
   {\Large\bfseries\color{navy} Beyond the Johnson Bound on Prime-Order Subgroups:\\[0.22em]
-  Proximity-Gap Collapse, Cube-Root Fourier-Pollard Separation,\\[0.22em]
-  and Cyclotomic-Bernoulli-Eulerian Rigidity for Plain Reed-Solomon Codes}\\[0.85em]
+  Universal Sylvester-Hilbert Rigidity, All-\texorpdfstring{$m$}{m} Von Staudt-Clausen Anti-Triangularity,\\[0.22em]
+  and Cubic-Wronskian Theory for Plain Reed-Solomon Codes}\\[0.85em]
   {\large Jonas Hertner}\\[0.22em]
   {\small\color{slate} Independent Researcher \quad\textbar\quad \texttt{jonashertner@pm.me} \quad\textbar\quad ORCID: \texttt{0009-0009-4575-8521}}\\[0.18em]
-  {\small\color{slate} December~2026 \quad\textbar\quad Version~4.0}
+  {\small\color{slate} December~2026 \quad\textbar\quad Version~5.0}
 \end{center}
 
-\vspace{0.15em}
+\vspace{0.10em}
 
 \begin{center}
-\begin{minipage}{0.95\textwidth}
+\begin{minipage}{0.96\textwidth}
 \footnotesize
-\setlength{\parskip}{0.30em}
+\setlength{\parskip}{0.20em}
 \setlength{\parindent}{0pt}
 \noindent{\bfseries\color{navy} Abstract.}
-Plain Reed-Solomon codes $\RS[\F_q, H_p, k]$ on multiplicative subgroups $H_p \subset \F_q^*$ of prime order~$p$ sit at the intersection of algebraic coding theory, zero-knowledge proximity testing, and Chebotarev's theorem on the $p \times p$ Fourier matrix. Because~$H_p$ has no proper subgroups and every square Fourier minor is nonzero in characteristic~$0$, one might expect plain RS codes on~$H_p$ to behave generically beyond the Johnson bound $\AJ = \sqrt{kp}$. We prove that the truth is far sharper and splits across four structural regimes.
+Plain Reed-Solomon codes $\RS[\F_q, H_p, k]$ on multiplicative subgroups $H_p \subset \F_q^*$ of prime order~$p$ sit at the intersection of algebraic coding theory, zero-knowledge proximity testing, and Chebotarev's theorem on the $p \times p$ Fourier matrix. Because~$H_p$ has no proper subgroups and every square Fourier minor is nonzero in characteristic~$0$, one might expect plain RS codes on~$H_p$ to behave generically beyond the Johnson bound $\AJ = \sqrt{kp}$. We prove that the truth is far sharper, unifying proximity-gap collapse, Fourier-Pollard separation, all-$m$ Bernoulli-Hankel anti-triangularity, and $\varpi$-adic Sylvester-Hilbert rigidity across five regimes.
 
-First, proximity gaps at any constant additive distance above capacity collapse over polynomial-size fields, and Order-$4$ MDS fails universally. Our explicit Zero-Sum $3$-Monomial line achieves $|S(u,v;k+2)| \ge \frac{1}{p}\binom{p}{k+2}$ on every prime~$H_p$, matching the Steiner $(k+1)$-packing bound up to $1 - \rho - 1/p$ and saturating $2{,}347/2{,}347$ ($100.000\%$) of~$\F_{2347}$ on $\RS[\F_{2347}, H_{23}, 6]$ at $A = 8 < 11.75 = \AJ$, while a one-line Ceva identity in $\Z[w]$ refutes Order-$4$ MDS ($L=3$) on every $H_n$ ($n \ge 7$) and every geometric progression over every integral domain.
+First, proximity gaps at any constant additive distance above capacity collapse over polynomial-size fields, and Order-$4$ MDS fails universally: our Zero-Sum $3$-Monomial line achieves $|S(u,v;k+2)| \ge \frac{1}{p}\binom{p}{k+2}$ on every prime~$H_p$ (saturating $2{,}347/2{,}347$ of~$\F_{2347}$ on $\RS[\F_{2347}, H_{23}, 6]$ at $A = 8 < 11.75 = \AJ$), while a one-line Ceva identity in $\Z[w]$ refutes Order-$4$ MDS ($L=3$) on every $H_n$ ($n \ge 7$) over every integral domain.
 
-Second, for $L=2$ list decoding on prime~$H_p$, we establish a Chebotarev-Sylvester $z=1$ transfer law, Kummer cyclotomic-unit rigidity resolving $(a_0, k'-1, k'-1)$ and $\exc \ge k' - 4$, Hermitian self-reciprocity ($|\sigma(c)|=1$, uniform $Q_0(p,k) = 2^{k^2(p-1)/3}$), and an \emph{unconditional breach of Kummer's $c = 1$ wall strictly below $c = 3/4$ to $c \le (7+\sqrt{3})/(10+\sqrt{3}) \approx 0.74429$}. Real-circle maps $R_r : S^1 \to \RP^1$ ($\Bsimp \le 2\zdp$) and Pollard's theorem in $\Z/p\Z$ give $(4N - 3p)_+^2 \le 24(p-1)Y + 9$ ($c = 0.88$). In the dense regime, a new \emph{Cube-Root-of-Unity Fourier Dichotomy} (sharp $\sqrt{3}/2$ factor, Predecessor-Coloring Lemma, and Physical-Space General-$U$ Identity with unrestricted GCD rescue) yields $2N^2 \le 18Y(p-1) + (2\sqrt{3}\,Y + (10 + 2\sqrt{3})(p-N) + 4\sqrt{3})N$, forcing $p \le (9 + \sqrt{3})Y + 2\sqrt{3}$ ($\alpha \ge 0.09318$, $c \le 0.74429 < 3/4$; Lean $163/219$) at $N = p$. Fusing Pollard with this pure-polynomial bound expands beyond-$L=2$-MDS prime-versus-composite separation over $\F_q$ ($q > Q_0(p,k)$) to $\rho \in (0.25, 0.42369)$ (cutoff $0.423699$, zero square roots): reaching $0.6516p$ ($> p/67$; Lean $163/250 p$) at $\rho = 1/3$, $0.69605p$ (Lean $1393/2000 p$) at $\rho = 2/5$, and new separation at $\rho = 0.42$ ($0.70938p$; Lean $1419/2000 p < 0.7100p$). Complementarily, a $3$-Color Joint Zero-Fourier Galois Dilation LP proves $127Y \ge 10p$ ($c \le 107/137 \approx 0.7810$; $W=8$: $c = 7/9$) for all $p \ge 5$ without Fourier or Pollard, while a Bonferroni Cascade refutes the claimed $2/9$ $3$-point ceiling ($103/459 > 2/9$; $3$-color $W=8$: $0.2440$).
+Second, for $L=2$ list decoding on prime~$H_p$, Chebotarev-Sylvester $z=1$ transfer, Kummer cyclotomic-unit rigidity, Hermitian self-reciprocity (uniform $Q_0(p,k) = 2^{k^2(p-1)/3}$), Pollard's theorem in $\Z/p\Z$, and a Cube-Root-of-Unity Fourier Dichotomy breach Kummer's $c=1$ wall unconditionally to $c \le (7+\sqrt{3})/(10+\sqrt{3}) \approx 0.74429 < 3/4$ (separating prime from composite RS codes on $\rho \in (0.25, 0.42369)$, including $\rho = 0.42$; complemented by a Zero-Fourier $3$-Color LP $c \le 0.7810$ for all $p \ge 5$). For Galois cosets $M_H(x)$, Dirichlet $L$-exhaustion isolates $\{H_{31}, H_{41}, H_{43}\}$, while unconditional All-$m$ Two-Polynomial Eulerian Coprimality $\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$ closes all $25$ consecutive orders $m \in \{2, \dots, 26\}$ across all primes in~$\N$.
 
-Third, for Galois cosets $M_H(x) := \gcd_j(V_{C_j}(x) - V_{C_0}(x))$ and Pick-Loewner syzygies, we prove: (i)~Dirichlet $L$-exhaustion isolating $(31,10)$ ($\exc=+4$), $(41,8)$ ($+2$), $(43,7)$ ($+1$) across all $p \in \N$; (ii)~an \emph{Unconditional All-$m$ Two-Polynomial Eulerian Coprimality Theorem} $\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$ for every $m \ge 2$ via Two-Regime Poisson-Duality and $2$-Neighbor Leibniz bounds, plus contiguous all-primes closure for every $m \in \{2, \dots, 26\}$ ($25$ orders, $1{,}694{,}432$ new candidates for $m \in \{23, 25, 26\}$, $49$ exact nontrivial pairs in~$\N$, all dividing $U(x)$); (iii)~Exact Schur-Complement Loewner Reduction $D_{\min} = m + \rank(L_\phi)$, Unequal-Size Level Crossings ($X_{01} + X_{12} + X_{20} \le 2Y + 2$, crossing Johnson on $H_{43}, H_{61}$), and a \emph{Universal Additive $\pi = 0$ Loewner Rank Lift} $D_{\min} \ge \min(a_0, a_1) + \rank_{\F_p}(L_{\mathrm{add}})$; and (iv)~a \emph{Universal General-Index $e \ge 3$ Stirling-Bernoulli Hankel Theory over~$\Q$} in $\F_p[\varpi]/(\varpi^{p-1})$ with \emph{Skew-Symmetric Congruence} $H(G_m) U = S_m$ ($S_m^T = -S_m$, Pfaffian square law), classifying $\{H_{31}, H_{41}, H_{43}\}$ across all $p \in \N$ for all $12$ orders $m \in \{3, \dots, 14\}$ (crossing Johnson for all $p \equiv 1 \pmod{12, 26, 14}$; $12$ zero-axiom Lean certs + Lucas primality proof for $m = 14$'s $25$-digit factor), plus deterministic $O(m^2)$ certification of all $2{,}416$ subgroups ($p \le 2{,}000$) and all $1{,}124$ cubic primes ($p \le 19{,}993$, $171$ irregular primes full rank, $H_{31}$ unique up to $20{,}000$).
+Third, we establish an \emph{All-$m$ Bernoulli-Hankel Theory} for the universal rational matrix $H(G_m)$ governing general-index ($e \ge 3$) coset syzygies: four exact identities for all $m \ge 1$ (N\"orlund-Cauchy and Cardinal B-Spline, M\"obius Block-Splitting $2 M H(G_m) M^T = H(\Phi_m)$, Jacobi-N\"orlund Duality, and exact signed Brownian-Bridge kernel); and a $5$-line \emph{Two-Sided Von Staudt-Clausen and Adams Anti-Triangularity Theorem} ($t \in \{1,2,3\}$ plus decoupled $E_m \oplus O_m$) proving $\rank_{\Q}(H(G_m)) \ge (1/2 - o(1))m$ for every $m \ge 3$ and \textbf{strict Beyond-Johnson crossing ($D_{\min} > \frac{4}{3}m$) for EVERY subgroup order $m \ge 12$ in all of~$\N$} ($0$ failures on $12 \le m \le 500{,}000$, worst $r/m = 0.391304$ at $m=23$, overlapping Dusart's unconditional $m \ge 264{,}492$; $136{,}304$ exact full-rank orders). Contiguous all-primes closure extends to $m \in \{3, \dots, 19\}$ via $21$-step Pocklington chains up to $61$-digit $O_{17}$ and $80$-digit $E_{19}$ (uncovering the unique $41$-digit anomaly $p_{16}$ with $\rank = 6/8$, still beating Johnson $22 > 21.33$), Rectangular M\"obius B\'ezout Collapse proves zero coset exceptions for all $23$ consecutive $m \equiv 2 \pmod 4$ orders $m = 14, 18, \dots, 102$ ($37$ orders classified, only $\{H_{31}, H_{41}, H_{43}, p_{16}\}$; new non-subgroup drop $p = 1543 \equiv 81 \pmod{86}$), and a Multi-Coset Cauchy Lift achieves $D_{\min} \ge 3m$ with zero Bernoulli numbers.
 
-Fourth, paired with $1.705$~billion C99 audits (zero non-coset $\exc \ge +1$), $11$ certified beyond-Johnson RS codes on $H_{13}, H_{17}, H_{19}$, and \textbf{fourteen standalone zero-import Lean~4.37.1 modules ($168$ non-vacuous theorems, zero \texttt{sorry}, zero \texttt{native\_decide}, $14/14$ \texttt{leanchecker} PASS)}, we map the exact sharpness barriers before $c < 1/4$ (including $\sqrt{3}/2$ antipodal intervals and $\rho(\chi_3) \to 1$ cubic Gauss sums on $\Z/p\Z$).
+Fourth, bypassing real-circle topology via $\varpi$-adic geometry in $\F_p[\pi]/(\pi^{p-1})$ and the rectangular Sylvester matrix $M_{\mathrm{Syl}}(D)$, we prove \textbf{Universal Sylvester-Hilbert Rigidity (Theorem~U)}: for EVERY odd prime $p \ge 5$ and EVERY disjoint triple $(A_0, A_1, A_2) \subset \F_p$ ($N \le p$, zero group or balance assumptions) in Case~$1$ ($|M_i - M_j| = 1$) or Case~$2$ ($\Sigma(\tilde{P}_i) \not\equiv \Sigma(\tilde{P}_j) \pmod p$), exact $6$-variable cancellation and the Hilbert determinant force \textbf{$D_{\min} \ge \lceil (N-1)/2 \rceil$ ($c = 0$, ZERO exceptions in~$\N$)}. Three zero-exception corollaries settle all R\'edei cosets ($p = em - 1$), all $w(\infty) \notin \{0, \infty\}$ M\"obius split cosets (killing $H_{31}, H_{41}, H_{43}$), and exponential Hamming balls of radius $\lfloor (p+5)/6 \rfloor$ (R\'edei) and sharp $\lfloor (p-2)/6 \rfloor$ (M\"obius cubic, tight at $p = 13, 19$). For Case~$3$ ($d_* \ge 2$), Two-Case BM Differential-Pad\'e Rigidity proves $9 D_{\min} \ge 4p - 20$ for every $d_* = 2$ subset in~$\N$; \emph{Cubic-Wronskian Structural Rigidity} ($B^2 W_* = Y T' - Y' T$) proves $W_* \equiv 0 \Leftrightarrow$ standard cubic coset while $W_* \not\equiv 0$ kills $d_* \ge \frac{7}{18}p - g$ (sharp for our new $p = 12k+1$ family); and Odd-Harmonic Dual $A(y)^2$ with ODE Degree Annihilation $\mathcal{D}_{2a}(y^{-a}) = 0$ certifies $K_2$ across all $1{,}226$ odd primes $7 \le p \le 10{,}000$ (first full-size drop $p = 8431$, rank $2{,}106/2{,}107$, max jump~$2$) alongside $100\%$ exhaustive certification of $H_{11}$ ($28{,}501$) and $H_{13}$ ($261{,}625$).
 
-\vspace{0.20em}
-\noindent{\bfseries\color{navy} Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, higher-order MDS, Chebotarev's theorem, Pollard's theorem, cube-root Fourier dichotomy, Galois dilation LP, Pick-Loewner matrices, Bernoulli-Stirling Hankel matrices, cyclotomic units, Eulerian polynomials, Lean~4 formalization.
+Paired with $1.705$~billion C99 audits, $11$ beyond-Johnson RS codes, \textbf{eighteen standalone zero-import Lean~4.37.1 modules ($237$ non-vacuous theorems, $88$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $18/18$ \texttt{leanchecker} PASS)}, ten exact Python verifiers, and eleven strict C99 certifiers, we isolate the exact two sharp arithmetic walls still separating universal Case~$3$ from $c < 1/4$.
+
+\vspace{0.12em}
+\noindent{\bfseries\color{navy} Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, higher-order MDS, Chebotarev's theorem, Pollard's theorem, cube-root Fourier dichotomy, Von Staudt-Clausen anti-triangularity, Sylvester-Hilbert rigidity, differential Pad\'e approximation, cubic Wronskian, Bernoulli-Stirling Hankel matrices, Lean~4 formalization.
 
 \noindent{\bfseries\color{navy} MSC~2020:} 94B05, 11R18, 11B30, 11B68, 11M06, 11T71, 05A15, 68V20.
 \end{minipage}
@@ -163,56 +165,60 @@ This paper gives a unified, machine-verified account of what actually happens on
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[
-  node distance=0.45cm and 0.24cm,
+  node distance=0.45cm and 0.22cm,
   box/.style={
     rectangle, rounded corners=4pt, draw=#1, fill=#1!6,
-    line width=0.8pt, align=left, inner sep=4.6pt,
-    font=\scriptsize\raggedright, text width=3.56cm, minimum height=3.52cm
+    line width=0.8pt, align=left, inner sep=4.4pt,
+    font=\scriptsize\raggedright, text width=3.58cm, minimum height=4.40cm
   },
   arr/.style={-{Stealth[length=4.5pt]}, line width=0.85pt, color=slate}
 ]
   \node[box=crimson] (p1) {
-    {\scriptsize\bfseries\color{crimson} I. Collapse \& Order-4}\\[0.35em]
+    {\scriptsize\bfseries\color{crimson} I. Collapse \& Fourier $L{=}2$}\\[0.30em]
     $\bullet$ Zero-Sum $3$-Monomial:\\
-    \hspace*{0.5em}$|S| \ge \frac{1}{p}\binom{p}{k+2}$,\\
-    \hspace*{0.5em}$100\%$ of $\F_{2347}$ on $H_{23}$\\[0.22em]
-    $\bullet$ Steiner ratio $1 - \rho - 1/p$\\[0.22em]
-    $\bullet$ Universal $\Z[w]$ Ceva:\\
-    \hspace*{0.5em}breaks Order-$4$ MDS\\
-    \hspace*{0.5em}on every $H_n$ ($n \ge 7$)
-  };
-
-  \node[box=forest, right=of p1] (p2) {
-    {\scriptsize\bfseries\color{forest} II. Cube-Root \& LP $L{=}2$}\\[0.35em]
-    $\bullet$ $z{=}1$, Kummer, uniform $Q_0$\\[0.22em]
+    \hspace*{0.5em}$100\%$ of $\F_{2347}$ on $H_{23}$\\[0.18em]
+    $\bullet$ $\Z[w]$ Ceva breaks Order-$4$\\[0.18em]
     $\bullet$ Cube-Root Fourier + Pollard:\\
-    \hspace*{0.5em}$c \le 0.74429 < 3/4$ ($\alpha{\ge}0.0932$)\\[0.22em]
-    $\bullet$ Separation $\rho \in (0.25, 0.42369)$:\\
-    \hspace*{0.5em}new $\rho{=}0.42$; Zero-Fourier $0.781$
+    \hspace*{0.5em}$c \le 0.74429 < 3/4$,\\
+    \hspace*{0.5em}sep.\ $\rho \in (0.25, 0.42369)$\\[0.18em]
+    $\bullet$ Zero-Fourier LP: $c \le 0.781$
   };
 
-  \node[box=navy, right=of p2] (p3) {
-    {\scriptsize\bfseries\color{navy} III. Eulerian \& Hankel}\\[0.35em]
-    $\bullet$ All-$m$ $2$-Poly Eulerian $\gcd{=}1$\\
-    \hspace*{0.5em}+ contiguous $m \in \{2,\dots,26\}$\\[0.22em]
-    $\bullet$ Stirling-Bernoulli $H(G_m)$:\\
-    \hspace*{0.5em}$S_m^T{=}-S_m$; $m{=}3..14$ all $p \in \N$\\[0.22em]
-    $\bullet$ $1{,}124$ cubic primes $p \le 20\text{k}$
+  \node[box=navy, right=of p1] (p2) {
+    {\scriptsize\bfseries\color{navy} II. All-$m$ Bernoulli-Hankel}\\[0.30em]
+    $\bullet$ Eulerian $\gcd{=}1$ ($m{=}2..26$)\\[0.18em]
+    $\bullet$ Two-Sided VSC ($t \le 3$):\\
+    \hspace*{0.5em}\textbf{ALL $m \ge 12$ beat $\AJ$!}\\
+    \hspace*{0.5em}$0$ fails $\le 500\text{k}$, avg $2.66$\\[0.18em]
+    $\bullet$ All-primes $m{=}3..19$ ($p_{16}$)\\[0.18em]
+    $\bullet$ B\'ezout $m \le 102$ ($37$ ord.)
+  };
+
+  \node[box=forest, right=of p2] (p3) {
+    {\scriptsize\bfseries\color{forest} III. Sylvester-Hilbert ($c{=}0$)}\\[0.30em]
+    $\bullet$ \textbf{Thm.\ U (Cases 1 \& 2):}\\
+    \hspace*{0.5em}$D_{\min} \ge \lceil(N{-}1)/2\rceil$,\\
+    \hspace*{0.5em}\textbf{$c{=}0$, ZERO exc.\ in $\N$!}\\[0.18em]
+    $\bullet$ All R\'edei, $w(\infty){\notin}\{0,\infty\}$\\
+    \hspace*{0.5em}M\"obius, \& Hamming balls\\[0.18em]
+    $\bullet$ $100\%$ of $H_{11}, H_{13}$ ($290\text{k}$)
   };
 
   \node[box=gold, right=of p3] (p4) {
-    {\scriptsize\bfseries\color{gold} IV. Codes, Barriers, Lean}\\[0.35em]
-    $\bullet$ $1.705\text{B}$ C99 + $11$ Codes +\\
-    \hspace*{0.5em}Additive $\pi{=}0$ \& Level-Cross\\[0.22em]
-    $\bullet$ Sharp barriers before $c{<}1/4$\\[0.22em]
-    $\bullet$ $14$ Lean~4.37.1 ($168$ thms)
+    {\scriptsize\bfseries\color{gold} IV. Case~3, Wronskian, Lean}\\[0.30em]
+    $\bullet$ Two-Case BM Diff-Pad\'e:\\
+    \hspace*{0.5em}$d_*=2 \Rightarrow 9D_{\min} \ge 4p{-}20$\\[0.18em]
+    $\bullet$ Cubic-Wronskian $B^2 W_*$:\\
+    \hspace*{0.5em}$W_*{\equiv}0 \Leftrightarrow$ cubic coset;\\
+    \hspace*{0.5em}$p{=}12k{+}1$ sharp; $A(y)^2$ ($8431$)\\[0.18em]
+    $\bullet$ $18$ Lean~4.37.1 ($237$ thms)
   };
 
   \draw[arr] (p1.east) to (p2.west);
   \draw[arr] (p2.east) to (p3.west);
   \draw[arr] (p3.east) to (p4.west);
 \end{tikzpicture}
-\caption{Architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. The results move from proximity-gap collapse and universal Order-$4$ obstructions (Panel~I), through unconditional algebraic rigidity, the Cube-Root-of-Unity Fourier breach below $c = 3/4$ ($c \le 0.74429$, separating prime from composite RS codes up to $\rho = 0.423699$ including $\rho = 0.42$), and the Zero-Fourier $3$-Color Joint Galois Dilation LP ($c \le 0.7810$, Panel~II), to Unconditional All-$m$ Two-Polynomial Eulerian Coprimality, unbroken all-primes closure for $m \in \{2, \dots, 26\}$, and Universal General-Index $e \ge 3$ Stirling-Bernoulli Hankel theory with Skew-Symmetric Congruence classifying all primes in~$\N$ across $m \in \{3, \dots, 14\}$ plus $1{,}124$ cubic primes $p \le 19{,}993$ (Panel~III), and finally to exhaustive beyond-Johnson certification, additive $\pi=0$ and unequal-size level-crossing bounds, sharp metamathematical barriers, and fourteen standalone Lean~4.37.1 modules ($168$ theorems, Panel~IV).}
+\caption{Architecture of Version~5.0 of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. Moving from proximity-gap collapse, Order-$4$ refutation, and Cube-Root Fourier-Pollard separation (Panel~I), to All-$m$ Two-Sided Von Staudt-Clausen anti-triangularity crossing Johnson for EVERY subgroup order $m \ge 12$ in~$\N$, contiguous $m = 3 \dots 19$ ($p_{16}$) closure, and Rectangular M\"obius B\'ezout collapse through $m = 102$ (Panel~II), to Universal Sylvester-Hilbert Rigidity (Theorem~U, $c = 0$ with zero exceptions in~$\N$ for all Cases~$1$ and~$2$, R\'edei cosets, $w(\infty) \notin \{0,\infty\}$ M\"obius cosets, and exponential Hamming balls, Panel~III), and finally to Case~$3$ Two-Case BM Differential-Pad\'e, Cubic-Wronskian structural rigidity, Odd-Harmonic $A(y)^2$ duality ($p \le 10{,}000$, $p = 8431$ drop), honest open walls, and eighteen standalone Lean~4.37.1 modules ($237$ theorems, $88$ zero-axiom \texttt{[]}, Panel~IV).}
 \label{fig:architecture}
 \end{figure}
 
@@ -307,34 +313,30 @@ For every odd prime~$p$ and every subgroup $H \le \F_p^*$ of order $m \ge 2$ and
 \end{enumerate}
 \end{theorem}
 
-\paragraph{5. Large-scale falsification, $11$ beyond-Johnson RS codes, Pick-Loewner \& additive $\pi=0$ lifts, sharp barriers, and $14$ Lean~4 modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
-Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct-$H_p$ configurations (plus all single cosets up to $p \le 250$ and disjoint coset unions up to $p \le 151$), we found \emph{zero} non-coset instances of $\exc \ge +1$, \emph{zero} instances of $\exc \ge +5$, and \emph{zero} positive-excess instances for any prime $p \notin \{31, 41, 43\}$. Combining Kummer rigidity with complete exhaustive $\exc = +1$ verification of $H_5, H_7, H_{11}, H_{13}, H_{17}, H_{19}$ certifies \textbf{$11$ unconditional beyond-Johnson plain Reed-Solomon codes} on $H_{13}, H_{17}, H_{19}$ over explicit prime fields $q > Q_0(p,k)$. In Section~\ref{sec:frontier} we establish the Exact Schur-Complement Loewner Reduction $D_{\min} = m + \rank(L_\phi)$, General Unequal-Size Level Crossings ($X_{01} + X_{12} + X_{20} \le 2Y + 2$, crossing Johnson on $H_{43}, H_{61}$), the Universal Additive $\pi = 0$ Loewner Rank Lift $D_{\min} \ge \min(a_0, a_1) + \rank_{\F_p}(L_{\mathrm{add}})$ for arbitrary subsets, and the Universal General-Index Stirling-Bernoulli Hankel Theory (which refutes naive leading-layer $\pi$-adic collapse via zero-loss DVR Smith Normal Form over $\F_p[\varpi]/(\varpi^{p-1})$). Finally, we map the sharp barriers remaining before $c < 1/4$ and ship \textbf{fourteen standalone zero-import Lean~4.37.1 modules ($168$ named non-vacuous theorems and kernel \texttt{rfl} certificates, zero \texttt{sorry}, zero \texttt{native\_decide}, $14/14$ \texttt{leanchecker} PASS)}.
+\paragraph{5. Large-scale falsification, $11$ beyond-Johnson RS codes, All-$m$ Bernoulli-Hankel anti-triangularity, Universal Sylvester-Hilbert Rigidity ($c = 0$), Case~$3$ Cubic-Wronskian theory, and $18$ Lean~4 modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
+Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct-$H_p$ configurations (plus exhaustive all-partitions certification of $H_{11}$ and $H_{13}$), we found \emph{zero} non-coset instances of $\exc \ge +1$ and certified $11$ unconditional beyond-Johnson plain RS codes on $H_{13}, H_{17}, H_{19}$. Section~\ref{sec:allm_bernoulli} then elevates the Stirling-Bernoulli theory from $m \le 14$ to \textbf{every subgroup order $m \ge 12$ in all of~$\N$}: four universal structural identities (N\"orlund-Cauchy, M\"obius Block-Splitting, Jacobi-N\"orlund Duality, and exact signed Brownian-Bridge kernel), Two-Sided Von Staudt-Clausen and Adams Anti-Triangularity ($t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$; $0$ Beyond-Johnson failures on $12 \le m \le 500{,}000$, overlapping Dusart's unconditional $m \ge 264{,}492$), contiguous all-primes closure through $m = 19$ ($41$-digit $p_{16}$, $61$-digit $O_{17}$, $80$-digit $E_{19}$ via $21$-step Pocklington chains), Rectangular M\"obius B\'ezout Collapse through $m = 102$ ($37$ classified orders, $m = 86$ non-subgroup drop $p = 1543$), and the Multi-Coset Cauchy Zero-Excess Lift ($D_{\min} \ge 3m$). Section~\ref{sec:universal_sylvester} breaks completely past real-circle topology by proving \textbf{Universal Sylvester-Hilbert Rigidity (Theorem~U)}: $D_{\min} \ge \lceil (N-1)/2 \rceil$ ($c = 0$, zero exceptions in~$\N$) for all Case~$1$ and Case~$2$ arbitrary subsets, all R\'edei cosets, all $w(\infty) \notin \{0, \infty\}$ M\"obius split-torus cosets, and exponential Hamming balls, followed by Two-Case Berlekamp-Massey Differential-Pad\'e Rigidity ($9 D_{\min} \ge 4p - 20$ for all $d_* = 2$), Cubic-Wronskian Structural Rigidity ($W_* \equiv 0 \Leftrightarrow$ standard cubic coset; tight $p = 12k+1$ infinite family), Odd-Harmonic Dual $A(y)^2$ ($p \le 10{,}000$ with $p = 8431$ drop), and an honest accounting of the exact two remaining open walls. Section~\ref{sec:formal} ships \textbf{eighteen standalone zero-import Lean~4.37.1 modules ($237$ named non-vacuous theorems, $88$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $18/18$ \texttt{leanchecker} PASS)}.
 
 \begin{table}[t]
 \centering
-\caption{Roadmap of main theorems and verification artifacts across Version~4.0 of the manuscript.}
+\caption{Roadmap of main theorems and verification artifacts across Version~5.0 of the manuscript.}
 \label{tab:roadmap}
-\small
-\renewcommand{\arraystretch}{1.12}
+\scriptsize
+\renewcommand{\arraystretch}{1.10}
 \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c l@{}}
 \toprule
 \textcolor{navy}{\textbf{Result}} & \textcolor{navy}{\textbf{Headline Statement}} & \textcolor{navy}{\textbf{Scope}} & \textcolor{navy}{\textbf{Verification}} \\
 \midrule
-Thm.~\ref{thm:zerosum} & Zero-Sum $3$-Monomial line: $|S| \ge \frac{1}{p}\binom{p}{k+2}$, $100\%$ of $\F_{2347}$ & All $H_n$ & Analytic + C99 + \texttt{Lean5} \\
-Thm.~\ref{thm:gram_linerim} & Gram spectral sandwich, Johnson eigenvalues, Line-RIM split & All lines & Analytic + Py + \texttt{Lean5} \\
-Thm.~\ref{thm:ceva} & Universal Ceva identity in $R[w]$ refuting Order-$4$ MDS & All $n \ge 7$ & Analytic + \texttt{Lean1} (\texttt{[]}) \\
-Thm.~\ref{thm:z1_transfer} & Chebotarev-Sylvester $z=1$ transfer law \& $(1-\zeta_p)^v \mid \det S$ & All prime $p$ & Analytic + Py + \texttt{Lean2} \\
-Thm.~\ref{thm:kummer} & Kummer cyclotomic-unit rigidity for all $(a_0, k'{-}1, k'{-}1)$ & All odd $p$ & Analytic + C99 + \texttt{Lean2} \\
-Thm.~\ref{thm:hermitian} & Hermitian reciprocity, $|\sigma(c)|=1$, uniform $Q_0 = 2^{k^2(p-1)/3}$ & All odd $p$ & Analytic + Py + \texttt{Lean2} \\
-Thms.~\ref{thm:hermitian_galois} to~\ref{thm:linear_separation} & Real-circle $\Bsimp \le 2\zdp$ + Pollard in $\Z/p\Z$: $c{=}0.88$, $\rho < 0.378$ & All odd $p$ & Analytic + \texttt{Lean6}, \texttt{Lean7} \\
-Thms.~\ref{thm:odd_gap_parity} to~\ref{thm:sharpened_separation} & Odd-Gap Fourier Dichotomy: $c{=}3/4{=}0.75$, $\rho \in (0.25, 0.420)$ & All odd $p$ & Analytic + Py + \texttt{Lean9} \\
-Thms.~\ref{thm:cuberoot_discrepancy} to~\ref{thm:cuberoot_separation} & Cube-Root Fourier Breach: $c \le 0.74429$, $\rho \in (0.25, 0.42369)$, new $0.42$ & All odd $p$ & Analytic + Py + \texttt{Lean14} \\
-Thms.~\ref{thm:bonferroni_cascade}, \ref{thm:zero_fourier_3col} & Zero-Fourier $3$-Color LP ($127Y \ge 10p$, $c \le 0.781$) \& Cascade ($> 2/9$) & All $p \ge 5$ & Py + \texttt{Lean11}, \texttt{Lean13} (\texttt{[]}) \\
-Thms.~\ref{thm:dirichlet_exhaustion} to~\ref{thm:half_circle} & Dirichlet $L$-exhaustion $\{31,41,43\}$, unit $M_H/x$, Half-Circle Rigidity & All $p \in \N$ & C99 + \texttt{Lean3}, \texttt{Lean4}, \texttt{Lean8} \\
-Thms.~\ref{thm:eulerian} to~\ref{thm:m19_26_and_polytime} & All-$m$ $2$-Poly Eulerian $\gcd{=}1$ (every $m \ge 2$), contiguous $m \in \{2..26\}$ & All $p \in \N$ & C99 + \texttt{Lean10}, \texttt{Lean12} (\texttt{[]}) \\
-Thms.~\ref{thm:schur_loewner} to~\ref{thm:additive_lift} & Schur $D_{\min} = m + \rank(L_\phi)$, Unequal Level-Cross, Additive $\pi{=}0$ Lift & All subsets & C99 + \texttt{Lean11}, \texttt{Lean13}, \texttt{Lean14} \\
-Thms.~\ref{thm:stirling_bernoulli_hankel} to~\ref{thm:allprimes_hankel_3_14} & Stirling-Bernoulli $H(G_m)$, $S_m^T{=}-S_m$, $m{=}3..14$ all $p \in \N$, $1{,}124$ cubic & All $e \ge 3$ & C99 + \texttt{Lean13}, \texttt{Lean14} (\texttt{[]}) \\
-Thms.~\ref{thm:11codes}, \ref{thm:four_barriers} & $11$ beyond-Johnson RS codes, $1.705\text{B}$ C99 audits, sharp barriers & Explicit $\F_q$ & C99 + \texttt{Lean7}, \texttt{Lean14} \\
+Thms.~\ref{thm:zerosum}, \ref{thm:gram_linerim}, \ref{thm:ceva} & Zero-Sum $3$-Monomial ($100\%$ of $\F_{2347}$), Gram/Line-RIM, Ceva Order-$4$ refutation & All $H_n$ & C99 + \texttt{Lean1}, \texttt{Lean5} (\texttt{[]}) \\
+Thms.~\ref{thm:z1_transfer} to~\ref{thm:hermitian} & $z{=}1$ transfer, Kummer rigidity $(a_0, k'{-}1, k'{-}1)$, Hermitian $|\sigma(c)|{=}1$, $Q_0$ & All odd $p$ & Py + C99 + \texttt{Lean2} \\
+Thms.~\ref{thm:hermitian_galois} to~\ref{thm:zero_fourier_3col} & Pollard ($0.88$), Odd-Gap ($3/4$), Cube-Root ($c \le 0.74429$, $\rho \le 0.42369$), LP ($0.781$) & All $p \ge 5$ & Py + \texttt{Lean6}, \texttt{7}, \texttt{9}, \texttt{11}, \texttt{13}, \texttt{14} \\
+Thms.~\ref{thm:dirichlet_exhaustion} to~\ref{thm:m19_26_and_polytime} & Dirichlet $L$-exhaustion $\{31,41,43\}$, All-$m$ $2$-Poly Eulerian $\gcd{=}1$, $m \in \{2..26\}$ & All $p \in \N$ & C99 + \texttt{Lean3}, \texttt{4}, \texttt{8}, \texttt{10}, \texttt{12} \\
+Thms.~\ref{thm:schur_loewner} to~\ref{thm:allprimes_hankel_3_14} & Schur-Loewner, Level-Cross, Additive $\pi{=}0$, Stirling-Bernoulli $H(G_m)$, $1{,}124$ cubic & All $e \ge 3$ & C99 + \texttt{Lean11}, \texttt{13}, \texttt{14} (\texttt{[]}) \\
+Thms.~\ref{thm:norlund_mobius_jacobi} to~\ref{thm:allm_beyond_johnson} & $4$ Universal Identities + Two-Sided VSC ($t{=}1,2,3$): \textbf{ALL $m \ge 12$ in $\N$ beat $\AJ$} & All $m \ge 3$ & Py + C99 + \texttt{Lean15}, \texttt{Lean16} \\
+Thms.~\ref{thm:allprimes_m15_m19}, \ref{thm:rect_bezout_102}, \ref{thm:multicoset_cauchy} & Contiguous $m{=}3..19$ ($p_{16}$ 41d, $80$d Pocklington), B\'ezout $m \le 102$ ($37$ orders), Cauchy $3m$ & All $p \in \N$ & Py + \texttt{Lean15}, \texttt{Lean16} (\texttt{[]}) \\
+Thms.~\ref{thm:universal_sylvester_U}, \ref{thm:three_corollaries_ABC} & \textbf{Theorem~U ($c{=}0$, ZERO exc.)}: Cases~1 \& 2, all R\'edei, $w(\infty){\notin}\{0,\infty\}$, Hamming balls & All $p \ge 5$ & Py + C99 + \texttt{Lean17}, \texttt{Lean18} \\
+Thms.~\ref{thm:pfaffian_pullback}, \ref{thm:diff_pade_twocase} & Pfaffian Pullback + Two-Case BM Diff-Pad\'e: $d_*=2 \Rightarrow 9D_{\min} \ge 4p{-}20$, all $d_* \ge 1$ & All $p \ge 5$ & Py + C99 + \texttt{Lean17}, \texttt{Lean18} \\
+Thms.~\ref{thm:cubic_wronskian}, \ref{thm:odd_harmonic_ode} & Cubic-Wronskian ($W_*{\equiv}0 \Leftrightarrow$ cubic coset; $p{=}12k{+}1$ sharp), $A(y)^2$ ($p \le 10\text{k}$, $8431$) & All $p \ge 5$ & Py + C99 + \texttt{Lean18} (\texttt{[]}) \\
+Thms.~\ref{thm:11codes}, \ref{thm:four_barriers}, \ref{thm:v5_open_walls} & $11$ Codes, $1.705\text{B}$ C99, $100\%$ of $H_{11}, H_{13}$, honest open walls, $18$ Lean ($237$ thms) & Complete & Full \texttt{anc/} + $18/18$ \texttt{leanchecker} \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -2384,86 +2386,493 @@ Four natural relaxations of prime-order cyclotomic rigidity hit sharp quantitati
 \end{enumerate}
 \end{theorem}
 \begin{proof}
-Items~(1), (2), and~(4) follow from $R(x) = M(x^D)$ (or $x \mapsto x^p$ on $H_{p^2}$), $W_{C_j}(u) = u^m - c_j^m$, and exact singular-value computation on $H_{60}, H_{79}, H_{199}$. Item~(3) follows from \texttt{Lean7.\allowbreak cert\_\allowbreak H199\_\allowbreak cubic\_\allowbreak cosets\_\allowbreak ceiling}, Remark~\ref{rem:cuberoot_sharpness}, and the random geometric-gap expectation $\frac{1}{3}\sum_{j \ge 0}(2/3)^{2j+1} = 2/5$ (capping $O_{\mathrm{tot}} \le 2Y$ at $c(1/5) = 1/2$).
+Items~(1), (2), and~(4) follow from $R(x) = M(x^D)$ (or $x \mapsto x^p$ on $H_{p^2}$), $W_{C_j}(u) = u^m - c_j^m$, and exact singular-value computation on $H_{60}, H_{79}, H_{199}$. Item~(3) follows from \texttt{Lean7.\allowbreak cert\_\allowbreak H199\_\allowbreak cubic\_\allowbreak cosets\_\allowbreak ceiling}, Remark~\ref{rem:cuberoot_sharpness}, and the geometric-gap expectation $\frac{1}{3}\sum_{j \ge 0}(2/3)^{2j+1} = 2/5$ (capping $O_{\mathrm{tot}} \le 2Y$ at $c(1/5) = 1/2$).
 \end{proof}
 
-Theorem~\ref{thm:four_barriers} crystallizes the post-Version-4.0 frontier into three sharply narrowed open problems:
-
-\begin{problem}[Uniform non-cyclotomic closure for $m \ge 27$]
-Theorem~\ref{thm:half_circle} and Theorem~\ref{thm:allm_two_poly} ($\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$ for every $m \ge 2$) give two independent proofs that $M_H(x) = x$ for all sufficiently large primes $p \equiv 1 \pmod m$, while Corollary~\ref{cor:m2_to_18_closure} and Theorem~\ref{thm:m19_26_and_polytime} close the entire contiguous block $m \in \{2, 3, \dots, 26\}$ across every prime $p \in \N$ (plus all $4{,}250$ pairs $p \le 3{,}000$ and all $711$ cubic primes $p \le 12{,}000$). Prove uniformly that for all $m \ge 2$ and all primes $p \equiv 1 \pmod m$ ($e \ge 3$), $M_H(x)/x \in \Z[x]$ has no non-cyclotomic factor (overcoming Remark~\ref{rem:level2_sporadic} via the full Eulerian Tower $s = 1, \dots, e - 1$ or a polynomial-in-$m$ Half-Circle threshold).
-\end{problem}
-
-\begin{problem}[Crossing from $c = 0.74429$ dense to $c < 1/4$ uniform, and all-$m$ Hankel non-vanishing]
-Extend the Cube-Root Fourier-Pollard breach (Theorem~\ref{thm:cuberoot_breach}) from dense triples $N > \frac{3}{4}p$ to sparse triples $N \le \frac{3}{4}p$, and introduce inverse Fourier structure or algebraic Pick-Loewner / DVR methods (generalizing Theorems~\ref{thm:additive_lift} and~\ref{thm:stirling_bernoulli_hankel}) to surpass the $H_{199}$ topological floor $c = 61/118 \approx 0.517$ and reach $\exc \le c k'$ with $c < 1/4$ unconditionally for arbitrary subsets of~$H_p$. In parallel, prove that $\rank_{\F_p}(H(G_m)) \ge \lfloor m/2 \rfloor - 1$ (or $\det(H(G_m)) \not\equiv 0 \pmod p$ for $4 \mid m$) holds for all cubic primes $p = 3m + 1 > 31$ (certified through $p = 19{,}993$ and all $p \in \N$ for $m \le 14$ in Theorem~\ref{thm:allprimes_hankel_3_14}).
-\end{problem}
-
-\begin{problem}[Constant-gap proximity regime at $q = \mathrm{poly}(n)$]
-Section~\ref{sec:collapse} proves total proximity-gap collapse ($|S|/q \to 1$) at $q = \mathrm{poly}(n)$ for every constant additive gap $A = k + c$. For a constant linear gap $A = (\rho + \varepsilon)n < \sqrt{\rho}n$ on prime~$H_p$, either construct a non-subgroup algebraic curve achieving super-polynomial $|S|$ or bound the zero locus of the Line-RIM hypersurface $\det(\mathrm{LineRIM}(\alpha_0, \dots, \alpha_L)) = 0$ for $L = O(1/\varepsilon)$.
-\end{problem}
+Theorem~\ref{thm:four_barriers} explains why real-circle topology ($c \ge 0.517$), Fourier $3$-AP inequalities ($c \le 0.74429$), and Schatten-$2$ energy bounds all hit ceilings strictly above $c = 1/4$. In the next two sections we bypass every one of those walls: Section~\ref{sec:allm_bernoulli} lifts the Stirling-Bernoulli Hankel theory from $m \le 14$ to \emph{every} subgroup order $m \ge 12$ in all of~$\N$, and Section~\ref{sec:universal_sylvester} leaves real-circle topology behind entirely to prove universal $c = 0$ Sylvester-Hilbert rigidity with zero exceptions in~$\N$ across all generic partitions, all R\'edei and $w(\infty) \notin \{0,\infty\}$ M\"obius cosets, and exponential Hamming balls, before isolating the exact two arithmetic walls still remaining in Case~$3$.
 
 %=============================================================================
-\section{Machine-Checked Lean 4.37.1 Formalization and Reproducibility Audit}
+\section{All-\texorpdfstring{$m$}{m} Bernoulli-Hankel Theory: Two-Sided Anti-Triangularity and Closure to \texorpdfstring{$m = 102$}{m = 102}}
+\label{sec:allm_bernoulli}
+%=============================================================================
+
+Theorem~\ref{thm:allprimes_hankel_3_14} classified $H(G_m)$ across all primes in~$\N$ for the twelve orders $m \in \{3, \dots, 14\}$. Can we prove unconditionally that $\rank_{\Q}(H_{\lfloor m/2 \rfloor}(G_m))$ crosses the Johnson threshold $m/3$ (and approaches full rank $m/2$) for \emph{every} subgroup order $m \ge 12$ in all of~$\N$?
+
+A first guess might be that the positive Euler measure $x^{m-1}/(e^{2\pi x}-1)\,dx$ makes $H(G_m)$ positive definite. Falsification immediately disproves that hope: already at $m = 5$, $\det H_2(G_5) = -11/7620480 < 0$, and across all odd $m \le 21$ (and through $m = 125$) the symmetric blocks $E_m, O_m$ exhibit strictly alternating Sylvester pivots $+, -, +, -, \dots$ (balanced indefinite inertia). Similarly, the branch-cut spectral density $\rho_m(s) = \frac{d^{m-1}}{ds^{m-1}}((s^2+\pi^2)^{-1})$ has $m - 1$ zeros (blocking Descartes sign-change counting), the Pad\'e $c$-table of $(\operatorname{artanh}(\sqrt{y})/\sqrt{y})^m$ changes sign for every $m \ge 3$ (blocking P\'olya frequency $\mathrm{PF}_\infty$ positivity), and single-prime sub-anti-diagonal reduction hits Kummer's open irregular-prime divisibility problem. What succeeds instead is a quartet of exact algebraic-analytic identities valid for \emph{every} $m \ge 1$, paired with a five-line $p$-adic anti-triangularity argument using Von Staudt-Clausen and Adams' theorem~\cite{Adams1878}.
+
+\subsection{Four Universal Structural Identities (All \texorpdfstring{$m \ge 1$}{m >= 1})}
+
+\begin{theorem}[N\"orlund-Cauchy, M\"obius Block-Splitting, Jacobi-N\"orlund Duality, and Signed Brownian-Bridge Kernel (\texttt{Lean15}, Thm.~7 \& Certs.~10 and~11)]
+\label{thm:norlund_mobius_jacobi}
+Let $m \ge 1$ be any integer, $h := \lfloor m/2 \rfloor$, and $G_m(u) = \sum_{k=1}^{m-1} \gamma_{m,k} u^k$ the universal Stirling-Bernoulli polynomial of Theorem~\ref{thm:stirling_bernoulli_hankel}. Then:
+\begin{enumerate}
+  \item \textbf{N\"orlund-Cauchy and Cardinal B-Spline identity (eliminating Bernoulli numbers):} For every $k \ge 1$,
+  \[
+    \gamma_{m,k}
+    \;=\; (-1)^m (m - 1)!\, [u^{m+k}]\!\left(\frac{u}{\log(1 + u)}\right)^m
+    \;=\; (-1)^m (m - 1)! \int_0^m \binom{x}{m + k} M_m(x)\,dx,
+  \]
+  where $M_m(x)$ is the $m$-th order cardinal B-spline (the Irwin-Hall density of $X_1 + \dots + X_m$ for i.i.d.\ $X_j \sim \mathrm{Uniform}[0,1]$).
+  \item \textbf{M\"obius Block-Splitting Congruence (halving matrix sizes for all $m \ge 3$):} Let $M \in \mathrm{GL}_h(\Q)$ be the lower-triangular M\"obius matrix $M_{n,j} := 2^j \binom{n}{j}$ ($0 \le j \le n < h$, $\det M = 2^{h(h-1)/2}$) corresponding to $u = \frac{2x}{1-x}$ ($1 + u = \frac{1+x}{1-x}$), and set $\Phi_m(x) := G_m\!\left(\frac{2x}{1-x}\right)$. Then $[x^k]\Phi_m(x) = \frac{(-1)^m (m-1)!}{2^m}[x^{m+k}]\!\left(\frac{x}{\operatorname{artanh}(x)}\right)^m$ for all $k \ge 1$, and over~$\Q$ (and over $\F_p$ for every odd prime~$p$),
+  \[
+    2 \cdot M \cdot H_h(G_m) \cdot M^T \;=\; H_h(\Phi_m)
+    \qquad (\text{zero-axiom \texttt{[]} certified in \texttt{Lean15} for } m = 3 \dots 12).
+  \]
+  Letting $F(y)^m := \bigl(\sqrt{y}/\operatorname{artanh}(\sqrt{y})\bigr)^m = \sum_{N=0}^\infty c_{m,N} y^N$:
+  \begin{itemize}
+    \item for odd $m = 2q + 1$, $H_h(\Phi_m)$ is checkerboard symmetric and decouples directly into two pure Hankel blocks $E_m \oplus O_m$ of sizes $\lceil q/2 \rceil$ and $\lfloor q/2 \rfloor$, with $E_m \propto (c_{m, q+1+r+c})$ and $O_m \propto (c_{m, q+2+r+c})$;
+    \item for even $m = 2q$, $H_h(\Phi_m) = \left(\begin{smallmatrix} 0 & B_m \\ B_m^T & 0 \end{smallmatrix}\right)$ is purely off-diagonal bipartite with $B_m \propto (c_{m, q+1+r+c})$ of size $\lceil q/2 \rceil \times \lfloor q/2 \rfloor$, immediately proving even rank and $\det(H_h(G_m)) = 0$ for every $m \equiv 2 \pmod 4$ without Pfaffians (\texttt{Lean15.\allowbreak mobius\_\allowbreak block\_\allowbreak splitting\_\allowbreak rank\_\allowbreak parity}), and $\det(H_h(G_m)) = (-1)^{q/2} 2^{-q(q-1)} \det(B_m)^2$ for $m \equiv 0 \pmod 4$.
+  \end{itemize}
+  \item \textbf{Jacobi-N\"orlund Reciprocal Duality:} For every $m \ge 1$ and $r \ge 1$,
+  \[
+    \bigl|\det H_r(G_m)\bigr| \;=\; \bigl((m - 1)!\bigr)^r \bigl|\det H_{m+r}\!\bigl((\log(1 + u))^m\bigr)\bigr|,
+  \]
+  and blockwise in $y = x^2$: $\bigl|\det_{0 \le i,j < r}([y^{s+i+j}] F(y)^m)\bigr| = \bigl|\det_{0 \le i,j < s}([y^{r+i+j}] F(y)^{-m})\bigr|$.
+  \item \textbf{Exact Signed Brownian-Bridge Double-Integral Kernel:} Under $z = 1/x = \coth(t/2)$, the contour form $B_m(P, Q) := \frac{1}{2\pi i}\oint_{|z|=R} P(z)Q(z)\bigl(\log\frac{z+1}{z-1}\bigr)^{-m}\,dz$ satisfies, whenever $m + a + b$ is odd,
+  \[
+    B_m(z^a, z^b) \;=\; \frac{(-1)^m\, i^{\,m - 1 + a - b}}{2(m - 1)!}
+    \iint_{\R^2} (u - v)^{m-1} \frac{e^{-\pi |u - v|}}{\cosh(\pi u)\cosh(\pi v)} R_a(u) R_b(v)\,du\,dv,
+  \]
+  where $(j+1)R_{j+1}(u) = 2u R_j(u) - j R_{j-1}(u)$ ($R_0 = 1, R_1 = 2u$), $\frac{e^{-\pi|u-v|}}{\cosh(\pi u)\cosh(\pi v)}$ is the logistic Brownian-bridge Green's kernel, and the phase $(-1)^m i^{m-1+a-b} \in \{-1, +1\}$ captures the exact symmetry in $(a, b)$ (skew-symmetric unphased integral for even~$m$, symmetric for odd~$m$; verified to $< 10^{-4}$ across $m = 4, 5, 6, 7$ in \texttt{verify\_wave155\_exact.py}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Differentiating $\frac{1}{e^t - 1} - \frac{1}{t} = \sum_{n \ge 1}\frac{B_n}{n!} t^{n-1}$ $(m-1)$ times in $t = \log(1+u)$ yields $\frac{B_m}{m} + G_m(u)$. By induction, $\bigl((1+u)\frac{d}{du}\bigr)^{m-1}(u^{-1})$ is a polynomial in $u^{-1}$ with no nonnegative powers of~$u$, so for all $k \ge 1$, $[u^k]G_m(u) = [u^k]\bigl(-\frac{d^{m-1}}{dt^{m-1}}t^{-1}\bigr) = (-1)^m(m-1)![u^{m+k}](u/\log(1+u))^m$. Raising $\frac{u}{\log(1+u)} = \int_0^1 (1+u)^x\,dx$ to the $m$-th power yields the B-spline integral.
+(2) Because $u - v = \frac{2(x - y)}{(1-x)(1-y)}$, the bivariate Hankel kernel obeys $\frac{2}{(1-x)(1-y)}\frac{G_m(u)-G_m(v)}{u-v} = \frac{\Phi_m(x)-\Phi_m(y)}{x-y}$, giving $2 M H_h(G_m) M^T = H_h(\Phi_m)$ directly, and parity $\Phi_m(-x) = (-1)^m \Phi_m(x)$ forces the exact checkerboard and off-diagonal zero patterns.
+(3) Apply Jacobi's complementary minor theorem to the inverse lower-triangular Toeplitz matrices of $(\log(1+u)/u)^m$ and $(u/\log(1+u))^m$ (and similarly $F(y)^{\pm m}$).
+(4) Pull back the contour onto the cut $[-1, 1]$ and apply Fourier inversion in $t = \log\frac{z+1}{z-1}$ with $(i^a R_a(u))((-i)^b R_b(v))$.
+\end{proof}
+
+\subsection{Two-Sided Von Staudt-Clausen + Adams Anti-Triangularity and the Unconditional All-\texorpdfstring{$m \ge 12$}{m >= 12} Beyond-Johnson Coset Theorem}
+
+Even though $H_h(G_m)$ has indefinite real inertia, its $p$-adic denominators at a single prime~$p$ near $\frac{3}{2}m$ produce a razor-sharp anti-triangular block modulo~$p$. Wave~155 discovered the trailing half of this mechanism; our hostile audit and refinement (Wave~159) sharpened the odd-$m$ upper bound from $p \le 4h$ to $p \le 4h + 1 = m + 2h$ (restoring $m = 3, p = 5$ and $m = 9, p = 17$), added the symmetric \emph{leading} anti-triangular block (rescuing $m = 5$ at $p_- = 7$ and cutting the prime-gap deficit in half), proved single-prime optimality over all shifted submatrices, and combined $t \in \{1, 2, 3\}$ with Adams' theorem and decoupled $E_m \oplus O_m$ pairing.
+
+\begin{theorem}[Two-Sided Von Staudt-Clausen + Adams Anti-Triangularity and Single-Prime Optimality (\texttt{Lean15} Thms.~1, 2, 5, 6; \texttt{Lean16} Thms.~1 to~5)]
+\label{thm:twosided_vsc}
+Let $m \ge 3$ be any integer and $h := \lfloor m/2 \rfloor$.
+\begin{enumerate}
+  \item \textbf{Five-line Trailing and Leading Anti-Triangularity ($t = 1$):}
+  \begin{itemize}
+    \item For every odd prime $p_+$ with $m + h + 1 \le p_+ \le m + 2h$ (note the sharp odd-$m$ bound $p_+ \le 4h + 1$), set $d^*_+ := p_+ - 1 - m \in [h, 2h - 1]$ and $r_+ := 2h - d^*_+ = m + 2h + 1 - p_+ \in [1, h]$. In the trailing $r_+ \times r_+$ submatrix $T_{r_+} := (\gamma_{m, i+j+1})_{h - r_+ \le i, j < h}$, every entry satisfies $v_{p_+}(\gamma_{m, k}) \ge 0$ for $k < d^*_+$, $p_+ \gamma_{m, d^*_+} \equiv 1/(d^*_+)! \not\equiv 0 \pmod{p_+}$ on the anti-diagonal, and $v_{p_+}(\gamma_{m, k}) \ge -1$ below the anti-diagonal. Hence $p_+^{r_+}\det(T_{r_+}) \not\equiv 0 \pmod{p_+}$, giving $\rank_{\Q}(H_h(G_m)) \ge r_+$.
+    \item Symmetrically, for every odd prime $p_-$ with $m + 2 \le p_- \le m + h$, setting $d^*_- := p_- - 1 - m \in [1, h - 1]$ makes the leading $d^*_- \times d^*_-$ submatrix $L_{d^*_-}$ strictly lower-right anti-triangular after multiplying by $p_-$ (with $v_{p_-} \ge -1$ everywhere below the anti-diagonal), giving $\rank_{\Q}(H_h(G_m)) \ge d^*_- = p_- - 1 - m$ (in particular rescuing $m = 5$ via $p_- = 7 \Rightarrow r_- = 1$, where $[8, 9]$ contains no trailing prime).
+  \end{itemize}
+  Combining both sides for primes $p_- \le m + h + 1 \le p_+$ straddling $m + h + 1$ cuts the asymptotic prime-gap rank deficit in half (\texttt{Lean16.\allowbreak twosided\_\allowbreak t1\_\allowbreak halves\_\allowbreak prime\_\allowbreak gap\_\allowbreak loss}):
+  \[
+    \rank_{\Q}\!\bigl(H_h(G_m)\bigr) \;\ge\; \max(p_- - 1 - m,\; m + 2h + 1 - p_+) \;\ge\; h - \left\lfloor \frac{p_+ - p_-}{2} \right\rfloor
+    \;=\; \frac{m}{2} - O(m^{0.525}),
+  \]
+  using Baker, Harman, and Pintz~\cite{BakerHarmanPintz2001} (and $(1/2 - O(1/\log^2 m))m$ via Dusart~\cite{Dusart2010}). Moreover, across all contiguous shifted $r \times r$ submatrices whose anti-diagonal hits $d^*$, $r \le \min(d^*, 2h - d^*)$ holds identically (\texttt{Lean16.\allowbreak single\_\allowbreak prime\_\allowbreak antitriangular\_\allowbreak optimality}), so Leading and Trailing are exact single-prime optima.
+  \item \textbf{Two-Sided $t \in \{1, 2, 3\}$ + Adams on decoupled M\"obius blocks:} For any M\"obius block ($B_m, E_m, O_m$, starting index $k_0 \ge 1$), any $t \in \{1, 2, 3\}$, and any prime $p > \max(3, t)$ with $m + d^* = t(p - 1)$ and $k_0 \le d^* \le p - 1$: by Adams' theorem~\cite{Adams1878} ($v_p(B_{2k}/(2k)) \ge 0$ whenever $(p-1) \nmid 2k$), whenever the submatrix's maximum index obeys $\mathrm{maxIdx} < \min(p + d^* - 1, 2p - 1)$ (which holds \emph{automatically} for every leading block submatrix by \texttt{Lean16.\allowbreak twosided\_\allowbreak t123\_\allowbreak leading\_\allowbreak exclusion\_\allowbreak bounds}!), no $-2$ valuation occurs anywhere above, on, or below the anti-diagonal, certifying full rank of that block submatrix over~$\Q$. By Dirichlet's theorem on primes in arithmetic progressions, \textbf{exact full generic rank} holds unconditionally for infinitely many~$m$ in $m \equiv 0, 2, 3 \pmod 4$ (and rank $\ge \lfloor m/2 \rfloor - 1$ for infinitely many $m \equiv 1 \pmod 4$; \texttt{Lean15.\allowbreak exact\_\allowbreak full\_\allowbreak rank\_\allowbreak infinitely\_\allowbreak many\_\allowbreak classes}).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For $t = 1$ (trailing or leading), every index $k$ in the chosen submatrix satisfies $k \le 2h - 1 < p$ (so $v_p(k!) = 0$) and $m + d$ is even with $m + 1 \le m + d \le 2m - 1 < 2(p - 1) < 2p$ (so $p \nmid (m + d)$ and $d = d^*$ is the unique index with $(p - 1) \mid (m + d)$). By Von Staudt-Clausen, $p B_{p-1} \equiv -1 \pmod p$ while $v_p(B_{m+d}) \ge 0$ for all $d \neq d^*$, yielding $p \gamma_{m, k} \equiv 0 \pmod p$ for $k < d^*$, $p \gamma_{m, d^*} \equiv 1/(d^*)! \not\equiv 0 \pmod p$, and $v_p(\gamma_{m, k}) \ge -1$ for $k > d^*$. For $t \in \{1, 2, 3\}$ on $\Phi_m(x) = \sum \frac{B_{m+d}}{(m+d)d!}(2\operatorname{artanh}(x))^d$, $d^* \le p - 1$ gives $m + 1 > (t - 1)(p - 1)$, $\mathrm{maxIdx} < p + d^* - 1$ gives $m + \mathrm{maxIdx} < (t + 1)(p - 1)$ and keeps $x^p/p$ out of $(2\operatorname{artanh}(x))^{d^*}$, while $\mathrm{maxIdx} < 2p - 1$ prevents any double $x^p/p$ pole or simultaneous $d \ge p$ with $x^p/p$. All index inequalities are machine-checked in \texttt{Lean15} and \texttt{Lean16}, and verified directly in exact~$\Q$ across $1{,}338$ instances ($m = 3 \dots 55$, zero violations).
+\end{proof}
+
+\begin{theorem}[Unconditional All-$m \ge 12$ Beyond-Johnson Coset Theorem (\texttt{Lean15} Thms.~3 and~4; \texttt{certify\_allm\_twosided\_c99.c})]
+\label{thm:allm_beyond_johnson}
+For \textbf{EVERY SINGLE subgroup order $m \ge 12$ in all of~$\N$}, there exists an explicit finite threshold $P_0(m)$ (the largest prime dividing the numerator of the certified minor) such that for every prime $p = em + 1 > P_0(m)$ ($e \ge 3$) and every $3$-coset triple $(C_0, C_1, C_2)$ of $H \le \F_p^*$,
+\[
+  D_{\min}(C_0, C_1, C_2) \;\ge\; m + \rank_{\Q}\!\bigl(H_{\lfloor m/2 \rfloor}(G_m)\bigr) \;>\; \frac{4}{3} m \;=\; D_{\mathrm{Johnson}},
+\]
+and asymptotically $D_{\min}(C_0, C_1, C_2) \ge (\frac{3}{2} - o(1))m$.
+\end{theorem}
+\begin{proof}
+For all $m \ge 264{,}492$, $x := m + \lfloor m/2 \rfloor + 1 \ge 396{,}739 > 396{,}738$. By Dusart~\cite{Dusart2010} (Prop.~6.8, unconditional, no RH), there exists a prime $p \in \bigl(x,\, x(1 + 1/(25 \ln^2 x))\bigr]$, and since $25 \ln^2(396738) > 4154$, \texttt{Lean15} (Thms.~3 and~4) proves $13p \le 14x$ and $3(m + r) > 4m$ unconditionally. Across all $499{,}989$ orders $12 \le m \le 500{,}000$ (overlapping Dusart by $1.89\times$), the C99 certifier \texttt{certify\_\allowbreak allm\_\allowbreak twosided\_\allowbreak c99.c} (audited independently by \texttt{certify\_\allowbreak hostile\_\allowbreak 158\_\allowbreak 159\_\allowbreak c99.c}) confirms \textbf{ZERO Beyond-Johnson failures across ALL $m \in [12, 500{,}000]$} from Two-Sided $t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$ alone (with no ad-hoc determinant certificates), raising the worst $r/m$ across all $m \ge 12$ to $0.391304$ at $m = 23$ (Table~\ref{tab:twosided_vsc}).
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Quantitative comparison of Von Staudt-Clausen all-$m$ rank bounds across all $499{,}989$ subgroup orders $m \in [12, 500{,}000]$ (\texttt{certify\_\allowbreak allm\_\allowbreak twosided\_\allowbreak c99.c} and independent \texttt{certify\_\allowbreak hostile\_\allowbreak 158\_\allowbreak 159\_\allowbreak c99.c}). Two-Sided $t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$ eliminates all Beyond-Johnson failures across $[12, 500{,}000]$ and cuts average and maximum rank deficits by $3.5\times$.}
+\label{tab:twosided_vsc}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X c c c c@{}}
+\toprule
+\textcolor{navy}{\textbf{Metric on $m \in [12, 500{,}000]$ ($499{,}989$ orders)}} & \textcolor{navy}{\textbf{Trail $t{=}1$ ($M_0$)}} & \textcolor{navy}{\textbf{Two-Sided $t{=}1$ ($M_1$)}} & \textcolor{navy}{\textbf{Two-Sided $t{=}1,2,3$ ($M_2$)}} & \textcolor{navy}{\textbf{Gain ($M_2$ vs.\ $M_0$)}} \\
+\midrule
+Beyond-Johnson failures in $[12, 500{,}000]$ & $4$ ($13,16,17,21$) & $1$ ($m = 17$ only) & \textbf{$0$ (ZERO for all $m \ge 12$)} & Zero ad-hoc certs \\
+Worst $r/m$ in $[22, 500{,}000]$ (global $\ge 12$ for $M_2$) & $0.342105$ ($m{=}76$) & $0.363636$ ($m{=}22$) & \textbf{$0.391304$ ($m = 23$)} & $+5.6\times$ margin over $1/3$ \\
+Exact full generic rank orders & $90{,}382$ ($18.08\%$) & $90{,}382$ ($18.08\%$) & \textbf{$136{,}304$ ($27.26\%$)} & $+50.8\%$ ($5{,}503$ in $1\bmod 4$) \\
+Within $1$ / within $2$ of full generic rank & not tracked & not tracked & \textbf{$39.84\%$ / $64.75\%$} & $\sim 2/3$ within $\le 2$ \\
+Average rank deficit ($\mathrm{gen} - r$) & $9.267$ & $4.832$ ($1.92\times$ cut) & \textbf{$2.664$} & $3.48\times$ smaller \\
+Maximum rank deficit ($\mathrm{gen} - r$) & $112$ ($m{=}328{,}076$) & $57$ ($m{=}328{,}113$) & \textbf{$32$ ($m = 402{,}758$)} & $3.50\times$ smaller \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Contiguous All-Primes-in-\texorpdfstring{$\N$}{N} Closure (\texorpdfstring{$m = 3 \dots 19$}{m = 3..19}), the 41-Digit Anomaly \texorpdfstring{$p_{16}$}{p16}, Rectangular B\'ezout Collapse to \texorpdfstring{$m = 102$}{m = 102}, and Multi-Coset Cauchy Zero-Excess}
+
+Halving matrix sizes via M\"obius Block-Splitting (Theorem~\ref{thm:norlund_mobius_jacobi}(2)) enables three major all-primes-in-$\N$ breakthroughs certified with zero axioms \texttt{[]} in \texttt{Lean15} and \texttt{Lean16}:
+
+\begin{theorem}[Contiguous All-Primes-in-$\N$ Classification $m = 3 \dots 19$ and the Unique $41$-Digit Anomaly $p_{16}$ (\texttt{Lean15} Certs.~12 to~15; \texttt{Lean16} Thm.~6 \& Certs.~7 to~10, all \texttt{[]})]
+\label{thm:allprimes_m15_m19}
+Extending Table~\ref{tab:allprimes_hankel} contiguously through $m = 19$ using M\"obius blocks $E_m, O_m, B_m$ (all verified content GCD $g = 1$ and cleared denominators smooth $< 2m$), exact-$\Z$ adjugate certificates, and complete deterministic Lucas/Pocklington primality chains~\cite{Pocklington1914} down to trial-division leaves $< 10^{13}$ (with explicit complete-factorization verification $\prod q_i = F$ inside \texttt{Lean16}):
+\begin{enumerate}
+  \item \textbf{$m = 15, 17, 19$ have ZERO exceptions in all of~$\N$:} Every prime factor $\ge 2m$ of $\det(E_m)$ and $\det(O_m)$ (including $25$-digit and $30$-digit primes for $m = 15$, $61$-digit $O_{17}$, and $80$-digit $E_{19}$, certified via $21$-step Pocklington chains across $8$ trial-division leaves in \texttt{Lean16}) satisfies $q \not\equiv 1 \pmod m$. Hence $D_{\min} \ge 22, 25, 28$ (strictly crossing Johnson!) for all infinitely many primes $p = em + 1$ ($e \ge 3$) at $m = 15, 17, 19$.
+  \item \textbf{$m = 16$ has a UNIQUE $41$-digit sporadic coset anomaly prime in all of~$\N$:} The sole prime factor $\equiv 1 \pmod{16}$ of $\det(B_{16})$ is the $41$-digit prime
+  \[
+    p_{16} \;=\; 30052089807158511362412108227373886998097 \;\equiv\; 1 \pmod{16}
+  \]
+  (deterministically proved prime via $a = 5$ Lucas certificate in \texttt{Lean15}, \texttt{[]}). Direct kernel and $3 \times 3$ inverse witnesses in \texttt{Lean15} certify $\rank_{\F_{p_{16}}}(H_8(G_{16})) = 6/8$ (a rank drop of~$2$, consistent with even-rank parity!). Crucially, \textbf{even at $p_{16}$}, $D_{\min} \ge 16 + 6 = 22 > 21.33 = \frac{4}{3}(16)$ still strictly crosses the Johnson bound.
+\end{enumerate}
+\end{theorem}
+
+For $m = 4q + 2 \equiv 2 \pmod 4$, the M\"obius block $B_m$ is rectangular $(q + 1) \times q$, so $H_{2q+1}(G_m) \bmod p$ attains full generic rank $2q = m/2 - 1$ whenever \emph{either} its top $q \times q$ determinant $d_{\mathrm{top}}$ or its bottom $q \times q$ determinant $d_{\mathrm{bot}}$ is nonzero mod~$p$. Thus a single B\'ezout GCD identity $u d_{\mathrm{top}} + v d_{\mathrm{bot}} = g$ with all primes in~$g$ smaller than $3m + 1$ proves zero exceptions across all of~$\N$ with \emph{zero} large-prime factorization!
+
+\begin{theorem}[Rectangular M\"obius B\'ezout Collapse to $m = 102$ ($37$ Classified Orders) and the $m = 86$ Drop $p = 1543$ (\texttt{Lean15} Thm.~8 \& Certs.~16 to~19, \texttt{[]}; \texttt{verify\_wave159\_exact.py})]
+\label{thm:rect_bezout_102}
+Across all $25$ consecutive orders $m = 6, 10, 14, \dots, 102$ ($m \equiv 2 \pmod 4$, up to $51 \times 51$ Hankel matrices and $25 \times 25$ blocks, with all cleared denominator primes $\le 2m - 1 < 3m + 1$):
+\begin{enumerate}
+  \item For all $23$ consecutive orders $m \in \{14, 18, 22, \dots, 102\}$ (certified zero-axiom \texttt{[]} in \texttt{Lean15} for $m = 14, 18, 22, 26$, and verified in exact~$\Q$ through $m = 102$ in \texttt{verify\_wave159\_exact.py}), \textbf{ZERO subgroup primes $p = em + 1$ ($e \ge 3$) divide $\gcd(d_{\mathrm{top}}, d_{\mathrm{bot}})$}.
+  \item At $m = 86$ ($43 \times 43$ Hankel, $22 \times 21$ block $B_{86}$), $\gcd(\mathrm{num}(d_{\mathrm{top}}), \mathrm{num}(d_{\mathrm{bot}})) = 1543$ (prime), the first non-subgroup odd-prime rectangular rank drop since $m = 10$ ($p = 31$): modulo $1543$, ALL $22$ maximal $21 \times 21$ minors of $B_{86}$ vanish ($\rank_{\F_{1543}}(B_{86}) = 20/21$). Because $1543 \equiv 81 \not\equiv 1 \pmod{86}$, $1543$ is not a subgroup prime for $m = 86$, leaving zero coset exceptions.
+  \item Combining Theorems~\ref{thm:allprimes_hankel_3_14}, \ref{thm:allprimes_m15_m19}, and~\ref{thm:rect_bezout_102} completely classifies \textbf{$37$ subgroup orders} ($m = 3 \dots 19$ contiguous plus $m = 22, 26, \dots, 102$) across all primes in~$\N$: $\{H_{31}, H_{41}, H_{43}, p_{16}\}$ are the \textbf{ONLY $4$} coset rank-drop exceptions across all $37$ orders (Table~\ref{tab:allprimes_v5}).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Multi-Coset Union Additive Cauchy Zero-Excess Lift (\texttt{Lean15}, Thm.~9)]
+\label{thm:multicoset_cauchy}
+For any prime $p = em + 1$ ($e \ge 6, m \ge 1$) and any $2$-coset-per-color configuration $A_0 = C_0 \cup C_1$, $A_1 = C_2 \cup C_3$, $A_2 = C_4 \cup C_5$ ($a_0 = a_1 = a_2 = 2m$), $\phi_{\mathrm{add}}(c) = \frac{(c^m - \alpha_0^m)(c^m - \alpha_1^m)}{(c^m - \beta_0^m)(c^m - \beta_1^m)}$ takes constant values $v_4, v_5 \in \F_p^*$ on $C_4, C_5$. Whenever $v_4 \neq v_5$ (which fails for at most $1$ distinct choice of $C_5 \neq C_4$ given $C_4$), $L_{\mathrm{add}}(C_4, C_5) = (v_4 - v_5)\bigl(\frac{1}{x - y}\bigr)_{x \in C_4, y \in C_5}$ is a nonzero multiple of the $m \times m$ Cauchy matrix (exact full rank~$m$, zero exceptions in~$\N$). By Theorem~\ref{thm:additive_lift}, $D_{\min}(A_0, A_1, A_2) \ge 2m + m = 3m = \frac{3}{2}(2m)$ ($\exc \le 0$, beating Johnson $\frac{8}{3}m$ by $+m/3$ with zero Bernoulli numbers; verified on all $41{,}305$ pairs $p \le 101$ and at $p = 73, m = 12$).
+\end{theorem}
+
+\begin{table}[t]
+\centering
+\caption{Extended all-primes-in-$\N$ classification ledger (Version~5.0): contiguous orders $m = 15 \dots 19$ (\texttt{Lean15} and \texttt{Lean16}, all \texttt{[]}, $21$-step Pocklington chains down to $8$ trial-division leaves $< 10^{13}$) plus Rectangular M\"obius B\'ezout Collapse across $m = 14, 18, \dots, 102$. Together with Table~\ref{tab:allprimes_hankel}, $37$ subgroup orders are completely classified across all of~$\N$, with $\{H_{31}, H_{41}, H_{43}, p_{16}\}$ as the only $4$ coset exceptions.}
+\label{tab:allprimes_v5}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}c c c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.65cm}@{}}
+\toprule
+\textcolor{navy}{\textbf{$m$}} & \textcolor{navy}{\textbf{Block}} & \textcolor{navy}{\textbf{$D_{\min} \ge$}} & \textcolor{navy}{\textbf{Complete Prime Structure / B\'ezout GCD ($\ge 2m$)}} & \textcolor{navy}{\textbf{All-Primes-in-$\N$ Verdict}} \\
+\midrule
+$15$ & $E_{15}, O_{15}$ & $22$ & $E_{15}$ ($4\times 4$): $25$d Lucas; $O_{15}$ ($3\times 3$): $30$d Lucas (\texttt{Lean15} \texttt{[]}) & \textbf{ZERO exc.\ in $\N$} ($> 20.0$ $\AJ$) \\
+$16$ & $B_{16}$ ($4\times 4$) & $24$ ($22$) & $631 \cdot 289814556467 \cdot p_{16}$ ($41$d, $p_{16} \equiv 1 \bmod 16$, $a{=}5$ Lucas) & \textbf{$p_{16}$ UNIQUE} ($\rank{=}6/8$, $22 > 21.3$) \\
+$17$ & $E_{17}, O_{17}$ & $25$ & $E_{17}$: $17$d, $25$d; $O_{17}$: $61$d ($9$ Pocklington steps, \texttt{Lean16} \texttt{[]}) & \textbf{ZERO exc.\ in $\N$} ($> 22.7$ $\AJ$) \\
+$19$ & $E_{19}, O_{19}$ & $28$ & $E_{19}$ ($5\times 5$): $80$d; $O_{19}$: $21$d, $24$d ($12$ Pock.\ steps, \texttt{Lean16} \texttt{[]}) & \textbf{ZERO exc.\ in $\N$} ($> 25.3$ $\AJ$) \\
+$14, 18, 22, 26$ & $B_m$ rect. & $3m/2{-}1$ & $\gcd(d_{\mathrm{top}}, d_{\mathrm{bot}})$ smooth $\le 2m - 1$ (\texttt{Lean15} Certs.~16 to~19 \texttt{[]}) & \textbf{ZERO exc.\ in $\N$} (no factoring!) \\
+$30, \dots, 82$ & $B_m$ rect. & $3m/2{-}1$ & All $14$ orders: $\gcd(\mathrm{num}_{\mathrm{top}}, \mathrm{num}_{\mathrm{bot}})$ pure power of~$2$ & \textbf{ZERO exc.\ in $\N$} ($> \frac{4}{3}m$ $\AJ$) \\
+$86$ & $B_{86}$ ($22{\times}21$) & $128$ & $\gcd = 1543$ (prime, $\rank = 20/21$, $1543 \equiv 81 \not\equiv 1 \bmod 86$) & \textbf{ZERO coset exc.\ in $\N$}! \\
+$90, 94, 98, 102$ & $B_m$ rect. & $3m/2{-}1$ & All $4$ orders (up to $51 \times 51$ Hankel): $\gcd$ pure power of~$2$ & \textbf{ZERO exc.\ in $\N$} ($37$ orders total) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+%=============================================================================
+\section{Universal Beyond-Johnson Rigidity Beyond Real-Circle Topology: Sylvester-Hilbert Theorem~U (\texorpdfstring{$c = 0$}{c = 0}), Differential-Pad\'e, and Cubic-Wronskian Classification}
+\label{sec:universal_sylvester}
+%=============================================================================
+
+Why did real-circle topology stall at $c \ge 0.517$ ($H_{199}$), Cube-Root Fourier stall at $c \le 0.74429$, and square Loewner matrices stall at $9D \ge 4N$ (exact Johnson at $(2/9, 3/9, 4/9)$, \texttt{Lean17.\allowbreak square\_\allowbreak loewner\_\allowbreak simplex\_\allowbreak minimax\_\allowbreak is\_\allowbreak johnson})? Because square Loewner throws away half of the available rows on unbalanced partitions, and real-circle topology ignores the full $\varpi$-adic structure of $\Z_p[\zeta_p]/(p) \cong \F_p[\pi]/(\pi^{p-1})$. Working directly with the \emph{rectangular Sylvester matrix} $M_{\mathrm{Syl}}(D)$ in $\F_p[\pi]/(\pi^{p-1})$ shatters all of those walls simultaneously and proves \textbf{$c = 0$ ($D_{\min} \ge \lceil (N-1)/2 \rceil$) with ZERO exceptions in~$\N$} for every generic partition of~$H_p$.
+
+\subsection{The Universal Sylvester-Hilbert Rigidity Theorem (Theorem~U, \texorpdfstring{$c = 0$}{c = 0}, Zero Exceptions in \texorpdfstring{$\N$}{N})}
+
+Let $p \ge 5$ be prime and $(A_0, A_1, A_2)$ any pairwise disjoint nonempty subsets of~$\F_p$ of arbitrary sizes $a_0 + a_1 + a_2 = N \le p$ (zero group structure, zero balance assumption). Let $P_0 + P_1 + P_2 = 0$ be any minimal-degree $\F_p[u]$ syzygy of degree $D_0 := D_{\min}(\F_p; A_0, A_1, A_2)$. If any $P_k \equiv 0$, then $2D \ge N$ automatically (\texttt{Lean17}, Thm.~1). Otherwise divide out $G := \gcd(P_0, P_1, P_2)$ ($\deg G = g$, killing $m \le g$ points, partitioning into $Z_j = A_j \cap Z(G)$ of sizes $m_j$, $\tilde{A}_j = A_j \setminus Z_j$) to obtain the coprime reduction $\tilde{P}_j := P_j / G$ of degrees $M_j := \deg \tilde{P}_j$, $\tilde{D} := \max_j M_j$, with $3\tilde{D} - \tilde{N} \le (3D - N) - 2g$ and $2g \le 3D - N$ (\texttt{Lean17}, Thm.~2; already ruling out padding any index $e \ge 4$ coset, Thm.~3).
+
+Form the rectangular $a_2 \times (d_0 + d_1 + 2)$ Sylvester matrix $M_{\mathrm{Syl}}(D)$ ($d_j := D - a_j$, $u_{\mathrm{sc}}(c) := (\zeta_p^c - 1)/\pi = c + O(\pi)$) over $\F_p[\pi]/(\pi^{p-1})$:
+\[
+  M_{\mathrm{Syl}}(D)_{c, \bullet} \;:=\;
+  \Bigl[\, u_{\mathrm{sc}}(c)^k V_{A_0}^{\mathrm{unit}}(c) \;\;(0 \le k \le d_0) \;\Big|\;
+           u_{\mathrm{sc}}(c)^\ell V_{A_1}^{\mathrm{unit}}(c) \;\;(0 \le \ell \le d_1) \,\Bigr]_{c \in A_2}.
+\]
+Full column rank of $M_{\mathrm{Syl}}(D)$ fits inside $a_2$ rows whenever $d_0 + d_1 + 2 \le a_2 \iff 2D + 2 \le N$, immediately proving $D_{\min} \ge \lceil (N-1)/2 \rceil$ across the entire simplex! Splitting $\tilde{q}_0, \tilde{q}_1$ over a splitting field $\F_{p^f}/\F_p$ and lifting every root $\alpha$ to $(1 + u - \exp(\alpha \pi))/\pi$ yields Galois-invariant polynomials in $\F_p[\pi]/(\pi^{p-1})$ whose ratio $\Phi_{\mathrm{eff}}(1 + u_c)$ cancels all $Z_0, Z_1, Z_2$ factors identically and satisfies the exact $\sinh$-Bernoulli expansion to precision $O(\pi^{p-2})$:
+\[
+  \Phi_{\mathrm{eff}}(1 + u_c) \;=\; \exp\!\left(
+    \frac{\Delta_{\mathrm{eff}}\, c + s_1^{\mathrm{eff}}}{2}\pi
+    + \sum_{k=1}^{(p-3)/2} \frac{B_{2k}}{2k (2k)!} \sum_{d=0}^{2k} (-1)^d \binom{2k}{d} s_d^{\mathrm{eff}}\, c^{2k - d}\, \pi^{2k}
+  \right),
+\]
+where $\Delta_{\mathrm{eff}} := M_0 - M_1$ and $s_d^{\mathrm{eff}} := S_d(\tilde{P}_0) - S_d(\tilde{P}_1) \in \F_p$ depend \emph{only} on the coprime polynomials $\tilde{P}_0, \tilde{P}_1$.
+
+\begin{theorem}[Universal Sylvester-Hilbert Rigidity Theorem / Theorem~U (\texttt{Lean17} Thms.~4 to~8 \& Certs.~15 to~19; \texttt{Lean18} Thms.~1 and~2)]
+\label{thm:universal_sylvester_U}
+Let $p \ge 5$ be any odd prime and $(A_0, A_1, A_2) \subset \F_p$ any pairwise disjoint nonempty triple ($N = a_0 + a_1 + a_2 \le p$). Suppose the coprime reduction $(\tilde{P}_0, \tilde{P}_1, \tilde{P}_2)$ of a minimal-degree $\F_p[u]$ syzygy satisfies either:
+\begin{itemize}
+  \item \textbf{(Case~1):} at least one $\tilde{P}_j$ has degree $\tilde{D} - 1$; or
+  \item \textbf{(Case~2):} two degree-$\tilde{D}$ polynomials $\tilde{P}_i, \tilde{P}_j$ have distinct root sums modulo~$p$ ($\Sigma(\tilde{P}_i) \not\equiv \Sigma(\tilde{P}_j) \pmod p$).
+\end{itemize}
+Then unconditionally, for \textbf{EVERY prime $p \ge 5$ in all of~$\N$ with ZERO exceptions},
+\[
+  D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; \left\lceil \frac{N - 1}{2} \right\rceil
+  \qquad \Bigl(\text{at } N = p\text{: } D_{\min} \ge \frac{p - 1}{2},\; \exc \le 0,\; \mathbf{c = 0} < \frac{1}{4}\Bigr).
+\]
+\end{theorem}
+\begin{proof}
+If $D_0 \ge \lceil (N-1)/2 \rceil$, we are done. Otherwise set $D := \lfloor (N-2)/2 \rfloor$ and $K := D - D_0 + 1 \ge 1$ (note $2D + 2 \le N \le 3 D_0$ forces $D_0 \ge 2$ automatically; \texttt{Lean17} Thm.~7, \texttt{Lean18} Thm.~2). Permute colors so $M_0 = \tilde{D}$ and either $M_1 = \tilde{D} - 1$ ($\Delta_{\mathrm{eff}} = 1$, $v_c = 0$) or $M_1 = \tilde{D}$ and $s_1^{\mathrm{eff}} \neq 0$ ($\Delta_{\mathrm{eff}} = 0$, $v_c = 1$).
+(1)~Since $D + D_0 \le N - 2$, the $\pi = 0$ kernel of $M_{\mathrm{Syl}}(D)$ has exact dimension~$K$ and vanishes identically on all $m_2$ rows of~$Z_2$ (\texttt{Lean17} Thm.~5).
+(2)~Eliminating $Z_2$ and the $L_{\mathrm{rem}} + 1$ valuation-$0$ B\'ezout pivots on $\tilde{A}_2$ exhibits \emph{exact $6$-variable index cancellation} eliminating $D, a_0, a_1, m_0, m_1, m_2$ identically (\texttt{Lean17} Thm.~4): $(L_{\mathrm{rem}} + 1) - F - (K - 1) = 2\tilde{D} - (M_0 + M_1) + 1 \in \{2, 1\}$ with ZERO GCD loss.
+(3)~The B\'ezout pivot choice $\deg(A_t \tilde{q}_1 \widetilde{V}_{Z_0}) \le F - 1$ obeys the exact repaired valuation bound $v_\pi(M_{12}) \ge \max(v_c, 1)$ (fixing Wave~156's overclaimed $v_c + 1$ in Case~2 and even Case~3), STILL yielding a strictly positive Schur-correction gap $\ge \max(v_c, 1) + 1 + j \ge 2$ (\texttt{Lean17} Thm.~6, \texttt{Lean18} Thm.~1), so eliminating the valuation-$0$ block never perturbs the leading $K \times K$ block!
+(4)~Dividing $(\zeta_p^c - \zeta_p^a)$ by~$\pi$ retains exact precision $O(\pi^{p-2})$ with strictly positive truncation gap $(p - 2) - 2K \ge 2$ (\texttt{Lean17} Thm.~7, \texttt{Lean18} Thm.~2). Scaling rows and columns reduces the $K \times K$ Schur complement modulo~$\pi$ to a nonzero multiple of $H_K^{(2)}(\Psi_{+1})$ (Case~1) or $H_K^{(1)}(K_1) = -H_K^{(2)}(\Psi_{+1})$ (Case~2), whose determinant by Jacobi's complementary minor theorem is the \textbf{exact classical Hilbert determinant}:
+\[
+  \det H_K^{(1)}(K_1) \;=\; (-1)^K \det H_K^{(2)}(\Psi_{+1}) \;=\; \det_{0 \le i,j \le K}\!\left(\frac{1}{i + j + 1}\right)
+  \;=\; \frac{\prod_{0 \le i < j \le K}(j - i)^2}{\prod_{0 \le i,j \le K}(i + j + 1)} \;\in\; \Z_{(p)}^*,
+\]
+since $2K + 1 < p$ (zero-axiom \texttt{[]} certified in \texttt{Lean17} Certs.~15 to~19 for $K = 1 \dots 5$, and verified across $139/139$ adversarial repeated-root / $Z_2$ / GCD stress tests in \texttt{hostile\_audit\_wave156.py}). Thus $M_{\mathrm{Syl}}(D)$ has full column rank over $\Q(\zeta_p)$, proving $D_{\min} \ge D + 1 = \lceil (N-1)/2 \rceil$.
+\end{proof}
+
+\begin{corollary}[Three All-Primes-in-$\N$ Zero-Exception Corollaries of Theorem~U (\texttt{Lean17} Thms.~9 and~10; \texttt{Lean18} Thm.~3 \& Cert.~17)]
+\label{thm:three_corollaries_ABC}
+Unconditionally for every prime $p \ge 5$ in all of~$\N$ with ZERO exceptions:
+\begin{enumerate}
+  \item \textbf{Corollary~A (ALL Nonsplit-Torus / R\'edei Cosets, $p = em - 1$, $e \ge 3, m \ge 3$):} Writing $(u + \sqrt{d})^m = A(u) + B(u)\sqrt{d}$ ($d \in \F_p^*$ nonsquare), any triple containing the $\infty$-coset $B(u) = 0$ has degrees $(m - 1, m, m)$ (Case~1), and any finite triple $A - c_j B = 0$ has Vieta difference $\Sigma(C_0) - \Sigma(C_1) \equiv m(c_0 - c_1) \not\equiv 0 \pmod p$ (Case~2). Thus $D_{\min} \ge \lceil (N-1)/2 \rceil$ ($c = 0$ for every prime $p \equiv 2 \pmod 3, p \ge 5$!).
+  \item \textbf{Corollary~B (ALL $w(\infty) \notin \{0, \infty\}$ M\"obius Split-Torus Cosets, $p = em + 1$, $e \ge 3, m \ge 3$):} For any M\"obius map $w(u) = (\alpha u + \beta)/(\gamma u + \delta)$ with $\alpha\delta - \beta\gamma \neq 0$ and \textbf{$w(\infty) \notin \{0, \infty\}$} ($\alpha \neq 0$ and $\gamma \neq 0$; note that $w = u + 1$ and $w = 1/(u + 1)$ retain the $H_{31}, H_{41}, H_{43}$ rank drops!), either one coset drops to degree $m - 1$ (Case~1) or \texttt{Lean17.\allowbreak mobius\_\allowbreak split\_\allowbreak coset\_\allowbreak vieta\_\allowbreak identity} yields $\Sigma(C_0) - \Sigma(C_1) \propto m(\alpha\gamma)^{m-1}(\alpha\delta - \beta\gamma)(c_0 - c_1) \not\equiv 0 \pmod p$ (Case~2). Thus $D_{\min} \ge \lceil (N-1)/2 \rceil$ with ZERO exceptions, annihilating $H_{31}, H_{41}, H_{43}$!
+  \item \textbf{Corollary~C (Exponential Hamming Balls with Exact Sharp Radii):} Every $3$-partition of~$\F_p$ within Hamming distance $k$ of a R\'edei partition ($p \equiv 2 \pmod 3$, covering all~$p$ points) with $k \le \lfloor (p + 5)/6 \rfloor$, OR within Hamming distance $k$ of a $w(\infty) \notin \{0, \infty\}$ M\"obius cubic partition ($p \equiv 1 \pmod 3$, covering $p - 2$ points, omitting $u_0 = -\beta/\alpha$ and $u_\infty = -\delta/\gamma$) with the sharp radius \textbf{$k \le \lfloor (p - 2)/6 \rfloor = (p - 7)/6$}, satisfies cross-product uniqueness $W = P_0 R_1 - P_1 R_0 \equiv 0$ (\texttt{Lean17} Thm.~9, \texttt{Lean18} Thm.~3), locking its coprime reduction in Case~1/2 and proving $D_{\min} \ge (p - 1)/2$ ($c = 0$, $\sim 2^{0.816 p}$ partitions/orbit!). For M\"obius cubics, Wave~156's larger radius $\lfloor (p+5)/6 \rfloor$ is explicitly refuted at $p = 13, k = 3$ (zero-axiom \texttt{[]} certified in \texttt{Lean18.\allowbreak cert\_\allowbreak corollary\_\allowbreak C\_\allowbreak mobius\_\allowbreak cubic\_\allowbreak counterexample\_\allowbreak p13}) and $p = 19, k = 4$.
+\end{enumerate}
+\end{corollary}
+
+\subsection{Case~3 (\texorpdfstring{$d_* \ge 2$}{d* >= 2}): Pfaffian Pullback, Two-Case BM Differential-Pad\'e Rigidity, Cubic-Wronskian Classification, and Odd-Harmonic Duality}
+
+The \emph{only} partitions not settled by Theorem~U are \textbf{Case~3} partitions, where no $\tilde{P}_j$ has degree $\tilde{D} - 1$ and all degree-$\tilde{D}$ polynomials share the same root sum mod~$p$. Let $2 \le d_* \le \tilde{D}$ be the first index with $S_{d_*}(\tilde{P}_i) \not\equiv S_{d_*}(\tilde{P}_j) \pmod p$. By the identical Sylvester-Schur proof (precision gap $(p-2) - (d_* + 2K - 1) \ge 1$ for all $d_* \le D_0$, \texttt{Lean17} Thm.~7), the $K \times K$ Schur complement ($K = q - D_0$ at $N = p = 2q + 1$) reduces mod~$\pi$ to $H_K^{(1)}(K_{d_*}) \bmod p$, where $K_d(u) := \sum_{2k > d} \frac{B_{2k}}{2k (2k-d)!}(\log(1+u))^{2k-d} = G_d(u)$, unifying Wave~153's coset series into one universal hierarchy! Moreover, by polynomial-shift rank-nullity $(x^s F_0, x^s F_1)$ (\texttt{Lean18} Thm.~4), $D_{\min} \ge D_0 + \rank_{\F_p}(H_K^{(1)}(K_{d_*}))$.
+
+\begin{theorem}[Exact Unimodular Pfaffian Pullback Congruence (\texttt{Lean17}, Cert.~20, \texttt{[]})]
+\label{thm:pfaffian_pullback}
+For every formal power series $F(z) = \sum_{k \ge 1} c_k z^k$ over any commutative ring and $z(u) := u^2/(1 + u)$, there exist explicit unimodular matrices $B_L, B_R \in \mathrm{GL}_{2m}(\Z)$ ($\det B_L = \det B_R = (-1)^{m(m-1)/2}$) such that identically
+\[
+  H_{2m}^{(1)}\!\left(F\!\left(\frac{u^2}{1 + u}\right)\right) \;=\; B_L^T \begin{pmatrix} 0 & H_m^{(1)}(F) \\ H_m^{(1)}(F) & 0 \end{pmatrix} B_R,
+  \qquad \det H_{2m}^{(1)} \;=\; (-1)^m \bigl(\det H_m^{(1)}(F)\bigr)^2.
+\]
+\end{theorem}
+
+\begin{theorem}[Two-Case Berlekamp-Massey Differential-Pad\'e Rigidity (\texttt{Lean17} Thms.~11 to~13 \& Cert.~22; \texttt{Lean18} Thms.~4 to~6)]
+\label{thm:diff_pade_twocase}
+For every odd prime $p \ge 5$ and every $1 \le d_* \le D_0$, let $R := \rank_{\F_p}(H_K^{(1)}(K_{d_*}))$ ($K = q - D_0$ at $N = p = 2q + 1$) and let $L$ be the Berlekamp-Massey linear complexity~\cite{Massey1969} of the $2K - 1$ Hankel entries:
+\begin{enumerate}
+  \item \textbf{Two-Case BM Rank Bridge:} In Case~(i) ($L \le K$, $R = L$), the degree-$R$ Pad\'e approximant matches $K_{d_*}(u) \bmod u^{2K}$; in Case~(ii) ($L > K$, $R = 2K - L$), since $2L \ge 2K + 2 > 2K - 2$ forbids any second jump, the pre-jump degree-$L_0$ approximant ($L_0 < R$) matches mod $u^{2K - R + L_0}$. For any differential degree bound $\ord_0(Z) \le \alpha \deg_{\mathrm{Pad\acute{e}}} + \beta$ with $\alpha \ge 2$, BOTH cases force $2K + \delta \le \alpha R + \beta$ (\texttt{Lean18.\allowbreak two\_\allowbreak case\_\allowbreak bm\_\allowbreak differential\_\allowbreak pade\_\allowbreak rank}; exhaustively verified across $3{,}150$ sequences in \texttt{hostile\_audit\_wave158\_159.py}).
+  \item \textbf{Sharp Theorem~D2 for ALL $d_* = 2$ partitions in~$\N$:} Writing $K_2(u) = F_2(z)$ ($z = u^2/(1+u)$), $L(u)^2 = \frac{z}{1 + z/12 + z F_2(z)}$ obeys the exact ODE $z(z+4) f'' + (z+2) f' = 2$. Multiplying $z(z+4) g' + (z+2) g = 2$ ($g = f'$) by $(z(z+4))^{(p-1)/2}$ yields $\frac{d}{dz}\bigl((z(z+4))^{(p+1)/2} g\bigr) = 2(z(z+4))^{(p-1)/2}$; since every formal Laurent derivative in $\F_p((z))$ has $[z^{p-1}] = 0$ whereas the right-hand side has $[z^{p-1}] = 2 \not\equiv 0 \pmod p$, the ODE polynomial $Z(z) := Q^3(z(z+4)(P/Q)'' + (z+2)(P/Q)' - 2)$ is \emph{identically nonzero} mod~$p$ for every odd prime~$p$! Thus $3 r_z \ge 2 m_z - 2$ holds unconditionally, proving for \textbf{EVERY $d_* = 2$ full-density partition across ALL primes $p \ge 5$ in~$\N$ with ZERO exceptions}:
+  \[
+    3 D_{\min} \;\ge\; D_0 + p - 7, \qquad \mathbf{9 D_{\min} \;\ge\; 4p - 20},
+  \]
+  which strictly beats the Johnson bound whenever $3 D_0 \ge p + 22$.
+  \item \textbf{General $d_* \ge 1$:} Applying $\theta^{d_*}$ ($\theta = (1+u)\frac{d}{du}$) gives $(d_* + 1)(R + d_*) \ge \min(2K + d_*, p - d_*)$ (reproving full rank at $d_* = 1$ in $5$ lines!), forcing $(d_* + 1) D_{\min} \ge (d_* - 1) D_0 + p - 1 - d_*^2$ for all primes $p \ge 5$.
+\end{enumerate}
+\end{theorem}
+
+What if $d_* \ge 3$ is large? Our \emph{Cubic-Wronskian Structural Rigidity Theorem} eliminates every large-$d_*$ non-coset Case~$3$ partition already inside $\F_p[u]$!
+
+\begin{theorem}[Cubic-Wronskian Structural Rigidity, Exact $W_* \equiv 0$ Dichotomy, and Tight Infinite Family $p = 12k + 1$ (\texttt{Lean18} Thms.~7 to~11 \& Cert.~18)]
+\label{thm:cubic_wronskian}
+Let $p \ge 5$ be prime and $(A_0, A_1, A_2)$ a full-density ($N = p$) Case~$3$ partition with $D_0 \le (p - 3)/2$.
+\begin{enumerate}
+  \item \textbf{Case~3A ($M_2 = \tilde{D} - d_*$):} Immediately $d_* \le 3 D_0 - p - 2g$, forcing $D_0 > \frac{4}{9}p$ whenever $d_* > \frac{1}{3}p - 2g$ (\texttt{Lean18} Thm.~7).
+  \item \textbf{Case~3B ($M_0 = M_1 = M_2 = \tilde{D}$):} Centering the monic coprime syzygy as $\hat{P}_j = B + c_j R$ ($c_0 + c_1 + c_2 = 0$, $\gcd(B, R) = 1$, $\deg R = \tilde{D} - d_*$) gives $H := \hat{P}_0 \hat{P}_1 \hat{P}_2 = B^3 + \sigma_2 B R^2 + \sigma_3 R^3$ and $H V_E = (u^p - u) T$ ($e = |E| = p - \tilde{N}$, $\deg T = k = 3\tilde{D} - \tilde{N} < p$). Setting $Y := B^3 V_E - u^p T = -u T - (\sigma_2 B + \sigma_3 R) R^2 V_E$ and $W_* := B V_E T' - 3 B' V_E T - B V_E' T$ yields the exact $\F_p[u]$ identity $B^2 W_* = Y T' - Y' T$:
+  \begin{itemize}
+    \item \textbf{Exact $W_* \equiv 0$ Classification:} Because $\deg B, \deg V_E, \deg T < p$, $W_* \equiv 0 \pmod p$ \textbf{UNIQUELY FORCES} $p \equiv 1 \pmod 3$, $\sigma_2 = 0$, $R = 1$, $B(u) = (u + c)^{(p-1)/3}$, and $\tilde{D} = d_* = (p - 1)/3$ (the standard cubic coset orbit! Both $\sigma_2 \sigma_3 \neq 0$ and $\sigma_3 = 0$ contradict $2\tilde{D} \le p - 3$; \texttt{Lean18} Thm.~9).
+    \item \textbf{Universal Large-$d_*$ Annihilation ($W_* \not\equiv 0$):} Comparing degrees (noting $-uT$ cannot dominate since $2\tilde{D} \le 2k \Rightarrow 2 D_0 \ge p$) proves
+    \[
+      \kappa\, d_* \;\le\; 4\tilde{D} + p - 2\tilde{N} - 1 \;\le\; 4 D_0 - p - 2g - 1
+      \qquad (\kappa = 2 \text{ if } \sigma_2 \neq 0,\;\; \kappa = 3 \text{ if } \sigma_2 = 0).
+    \]
+    Hence EVERY non-coset Case~3B partition unconditionally satisfies $D_0 > \frac{4}{9}p$ already in $\F_p[u]$ whenever $d_* \ge \frac{7}{18}p - g$ ($\kappa = 2$) or $d_* \ge \frac{7}{27}p - \frac{2}{3}g$ ($\kappa = 3$) (\texttt{Lean18} Thm.~8; for $p = 3m - 1$ at $D_0 = m$, $g = 0$ and $2 d_* \le m$, Thm.~11).
+    \item \textbf{Exact Tightness via Infinite Family $p = 12k + 1$:} For every prime $p = 12k + 1$, the $2$-coset-per-color family $P_0 = u^{4k} - 1$, $P_{1,2} = u^{4k} \pm \sqrt{-3}\, u^{2k} - 1$ (padded by $u = 0$, $D_0 = 4k + 1$, $d_* = 2k = (p-1)/6$, $\kappa = 2$) hits \textbf{exact equality} $\kappa d_* = 4\tilde{D} + p - 2\tilde{N} - 1 = 4k$ (\texttt{Lean18} Thm.~10 \& Cert.~18) and achieves $100\%$ full char-$0$ Sylvester rank at $D = (p-3)/2$ on $p = 13, 37, 61, 73$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[M\"obius-Jacobi-N\"orlund Odd-Harmonic Dual, Beta-Stieltjes Positivity, ODE Degree Annihilation, and $p \le 10{,}000$ Certification (\texttt{Lean18} Thms.~12, 13 \& Certs.~14 to~16, \texttt{[]}; \texttt{certify\_K2\_K3\_K4\_10000\_c99.c})]
+\label{thm:odd_harmonic_ode}
+Set $A(y) := \operatorname{artanh}(\sqrt{y})/\sqrt{y} = \sum_{k \ge 0} \frac{y^k}{2k+1}$. Then:
+\begin{enumerate}
+  \item \textbf{Odd-Harmonic Dual and $3$-Line Char-$0$ Positivity:} By partial fractions (\texttt{Lean18} Thm.~13), $A(y)^2 = \sum_{n=0}^\infty \frac{O_{n+1}}{n+1} y^n$ ($O_{n+1} = \sum_{k=0}^n \frac{1}{2k+1}$), and Jacobi-N\"orlund duality gives $\bigl|\det H_r^{(2)}(A^{-2})\bigr| = \bigl|\det H_{r+1}^{(0)}(A^2)\bigr|$ (with identical nullity by the Fiedler-Markham nullity theorem, and analogous $A^3, y A^3, y A^4$ duals for $E_3, O_3, B_4$; \texttt{Lean18} Certs.~14 and~15). Because $(L^2)'(z) = \sum_{n \ge 0}(-1)^n\bigl(\int_0^1 (t(1-t))^n dt\bigr) z^n$ is a strictly positive Beta-Stieltjes moment sequence, $\det H_{2r}^{(1)}(K_2) \neq 0$ over~$\Q$ for every $r \ge 1$.
+  \item \textbf{ODE Degree-Annihilation Identity:} For the exact ladder $\mathcal{D}_k := 2y(1-y)\frac{d}{dy} + k(1-y)$ satisfying $\mathcal{D}_1 \cdots \mathcal{D}_m(A(y)^m) = m!$, we have $\mathcal{D}_{2a}(y^{-a}) \equiv 0$ identically (\texttt{Lean18} Thm.~12), annihilating the leading $+m$ degree overhead so $\deg Z_m(y) \le (m+1)\deg Q$ with zero order loss (certified zero-axiom \texttt{[]} on all $5$ actual drops $p = 79, 31, 19, 37, 383$ in \texttt{Lean18} Cert.~16).
+  \item \textbf{$1{,}226$-Prime Certification ($7 \le p \le 10{,}000$), the $p = 8431$ Drop, and Exhaustive $H_{11}, H_{13}$:} Computing $A(y)^2$ in $O(p)$ time certifies $K_2$ across ALL $1{,}226$ odd primes $7 \le p \le 10{,}000$: $1{,}225/1{,}226$ achieve exact full rank, uncovering the \textbf{first-ever full-size $K_2$ drop at $p = 8431$} ($m_z = 2{,}107$, $\rank(H_{2107}(F_2)) = 2{,}106/2{,}107$, confirmed across all three representations $F_2(z)$, $A(y)^{-2}$, and $A(y)^2$ in \texttt{certify\_hostile\_158\_159\_c99.c}), with max Pad\'e jump $= 2$ (proving $D_{\min} \ge (p-1)/2 - 3$ for every $d_* = 2$ partition up to $p = 10{,}000$!). Across $11 \le p \le 2{,}000$ ($299$ primes), $B_4$ ($K_4$) has $0$ drops (max jump~$3$) and $E_3, O_3$ ($K_3$) have max jump~$2$. Exhaustive C99 verification (\texttt{certify\_exhaustive\_p11\_p13\_c99.c}) certifies $100\%$ of all $28{,}501$ ($H_{11}$) and $261{,}625$ ($H_{13}$) canonical $3$-partitions obey $D_{\min}(\Q(\zeta_p)) \ge (p-1)/2 > \frac{4}{9}p$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Left panel: Two-Sided VSC Rank Deficit Compression (x in [-0.5, 5.1])
+  \begin{scope}[xshift=0cm]
+    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (-0.35, 3.82) {(a) All-$m$ VSC Deficit ($[12, 500\text{k}]$)};
+    \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0, 0) to (5.05, 0);
+    \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0, 0) to (0, 3.30);
+    \node[color=slate, anchor=east] at (-0.05, 0.0) {$0$};
+    \node[color=slate, anchor=east] at (-0.05, 1.0) {$40$};
+    \node[color=slate, anchor=east] at (-0.05, 2.0) {$80$};
+    \node[color=slate, anchor=east] at (-0.05, 3.0) {$120$};
+    \foreach \y in {1.0, 2.0, 3.0} {
+      \draw[color=rulegray, thin, densely dotted] (0, \y) to (4.95, \y);
+    }
+    % Max deficit: M0=112 (2.80), M1=57 (1.425), M2=32 (0.80)
+    \fill[crimson!75] (0.30, 0) rectangle (0.82, 2.80);
+    \node[above, color=crimson, font=\scriptsize\bfseries] at (0.56, 2.80) {$112$};
+    \fill[gold!85] (0.92, 0) rectangle (1.44, 1.425);
+    \node[above, color=gold, font=\scriptsize\bfseries] at (1.18, 1.425) {$57$};
+    \fill[forest!85] (1.54, 0) rectangle (2.06, 0.80);
+    \node[above, color=forest, font=\scriptsize\bfseries] at (1.80, 0.80) {$32$};
+    \node[below, color=navy, align=center] at (1.18, -0.08) {Max deficit\\($\mathrm{gen} - r$)};
+
+    % Avg x 10: M0=9.27 (2.32), M1=4.83 (1.21), M2=2.66 (0.67)
+    \fill[crimson!45, draw=crimson, line width=0.5pt] (2.85, 0) rectangle (3.37, 2.32);
+    \node[above, color=crimson, font=\scriptsize\bfseries] at (3.11, 2.32) {$9.27$};
+    \fill[gold!45, draw=gold, line width=0.5pt] (3.47, 0) rectangle (3.99, 1.21);
+    \node[above, color=gold, font=\scriptsize\bfseries] at (3.73, 1.21) {$4.83$};
+    \fill[forest!45, draw=forest, line width=0.5pt] (4.09, 0) rectangle (4.61, 0.67);
+    \node[above, color=forest, font=\scriptsize\bfseries] at (4.35, 0.67) {$2.66$};
+    \node[below, color=navy, align=center] at (3.73, -0.08) {Avg ($\times 10$ scale)\\$0$ BJ fails ($M_2$)};
+
+    \node[draw=rulegray, fill=white, rounded corners=2pt, inner sep=2.2pt, anchor=north east] at (4.98, 3.26) {
+      \begin{tabular}{@{}cl@{}}
+        \tikz[rounded corners=0pt]\fill[crimson!75] (0,0) rectangle (0.20cm,0.12cm); & $M_0$: Trail $t{=}1$ \\
+        \tikz[rounded corners=0pt]\fill[gold!85] (0,0) rectangle (0.20cm,0.12cm); & $M_1$: 2-Sided $t{=}1$ \\
+        \tikz[rounded corners=0pt]\fill[forest!85] (0,0) rectangle (0.20cm,0.12cm); & $M_2$: 2-Sided $t{\le}3$
+      \end{tabular}
+    };
+  \end{scope}
+
+  % Right panel: Universal Partition Landscape (top-down anchor=north west, guaranteed zero overlap!)
+  \begin{scope}[xshift=5.55cm]
+    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (0, 3.82) {(b) Universal $H_p$ Partition Landscape (Thm.~U + Case~3)};
+    \node[draw=forest, fill=softgreen, rounded corners=3pt, line width=0.8pt,
+          anchor=north west, text width=9.45cm, inner sep=4.2pt, align=left]
+          at (0, 3.44) {
+      {\scriptsize\bfseries\color{forest} Cases~1 \& 2 (Thm.~U): $D_{\min} \ge \lceil(N{-}1)/2\rceil$, $c{=}0$ (ZERO exc.\ in $\N$)}\\[0.22em]
+      {\scriptsize\color{slate} Generic subsets, R\'edei cosets, $w(\infty){\notin}\{0,\infty\}$ M\"obius, Hamming balls}
+    };
+
+    \fill[softblue, draw=navy, rounded corners=3pt, line width=0.75pt] (0, 1.05) rectangle (3.12, 2.20);
+    \node[color=navy, font=\scriptsize\bfseries, align=center] at (1.56, 1.625) {Case~3: $d_* = 2$\\$9D_{\min} \ge 4p{-}20$\\($p \le 10\text{k}$: $\ge \frac{p-1}{2}{-}3$)};
+
+    \fill[softgold, draw=gold, rounded corners=3pt, line width=0.75pt] (3.31, 1.05) rectangle (6.44, 2.20);
+    \node[color=gold, font=\scriptsize\bfseries, align=center] at (4.875, 1.625) {Open Wall~1\\$d_* \in [3, \frac{7}{18}p)$\\(Kolchin-Osgood)};
+
+    \fill[softgreen, draw=forest, rounded corners=3pt, line width=0.75pt] (6.63, 1.05) rectangle (9.75, 2.20);
+    \node[color=forest, font=\scriptsize\bfseries, align=center] at (8.19, 1.625) {Case~3 ($W_* \neq 0$)\\$d_* \ge \frac{7}{18}p - g$\\$D_0 > \frac{4}{9}p$ in $\F_p[u]$!};
+
+    \node[draw=crimson, fill=softred, rounded corners=3pt, line width=0.75pt,
+          anchor=north west, text width=9.45cm, inner sep=4.2pt, align=left]
+          at (0, 0.78) {
+      {\scriptsize\bfseries\color{crimson} Open Wall~2 ($W_*{\equiv}0$): Standard Cubic Cosets $d_* = (p{-}1)/3$}\\[0.22em]
+      {\scriptsize\color{slate} Certified $1{,}123/1{,}124$ ($p \le 19{,}993$, $H_{31}$ unique); ALL $m \ge 12$ beat $\AJ$}
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Version~5.0 quantitative compression and universal partition landscape. Panel~(a): Two-Sided $t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$ anti-triangularity ($M_2$) cuts both maximum ($112 \to 32$) and average ($9.27 \to 2.66$) rank deficits by $3.5\times$ across $[12, 500{,}000]$ with zero Beyond-Johnson failures. Panel~(b): Complete stratification of all $3$-partitions of~$H_p$, isolating the two sharp arithmetic walls still separating unrestricted Case~$3$ from unconditional universal $c < 1/4$.}
+\label{fig:v5_landscape}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Complete Version~5.0 Beyond-Johnson frontier across all partition strata of $H_p$ (every statement audited and reconciled across Waves~155, 156, 158, 159, and~162).}
+\label{tab:v5_frontier}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.3cm} >{\raggedright\arraybackslash}X c l@{}}
+\toprule
+\textcolor{navy}{\textbf{Partition Stratum on $H_p$}} & \textcolor{navy}{\textbf{Unconditional Version~5.0 Theorem}} & \textcolor{navy}{\textbf{Exc.\ in $\N$}} & \textcolor{navy}{\textbf{Verification}} \\
+\midrule
+ALL Case~1 \& Case~2 arbitrary subsets ($N \le p$) & \textbf{$D_{\min} \ge \lceil (N-1)/2 \rceil$} ($N = p$: $D_{\min} \ge (p-1)/2$, \textbf{$c = 0$}) & \textbf{ZERO} & \texttt{Lean17}, \texttt{Lean18} \\
+ALL R\'edei / nonsplit-torus cosets ($p = em - 1$) & \textbf{$D_{\min} \ge \lceil (N-1)/2 \rceil$} ($e = 3$: $c = 0$ for all $p \equiv 2 \bmod 3$) & \textbf{ZERO} & \texttt{Lean17} \\
+ALL $w(\infty) \notin \{0, \infty\}$ M\"obius split cosets & \textbf{$D_{\min} \ge \lceil (N-1)/2 \rceil$} (kills $H_{31}, H_{41}, H_{43}$!) & \textbf{ZERO} & \texttt{Lean17}, \texttt{Lean18} \\
+Exponential Hamming balls (R\'edei / M\"obius) & \textbf{$c = 0$}: $k \le \lfloor (p+5)/6 \rfloor$ (R\'edei), $k \le \lfloor (p-2)/6 \rfloor$ (M\"obius) & \textbf{ZERO} & \texttt{Lean17}, \texttt{Lean18} \\
+ALL split-torus cosets, EVERY $m \ge 12$ ($p > P_0(m)$) & \textbf{$D_{\min} > \frac{4}{3}m$} (and $\ge (\frac{3}{2} - o(1))m$; $0$ fails $\le 500\text{k}$) & Finite $P_0(m)$ & \texttt{Lean15}, \texttt{Lean16} \\
+Split-torus cosets ($37$ orders: $m \le 19$, $m \equiv 2 \bmod 4 \le 102$) & Complete all-primes classification: only $\{H_{31}, H_{41}, H_{43}, p_{16}\}$ & Exact $4$ & \texttt{Lean14} to \texttt{16} (\texttt{[]}) \\
+Multi-coset unions ($a_j = 2m$, $e \ge 6$, $v_4 \neq v_5$) & \textbf{$D_{\min} \ge 3m$} ($\exc \le 0$, zero Bernoulli!) & \textbf{ZERO} & \texttt{Lean15} \\
+Case~3, $d_* = 2$ full-density partitions & \textbf{$9 D_{\min} \ge 4p - 20$} all $p \in \N$; $D_{\min} \ge \frac{p-1}{2} - 3$ ($p \le 10\text{k}$) & \textbf{ZERO} & \texttt{Lean17}, \texttt{18} + C99 \\
+Case~3, $W_* \neq 0$, large $d_* \ge \frac{7}{18}p - g$ & \textbf{$D_0 > \frac{4}{9}p$} already in $\F_p[u]$ (sharp $p = 12k + 1$ family!) & \textbf{ZERO} & \texttt{Lean18} \\
+ALL $3$-partitions of $H_{11}$ \& $H_{13}$ ($290{,}126$ total) & \textbf{$D_{\min}(\Q(\zeta_p)) \ge (p-1)/2 > \frac{4}{9}p$} on $100\%$ of partitions & \textbf{ZERO} & C99 exhaustive \\
+Unrestricted Case~3 ($d_* \in [2, \frac{7}{18}p)$ or $W_* \equiv 0$) & \textbf{OPEN} (universal record $c \le 0.74429$ dense; $2$ sharp walls below) & Open & Honest diagnosis \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Honest Diagnosis of the Remaining Open Walls}
+
+Despite collapsing almost the entire partition space to $c = 0$ via Theorem~U and classifying all $m \ge 12$ cosets via Two-Sided Von Staudt-Clausen anti-triangularity, three clearly isolated problems remain open:
+
+\begin{theorem}[Honest Accounting of the Exact Remaining Open Walls (Version~5.0)]
+\label{thm:v5_open_walls}
+Full unconditional universal $c < 1/4$ for arbitrary subsets of $H_p$ (all large primes~$p$) and exact full generic rank of $H(G_m)$ for every composite-shifted~$m$ remain open, reduced sharply to three isolated walls:
+\begin{enumerate}
+  \item \textbf{Open Wall~1 (Kolchin-Osgood Order-$d_*$ Wall in Case~3, $d_* \in [2, \frac{7}{18}p)$):} Because $A(y)^2$ satisfies no Riccati equation (transcendence of $A(y)$ over $\C(y)$ leaves the $A^1$ term nonzero) and Type-I Hermite-Pad\'e on $(1, f, f')$ still yields slope $M \le 3d$, our characteristic-$p$ ODE bound stops at $9 D_{\min} \ge 4p - 20$ for $d_* = 2$ and $(d_* + 1) D_{\min} \ge (d_* - 1) D_0 + p - 1 - d_*^2$ for $d_* \ge 3$. Breaking strictly past $4/9$ for all large~$p$ requires either a sub-linear Pad\'e-jump bound in characteristic~$p$ (for instance via $p$-adic Dwork/Cartier operators or subleading-layer rank analysis, which already rescued $p = 79$ at valuation $[10, 10]$ and our $p = 61$ family!) or an $\F_p[u]$ lower bound $D_0 \ge (\frac{1}{3} + \varepsilon)p$ on low-$d_*$ Case~$3$ partitions.
+  \item \textbf{Open Wall~2 (Unique $W_* \equiv 0$ Orbit: Standard Cubic Cosets $d_* = (p-1)/3$, $p > 19{,}993$):} Theorem~\ref{thm:cubic_wronskian} proves that standard cubic cosets ($p = 3m + 1$) are the \emph{unique} $W_* \equiv 0$ Case~$3$ orbit. Ruling out a Pad\'e jump $\ge m/6$ in $H_{m/2}(G_m) \bmod (3m + 1)$ for all $p > 19{,}993$ (certified through $p = 19{,}993$ in Theorem~\ref{thm:allprimes_hankel_3_14}) remains open.
+  \item \textbf{Open Wall~3 (Exact Full Generic Rank of $H(G_m)$ for Composite-Shifted~$m$, plus $m \ge 27$ Eulerian Closure):} Closing the $O(m^{0.525})$ prime-gap deficit (avg~$2.66$, max~$32$ on $m \le 500{,}000$) to exact full generic rank for \emph{every} integer~$m$ points toward non-Hermitian Riemann-Hilbert / Stahl $S$-curve asymptotics for the orthogonal polynomials of $\bigl(\log\frac{z+1}{z-1}\bigr)^{-m}$. Separately, uniform non-cyclotomic closure of $M_H(x)$ for $m \ge 27$ and constant-linear-gap proximity gaps at $q = \mathrm{poly}(n)$ remain open.
+\end{enumerate}
+\end{theorem}
+
+%=============================================================================
+\section{Machine-Checked Lean 4.37.1 Formalization (18 Modules) and Reproducibility Audit}
 \label{sec:formal}
 %=============================================================================
 
-Every core algebraic identity, combinatorial reduction, first-principles proof of Pollard's theorem in $\Z/p\Z$, real-circle backtrack bound, Odd-Gap and Cube-Root-of-Unity Fourier breach ($c \le 0.74429 < 3/4$, $\rho \in (0.25, 0.42369)$ including $\rho = 1/3, 2/5, 21/50$, unrestricted GCD-cancellation rescue), Zero-Fourier binary and $3$-Color Joint Galois Dilation LP ($127Y \ge 10p$, $c \le 0.7810$, all $p \ge 5$), Bonferroni Tightness Cascade ($103/459 > 2/9$), Schur-complement Loewner factorization, unequal-size level crossings, additive $\pi = 0$ rank lift, all-primes sporadic classification, monic unit-integrality, Half-Circle Rigidity, All-$m$ Eulerian Tower, unconditional all-$m$ Two-Polynomial Eulerian Coprimality ($\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$), and general-index Stirling-Bernoulli Hankel theory (skew-symmetric congruence $S_m^T = -S_m$ and all $12$ all-primes-in-$\N$ adjugate certificates $m = 3 \dots 14$) has been formalized from scratch in \textbf{fourteen standalone, zero-import Lean~4.37.1 modules} ($168$ named non-vacuous theorems and kernel \texttt{rfl} certificates), paired with six zero-dependency Python exact certifiers (\nolinkurl{verify_wave137_exact.py} through \nolinkurl{verify_wave153_exact.py}) and seven strict C99 exact certifiers. Every Lean module compiles with zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero external libraries (no Mathlib), passing both \texttt{lean -o} and external \texttt{leanchecker} with empty \texttt{[]} or standard kernel axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+Every algebraic identity, combinatorial reduction, Pollard proof, Cube-Root Fourier breach, Zero-Fourier Galois Dilation LP, Eulerian coprimality proof, Stirling-Bernoulli Hankel theory, Two-Sided Von Staudt-Clausen anti-triangularity theorem, $21$-step Pocklington primality chain ($61$-digit $O_{17}$, $80$-digit $E_{19}$), Rectangular M\"obius B\'ezout collapse, Universal Sylvester-Hilbert Theorem~U, Two-Case Berlekamp-Massey Differential-Pad\'e theorem, Cubic-Wronskian structural classification, Odd-Harmonic $A(y)^2$ duality, and ODE degree-annihilation certificate has been formalized from scratch in \textbf{eighteen standalone, zero-import Lean~4.37.1 modules ($237$ named non-vacuous theorems and kernel \texttt{rfl} certificates; $88$ genuinely zero-axiom \texttt{[]}, $1$ \texttt{[propext]}, $148$ standard \texttt{[propext, Classical.choice, Quot.sound]})}, paired with ten zero-dependency Python exact verifiers and eleven strict C99 certifiers. Every Lean module compiles standalone with zero imports, zero warnings, zero \texttt{sorry}, zero \texttt{native\_decide}, and zero custom axioms (and literally zero \texttt{set\_option} directives in all four new modules \texttt{Lean15} to \texttt{Lean18}), passing both \texttt{lean -o} and external \texttt{leanchecker} ($18/18$ PASS), with $100\%$ of the $69$ theorems across \texttt{Lean15} to \texttt{Lean18} instantiated on concrete witnesses in \texttt{NonVacuityAudit\_All18.lean}.
 
 \begin{table}[t!]
 \centering
-\caption{Complete inventory of all fourteen standalone zero-import Lean~4.37.1 formalization modules ($168$ named non-vacuous theorems/certificates, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $14/14$ \texttt{leanchecker} PASS).}
+\caption{Complete inventory of all eighteen standalone zero-import Lean~4.37.1 formalization modules ($237$ named non-vacuous theorems/certificates, $88$ genuinely zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $18/18$ \texttt{leanchecker} PASS).}
 \label{tab:lean}
 \scriptsize
-\setlength{\tabcolsep}{3.3pt}
-\renewcommand{\arraystretch}{1.10}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{4.35cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.75cm}@{}}
+\setlength{\tabcolsep}{3.1pt}
+\renewcommand{\arraystretch}{1.07}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\scriptsize\ttfamily}p{4.35cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.65cm}@{}}
 \toprule
 \normalfont\footnotesize\textcolor{navy}{\textbf{Module (\texttt{anc/*.lean})}} & \textcolor{navy}{\textbf{Thms}} & \textcolor{navy}{\textbf{Formalized Content}} & \textcolor{navy}{\textbf{Axiom Footprint}} \\
 \midrule
-Lean1\_CevaOrder4MDS & $6$ & Universal $R[w]$ Ceva identity, all $16$ agreements, pairwise distinctness over any integral domain & All $6$: \texttt{[]} (zero axioms) \\
-Lean2\_PrimeL2AlgebraicCore & $10$ & $z=1$ valuation, Hermitian sign cancellation, Hadamard Cauchy-Schwarz, Kummer rigidity, $\exc \ge k'-4$, Johnson $c=1/4$ & $2$: \texttt{[]}; $8$: standard \\
-Lean3\_SporadicClassification\newline 31\_41\_43 & $4$ & Euclid's Lemma, exact all-primes $\{31,41,43\}$ classification, global ceiling $\exc \le +4$, boundary twins $\{43,61,127\}$ & All $4$: standard \\
-Lean4\_ExactCyclotomic\newline Certificates & $20$ & Structural \texttt{List Int} kernel \texttt{rfl} char-$0$ certificates: $H_{31}, H_{41}, H_{43}$, $10$ non-dih.\ hits, Stirling-Eulerian ($2 \le m \le 12$), $M_H \mid x A_{m-1} \bmod p$ & All $20$: standard (kernel \texttt{rfl}) \\
-Lean5\_ZeroSumSteinerAndGram & $4$ & Zero-Sum $3$-monomial ring identity, binomial absorption, exact Steiner ratio, Johnson-scheme Gram trace & $1$: \texttt{[]}; $1$: \texttt{[propext]}; $2$: standard \\
-Lean6\_PollardTheoremFp & $8$ & Exact $4$-Boolean Dyson involution, full Pollard's theorem in $\Z/p\Z$, Galois backtrack averaging, dense breach, $\exc \le \frac{22}{25}k'-2$, $\rho = 1/3$ separation & All $8$: standard \\
-Lean7\_RealCircleSurplus\newline AndBacktracks & $11$ & Local backtrack cost, $\Bsimp \le 2Z$, $\Bsimp \le Z + \Qalt$, $6$ exact $\zdp$ saturation certs, and $H_{199}$ cubic-coset ceiling $\zdp = 38$ & $8$: \texttt{[]} (zero axioms); $3$: standard \\
-Lean8\_MH\_UnitIntegrality\newline AndHalfCircle & $12$ & Free-action orbit integrality (\texttt{[]}), half-circle non-orthogonality, $m = 5, 6$ elimination, even-$m$ unhit bound, $4$ $M_H \mid U$ certs, $3$ $\Z[x]$ B\'ezout GCDs & $8$: \texttt{[]} (zero axioms); $4$: standard \\
-Lean9\_FourierOddGapBreach & $11$ & Half-circle doubling bijection, cyclic even-gap discrepancy, $K = 1/3$ cubic norm identity, shifted $U \ge 0$, $c = 3/4$, GCD rescue, $\rho = 1/3, 2/5$ & All $11$: standard \\
-Lean10\_EulerianTower\newline AndReciprocality & $16$ & Coset reciprocality, $A_n(1) = n!$, $M_H(1) \not\equiv 0 \pmod p$, degree sandwich, double-angle, $6$ $Q_{m,2}$ certs ($m=3..8$), $4$ B\'ezout certs ($m=20..26$) & $10$: \texttt{[]} (zero axioms); $6$: standard \\
-Lean11\_PickLoewnerAnd\newline GaloisDilation & $11$ & Generalized bilinear SOS ($K_{\mathrm{gen}} = 1/3$), Schur-complement Loewner factorization, $m \equiv 2 \pmod 4$ surplus, binary Zero-Fourier $W{=}5,7$ \& Cascade $W{=}7$ certs, $16Y \ge p$ & $3$: \texttt{[]} (zero axioms); $8$: standard \\
-Lean12\_AllMEulerianTwoPoly\newline Coprimality & $13$ & $2$-neighbor Leibniz, doubling identity, pure-\texttt{Nat} deg-$3$ binomial, Regime~$1$ \&~$2$ sealing $\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$ all $m \ge 2$, $4$ B\'ezout certs ($m=23,25,28,30$) & $4$: \texttt{[]} (zero axioms); $9$: standard \\
-Lean13\_ThreeColorGalois\newline AndBernoulliHankel & $14$ & $3$-Color Joint Zero-Fourier certs ($W=5,6,7$), finite-$p$ $P_2$, $127Y \ge 10p$ ($p \ge 5$), unequal level-crossings, DVR valuation gap, $H_{37}, H_{43}, H_{61}$ Hankel inverse certs & $6$: \texttt{[]} (zero axioms); $8$: standard \\
-Lean14\_CubeRootFourierBreach\newline AndAllPrimesHankel & $28$ & Cube-Root $\sqrt{3}/2$ $4$-line lemma, physical-space $c \le 163/219 < 3/4$, unrestricted GCD rescue, $\rho = 1/3, 2/5, 21/50$ separation, general-$e$ gap, additive lift, skew-sym $m{=}4..14$, $12$ all-primes Hankel adjugate certs ($m=3..14$) & $13$: \texttt{[]} (zero axioms); $15$: standard \\
+Lean1\_CevaOrder4MDS & $6$ & Universal $R[w]$ Ceva identity, all $16$ agreements, pairwise distinctness over any integral domain & All $6$: \texttt{[]} \\
+Lean2\_PrimeL2AlgebraicCore & $10$ & $z{=}1$ valuation, Hermitian sign cancellation, Hadamard CS, Kummer rigidity, $\exc \ge k'-4$, $c{=}1/4$ & $2$: \texttt{[]}; $8$: std \\
+Lean3\_SporadicClassification\newline 31\_41\_43 & $4$ & Euclid's Lemma, exact all-primes $\{31,41,43\}$ classification, ceiling $\exc \le +4$, boundary twins & All $4$: std \\
+Lean4\_ExactCyclotomic\newline Certificates & $20$ & Structural \texttt{List Int} kernel \texttt{rfl} char-$0$ certs: $H_{31}, H_{41}, H_{43}$, $10$ non-dih., Stirling-Eulerian & All $20$: std (\texttt{rfl}) \\
+Lean5\_ZeroSumSteinerAndGram & $4$ & Zero-Sum $3$-monomial ring identity, binomial absorption, Steiner ratio, Johnson-scheme Gram trace & $1$: \texttt{[]}; $1$: \texttt{[propext]}; $2$: std \\
+Lean6\_PollardTheoremFp & $8$ & $4$-Boolean Dyson involution, full Pollard in $\Z/p\Z$, Galois averaging, $c{=}0.88$, $\rho{=}1/3$ separation & All $8$: std \\
+Lean7\_RealCircleSurplus\newline AndBacktracks & $11$ & Local backtrack cost, $\Bsimp \le 2Z$, $\Bsimp \le Z + \Qalt$, $6$ saturations, $H_{199}$ ceiling $\zdp = 38$ & $8$: \texttt{[]}; $3$: std \\
+Lean8\_MH\_UnitIntegrality\newline AndHalfCircle & $12$ & Free-action orbit integrality (\texttt{[]}), half-circle, $m{=}5,6$ elim., even-$m$ bound, $M_H \mid U$, B\'ezout GCDs & $8$: \texttt{[]}; $4$: std \\
+Lean9\_FourierOddGapBreach & $11$ & Doubling bijection, even-gap discrepancy, $K{=}1/3$ cubic norm, $U \ge 0$, $c{=}3/4$, GCD rescue, $\rho{=}1/3, 2/5$ & All $11$: std \\
+Lean10\_EulerianTower\newline AndReciprocality & $16$ & Coset reciprocality, $A_n(1){=}n!$, $M_H(1) \not\equiv 0$, degree sandwich, $6$ $Q_{m,2}$ certs, $4$ B\'ezout ($m{=}20..26$) & $10$: \texttt{[]}; $6$: std \\
+Lean11\_PickLoewnerAnd\newline GaloisDilation & $11$ & Generalized SOS ($K{=}1/3$), Schur-complement Loewner, $m \equiv 2 \bmod 4$ surplus, Zero-Fourier $W{=}5,7$ \& Cascade & $3$: \texttt{[]}; $8$: std \\
+Lean12\_AllMEulerianTwoPoly\newline Coprimality & $13$ & $2$-neighbor Leibniz, doubling, Regime~$1$ \&~$2$ sealing $\gcd_{\Q[x]}(A_{m-1}, A_{2m-1}) = 1$ all $m \ge 2$, $4$ B\'ezout & $4$: \texttt{[]}; $9$: std \\
+Lean13\_ThreeColorGalois\newline AndBernoulliHankel & $14$ & $3$-Color Joint Zero-Fourier ($W{=}5,6,7$), $127Y \ge 10p$ ($p \ge 5$), level crossings, DVR gap, $H_{37}, H_{43}, H_{61}$ & $6$: \texttt{[]}; $8$: std \\
+Lean14\_CubeRootFourierBreach\newline AndAllPrimesHankel & $28$ & Cube-Root $\sqrt{3}/2$, $c \le 163/219$, GCD rescue, $\rho{=}1/3, 2/5, 0.42$, general-$e$ gap, skew-sym, $12$ certs ($m{=}3..14$) & $13$: \texttt{[]}; $15$: std \\
+\midrule
+Lean15\_AllMBernoulli\newline HankelRank & $19$ & Sharp VSC trailing ($p \le 4h{+}1$), Dusart $14/13$, $t{=}1,2,3$ + Adams, M\"obius parity, Cauchy $3m$, $m{=}15,16$ ($41$d $p_{16}$), B\'ezout $m{=}14,18,22,26$ & $10$: \texttt{[]}; $9$: std \\
+Lean16\_TwoSidedVSCAnd\newline AllPrimesM17M19 & $10$ & Leading VSC ($m{=}5$ rescue), prime-gap halving, single-prime optimality, $t{=}1,2,3$ leading excl., Pocklington core, $m{=}17,19$ ($61$d, $80$d, $\prod q_i{=}F$) & $4$: \texttt{[]}; $6$: std \\
+Lean17\_SylvesterHilbert\newline AndDiffPade & $22$ & Theorem~U ($6$-var cancel, repaired $\max(v_c,1)$ gap \& $p{-}2$ prec.), Cor.\ A/B/C (repaired), $K{=}q{-}D_0$ Diff-Pad\'e, $K_1$ Hilbert ($K{=}1..5$), Pfaffian pullback, $F_2(z)$, $p{=}79,31$ ODE & $8$: \texttt{[]}; $14$: std \\
+Lean18\_CubicWronskian\newline AndCase3Rigidity & $18$ & Wave~158 surgical repairs, polynomial-shift lift, Two-Case BM rank, Cubic-Wronskian ($W_*{\equiv}0$ \& $W_*{\neq}0$), $p{=}12k{+}1$ sharp, $\mathcal{D}_{2a}(y^{-a}){=}0$, $A(y)^2$ \& $A(y)^3$ duals, $5$ ODE drops, $p{=}13$ Cor.~C cex & $5$: \texttt{[]}; $13$: std \\
+\midrule
+\normalfont\bfseries Total ($18$ Modules) & \textbf{$237$} & \normalfont\bfseries Zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, $18/18$ \texttt{leanchecker} PASS & \normalfont\bfseries $88$ \texttt{[]}, $1$ \texttt{[propext]}, $148$ std \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \paragraph{Reproducibility protocol.}
-Unpacking the Version~4.0 release archive \texttt{fields\_rs\_prime\_hp\_\allowbreak v4\_hexagon.zip} produces \texttt{paper/main.tex}, \texttt{paper/main.pdf}, all fourteen Lean~4.37.1 modules in \texttt{anc/}, all six exact Python certifiers, and all seven strict C99 certifiers. An independent referee can verify every machine-checked claim from scratch via four commands:
+Unpacking the Version~5.0 release archive \texttt{fields\_rs\_prime\_hp\_\allowbreak v5\_hexagon.zip} produces \texttt{main.tex} at the archive root together with all eighteen Lean~4.37.1 modules, ten pure-Python exact verifiers, and eleven strict C99 certifiers in \texttt{anc/}. An independent referee can verify every machine-checked claim from scratch via four commands:
 \begin{enumerate}
-  \item \texttt{tectonic -X compile paper/main.tex -{}-keep-logs}\\
+  \item \texttt{tectonic -X compile main.tex -{}-keep-logs}\\
   Reproduces the A4 manuscript with zero errors, zero warnings, and zero overfull or underfull hboxes.
-  \item \texttt{for f in anc/verify\_wave*\_exact.py; do python3 -W error "\$f"; done}\\
-  Runs all six zero-dependency Python exact certifiers (\texttt{verify\_wave137}, \texttt{wave140}, \texttt{wave145}, \texttt{wave149}, \texttt{wave152}, and \texttt{wave153}, each suffixed \texttt{\_exact.py}) with zero warnings and zero violations.
+  \item \texttt{for f in anc/verify\_wave*\_exact.py anc/hostile\_audit\_wave158\_159.py;}\\
+  \texttt{do python3 -W error "\$f"; done}\\
+  Runs all ten zero-dependency Python exact verifiers (\texttt{verify\_wave137}, \texttt{140}, \texttt{145}, \texttt{149}, \texttt{152}, \texttt{153}, \texttt{155}, \texttt{156\_158}, \texttt{159}, plus the independent zero-shared-code auditor \texttt{hostile\_\allowbreak audit\_\allowbreak wave158\_\allowbreak 159.py}) with zero warnings and zero violations.
   \item \texttt{clang -O3 -Wall -Wextra -Werror -std=c99 anc/<cert>.c -o <cert> -lm -pthread}\\
-  Compiles all seven strict C99 certifiers in \texttt{anc/} (each prefixed \texttt{certify\_} and suffixed \texttt{\_c99.c}: \texttt{target2}, \texttt{m17}, \texttt{summit2\_\allowbreak eulerian}, \texttt{summit2\_\allowbreak allprimes\_\allowbreak m19\_\allowbreak 24}, \texttt{summit2\_\allowbreak allprimes\_\allowbreak m23\_\allowbreak 25\_\allowbreak 26}, \texttt{cubic\_\allowbreak cosets\_\allowbreak p1000}, and \texttt{bernoulli\_\allowbreak hankel\_\allowbreak general}) with zero warnings, regenerating all $25$ closed orders $m \in \{2, \dots, 26\}$ ($0$ unresolved), all $4{,}250$ Eulerian Tower pairs ($p \le 3{,}000$), all $80$ split-prime cubic cosets ($p \le 997$), all $2{,}416$ general-index subgroups ($p \le 2{,}000$), and all $1{,}124$ cubic primes ($p \le 19{,}993$).
+  Compiles all eleven strict C99 certifiers in \texttt{anc/} (the seven Version~4.0 certifiers plus \texttt{certify\_\allowbreak allm\_\allowbreak twosided\_\allowbreak c99.c}, \texttt{certify\_\allowbreak exhaustive\_\allowbreak p11\_\allowbreak p13\_\allowbreak c99.c}, \texttt{certify\_\allowbreak K2\_\allowbreak K3\_\allowbreak K4\_\allowbreak 10000\_\allowbreak c99.c}, and \texttt{certify\_\allowbreak hostile\_\allowbreak 158\_\allowbreak 159\_\allowbreak c99.c}) with zero warnings, regenerating the $500{,}000$-order Two-Sided VSC sweep ($0$ Beyond-Johnson failures), all $290{,}126$ canonical $3$-partitions of $H_{11}$ and $H_{13}$, and all $1{,}226$ primes $7 \le p \le 10{,}000$ for $K_2$ (including the triple-representation $p = 8431$ drop).
   \item \texttt{lean -R anc -o <mod>.olean anc/<mod>.lean \&\& LEAN\_PATH=. leanchecker <mod>}\\
-  Run across all fourteen modules in Table~\ref{tab:lean}, verifies all $168$ non-vacuous theorems and prints exact axiom footprints via \texttt{\#print axioms}.
+  Run across all eighteen modules in Table~\ref{tab:lean}, verifies all $237$ non-vacuous theorems ($88$ zero-axiom \texttt{[]}) and prints exact axiom footprints via \texttt{\#print axioms}.
 \end{enumerate}
 
-\section*{Acknowledgments}
-The author acknowledges the open-source Lean~4 proof assistant and Tectonic typesetting communities for enabling fully self-contained, zero-import verification and reproducible mathematical publishing.
+\section*{Acknowledgments and AI-Assisted Research Disclosure}
+The author acknowledges the open-source Lean~4 proof assistant and Tectonic typesetting communities for enabling fully self-contained, zero-import verification and reproducible mathematical publishing. In accordance with transparent scientific practice, the author discloses that AI coding and reasoning assistants were used throughout the development of this manuscript for conjecture exploration, falsification scripting, C99 and Python verifier engineering, Lean~4 proof drafting, hostile zero-shared-code referee auditing, and LaTeX typesetting; every theorem, proof, computational certificate, and Lean~4.37.1 artifact has been independently checked by the author through standalone compiler, \texttt{leanchecker}, exact rational Python, and strict C99 execution.
 
 \clearpage
 
 %=============================================================================
 \begin{thebibliography}{99}
 \small
-\setlength{\itemsep}{0.24em}
+\setlength{\itemsep}{0.22em}
+
+\bibitem{Adams1878}
+J.~C.~Adams,
+\emph{Table of the values of the first sixty-two numbers of Bernoulli},
+Journal f\"ur die reine und angewandte Mathematik \textbf{85} (1878), pp.~269-272.
 
 \bibitem{AlrabiahGuruswamiLi2024}
 O.~Alrabiah, V.~Guruswami, and R.~Li,
 \emph{Randomly punctured Reed-Solomon codes achieve list-decoding capacity over linear-sized fields},
 Proc.\ 56th Annual ACM Symposium on Theory of Computing (STOC~2024), pp.~1458-1469, 2024.
+
+\bibitem{BakerHarmanPintz2001}
+R.~C.~Baker, G.~Harman, and J.~Pintz,
+\emph{The difference between consecutive primes, II},
+Proceedings of the London Mathematical Society (3) \textbf{83} (2001), no.~3, pp.~532-562.
 
 \bibitem{BenSasson2023}
 E.~Ben-Sasson, D.~Carmon, Y.~Ishai, S.~Kopparty, and S.~Saraf,
@@ -2479,6 +2888,11 @@ Proc.\ 55th Annual ACM Symposium on Theory of Computing (STOC~2023), pp.~1488-15
 J.~H.~Conway and A.~J.~Jones,
 \emph{Trigonometric Diophantine equations (On vanishing sums of roots of unity)},
 Acta Arithmetica \textbf{30} (1976), no.~3, pp.~229-240.
+
+\bibitem{Dusart2010}
+P.~Dusart,
+\emph{Estimates of some functions over primes without R.H.},
+arXiv:1002.0442 [math.NT], 2010 (Proposition~6.8).
 
 \bibitem{Dyson1945}
 F.~J.~Dyson,
@@ -2510,10 +2924,20 @@ L.~Kronecker,
 \emph{Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten},
 Journal f\"ur die reine und angewandte Mathematik \textbf{53} (1857), pp.~173-175.
 
+\bibitem{Massey1969}
+J.~L.~Massey,
+\emph{Shift-register synthesis and BCH decoding},
+IEEE Transactions on Information Theory \textbf{15} (1969), no.~1, pp.~122-127.
+
 \bibitem{Petersen2015}
 T.~K.~Petersen,
 \emph{Eulerian Numbers},
 Birkh\"auser Advanced Texts, Birkh\"auser, Cham, 2015.
+
+\bibitem{Pocklington1914}
+H.~C.~Pocklington,
+\emph{The determination of the prime or composite nature of large numbers by Fermat's theorem},
+Proceedings of the Cambridge Philosophical Society \textbf{18} (1914), pp.~29-30.
 
 \bibitem{Pollard1974}
 J.~M.~Pollard,

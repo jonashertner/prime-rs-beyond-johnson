@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Cube-Root Fourier & Galois-Dilation Separation, Universal Stirling-Bernoulli Hankel Rigidity, and All-m Eulerian Coprimality for Plain Reed-Solomon Codes"
-version: "4.0.0"
+title: "Beyond the Johnson Bound on Prime-Order Subgroups: Universal Sylvester-Hilbert Rigidity, All-m Von Staudt-Clausen Anti-Triangularity, and Cubic-Wronskian Theory for Plain Reed-Solomon Codes"
+version: "5.0.0"
 date-released: "2026-12-29"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/prime-rs-beyond-johnson"
@@ -16,7 +16,8 @@ keywords:
   - "Reed-Solomon codes"
   - "Johnson bound"
   - "proximity gaps"
-  - "higher-order MDS"
-  - "Bernoulli numbers"
-  - "Eulerian polynomials"
+  - "Sylvester-Hilbert rigidity"
+  - "Von Staudt-Clausen"
+  - "Bernoulli-Stirling Hankel matrices"
+  - "cubic Wronskian"
   - "Lean 4 formalization"
