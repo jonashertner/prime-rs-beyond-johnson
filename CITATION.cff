@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
+type: software
+title: "Beyond the Johnson Bound on Prime-Order Subgroups: Proximity-Gap Collapse, Cyclotomic-Eulerian Rigidity, and Sporadic Obstructions for Plain Reed-Solomon Codes"
+version: "1.0.0"
+date-released: "2026-12-29"
+license: Apache-2.0
+repository-code: "https://github.com/jonashertner/prime-rs-beyond-johnson"
+authors:
+  - family-names: "Hertner"
+    given-names: "Jonas"
+    affiliation: "Independent Researcher, Zurich, Switzerland"
+    email: "jonashertner@pm.me"
+    orcid: "https://orcid.org/0009-0009-4575-8521"
+keywords:
+  - "Reed-Solomon codes"
+  - "Johnson bound"
+  - "proximity gaps"
+  - "higher-order MDS"
+  - "Chebotarev's theorem"
+  - "cyclotomic units"
+  - "Dirichlet L-values"
+  - "Eulerian polynomials"
+  - "Lean 4 formalization"
