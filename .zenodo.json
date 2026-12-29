@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 3/8-Degree Rigidity, Half-Unit Separation, Nonlinear-ODE Theory, and All-m Von Staudt-Clausen Anti-Triangularity for Plain Reed-Solomon Codes (v6.0.0)",
+  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 3/8-Degree Rigidity, Half-Unit Separation, C_6 Tropical Automata, Nonlinear-ODE Theory, and All-m Von Staudt-Clausen Anti-Triangularity for Plain Reed-Solomon Codes (v7.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,7 +10,7 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 75-page v6.0.0 monograph, 20 standalone zero-import Lean 4.37.1 modules (276 non-vacuous theorems, 101 empty axiom footprint [], zero sorry, zero native_decide, zero custom axioms, 20/20 external leanchecker verified), 13 zero-dependency Python exact verifiers and hostile auditors, and 13 strict C99 certifiers studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Proves the Grand Universal General-Density Theorem 8 D_min >= 4N - p - 3 across all partial densities N <= p and all primes p >= 5 in N (at N = p: 8 D_min >= 3p - 3, c <= 2/3, smashing the 0.74429 Fourier wall) via Full-Density Rectangular (K+1)xK Sylvester-Schur Theory, Universal All-d_* Mobius-Jacobi-Norlund Duality, Universal d_*-Independent Nonlinear ODE N_{d_*}(g) = 0 (weight-4 optimal for d_* >= 3), Cubic-Wronskian Rigidity, and unconditional all-primes W_* = 0 Galois-Weil closure (D_min >= 3/8 p with zero exceptions, >= 181/450 p = 0.40222 p asymptotically). Expands pure-polynomial prime-vs-composite L = 2 linear separation to the entire half-unit rate band rho in (1/4, 1/2) via 12A <= 8k + 5p - 5 (zero Fourier, zero Pollard, dead tight on H_7 and H_31). Certifies 100.000% Universal Beyond-Johnson (D_min > 4p/9) across 299/300 primes 11 <= p <= 2,003 (293/293 consecutive primes 37 <= p <= 2,003, 15,686,448 Case 3 triples) with explicit zero-axiom Z[zeta_31] counterexample H_31 proved unique, plus 610/611 full-rank cubic cosets p <= 10,000, Theorem U (c = 0), and the All-m >= 12 VSC Beyond-Johnson Coset Theorem. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Hostile-audited 80-page v7.0.0 monograph, 22 standalone zero-import Lean 4.37.1 modules (309 non-vacuous theorems, 113 empty axiom footprint [], zero sorry, zero native_decide, zero custom axioms, 22/22 external leanchecker verified), 16 zero-dependency Python exact verifiers and hostile auditors, and 16 strict C99 certifiers studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Introduces the Universal Complex-to-Real C_6 Sign-Tuple Walk (3 D_min >= W_{C_6}, dead tight on H_31), the Exact Bad-Run Block Identity W_{D_dom}(c) = N + (1/2) B_runs + (1/2) B_odd_blocks, and the exact 6-state tropical automaton proving D_min >= (11/27) p = 0.40741 p with polynomial Parseval-Weil rates on both standard cubic cosets and the p = 6m + 1 sextic extremal family while slashing the unramified cubic Weil closure threshold to p_0 = 971 (first sub-1,000 closure) and closing both families above 3/8 p purely via C_6 topology across 4,338 primes <= 90,000. Establishes the B_{2m} complementary Hankel D_h, Universal Residue-Calculus Vanishing d_{p-e} = 0 mod p, centrosymmetric splitting, and corrected true-CF certification of all 1,124 cubic primes <= 20,000 (1,123/1,124 mid_dq = 1, sole drop p = 31). Retains the Grand Universal General-Density Theorem 8 D_min >= 4N - p - 3, entire half-unit prime-vs-composite L = 2 separation rho in (1/4, 1/2), 299/300 primes <= 2,003 100% Beyond-Johnson, Theorem U (c = 0), and the All-m >= 12 VSC Beyond-Johnson Coset Theorem. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "Reed-Solomon codes",
@@ -19,9 +19,9 @@
     "higher-order MDS",
     "Sylvester-Hilbert rigidity",
     "Von Staudt-Clausen",
+    "tropical automaton",
     "Bernoulli-Stirling Hankel matrices",
     "differential Pade approximation",
-    "nonlinear ODE",
     "cubic Wronskian",
     "Weil character sums",
     "Lean 4 formalization"
