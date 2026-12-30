@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 3/8-Degree Rigidity, Half-Unit Separation, C_6 Tropical Automata, Nonlinear-ODE Theory, and All-m Von Staudt-Clausen Anti-Triangularity for Plain Reed-Solomon Codes (v7.0.0)",
+  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal Degree Rigidity Past 3/8, Sign-Tuple Walks, and Hankel Structure for Plain Reed-Solomon Codes (v8.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,19 +10,17 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Hostile-audited 80-page v7.0.0 monograph, 22 standalone zero-import Lean 4.37.1 modules (309 non-vacuous theorems, 113 empty axiom footprint [], zero sorry, zero native_decide, zero custom axioms, 22/22 external leanchecker verified), 16 zero-dependency Python exact verifiers and hostile auditors, and 16 strict C99 certifiers studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Introduces the Universal Complex-to-Real C_6 Sign-Tuple Walk (3 D_min >= W_{C_6}, dead tight on H_31), the Exact Bad-Run Block Identity W_{D_dom}(c) = N + (1/2) B_runs + (1/2) B_odd_blocks, and the exact 6-state tropical automaton proving D_min >= (11/27) p = 0.40741 p with polynomial Parseval-Weil rates on both standard cubic cosets and the p = 6m + 1 sextic extremal family while slashing the unramified cubic Weil closure threshold to p_0 = 971 (first sub-1,000 closure) and closing both families above 3/8 p purely via C_6 topology across 4,338 primes <= 90,000. Establishes the B_{2m} complementary Hankel D_h, Universal Residue-Calculus Vanishing d_{p-e} = 0 mod p, centrosymmetric splitting, and corrected true-CF certification of all 1,124 cubic primes <= 20,000 (1,123/1,124 mid_dq = 1, sole drop p = 31). Retains the Grand Universal General-Density Theorem 8 D_min >= 4N - p - 3, entire half-unit prime-vs-composite L = 2 separation rho in (1/4, 1/2), 299/300 primes <= 2,003 100% Beyond-Johnson, Theorem U (c = 0), and the All-m >= 12 VSC Beyond-Johnson Coset Theorem. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "Audited 88-page v8.0.0 monograph, 23 standalone zero-import Lean 4.37.1 modules (327 non-vacuous theorems, 121 empty axiom footprint [], 1 [propext], 205 standard, zero sorry, zero native_decide, zero custom axioms, 23/23 external leanchecker verified), 18 zero-dependency pure-Fraction Python verifiers and auditors, and 19 strict C99 certifiers studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Breaks the 3/8 degree barrier unconditionally across every prime p >= 5 in N with zero exceptions: every full-density disjoint three-partition of H_p obeys 172 D_min >= 65 p - 70 (D_min/p >= 65/172 = 0.377907 > 3/8, c <= 42/65 = 0.646154 < 2/3), via cubic-discriminant divisibility, a reduced sextic Wronskian, Galois-averaged window-5 (81-term) cubic character sums for arbitrary recolorings (0/2,556 C99 fails <= 50,000), complementary max|A_j| branches, and C99 certification of all 14,959 primes p = 6m + 1 <= 350,000, strictly beating (4N - p)/8 throughout 0 <= u < 1/12. Proves the sharp 11/27 smooth-realizability obstruction on S^1 via S_3-equivariant balanced optimal C_6 walks (kernel-checked in Lean24 Cert 16), proves general-rank (r <= q) characteristic-zero Galois splitting D_min >= rank_{Q(omega)}(H_chi), derives the exact even-series rational formula H(u) = 2/((4-u^2)^{h+1} E_m(u^2)) mod u^p, refutes rational hypergeometric continued fractions, and certifies true continued fractions across 1,851 cubic primes <= 35,000. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
   "license": "cc-by-4.0",
   "keywords": [
     "Reed-Solomon codes",
     "Johnson bound",
     "proximity gaps",
-    "higher-order MDS",
-    "Sylvester-Hilbert rigidity",
-    "Von Staudt-Clausen",
-    "tropical automaton",
-    "Bernoulli-Stirling Hankel matrices",
-    "differential Pade approximation",
-    "cubic Wronskian",
+    "prime-order subgroups",
+    "Chebotarev's theorem",
+    "Bernoulli-Hankel matrices",
+    "nonlinear ODEs",
+    "sign-tuple walks",
     "Weil character sums",
     "Lean 4 formalization"
   ],

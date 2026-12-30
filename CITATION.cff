@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 3/8-Degree Rigidity, Half-Unit Separation, C_6 Tropical Automata, Nonlinear-ODE Theory, and All-m Von Staudt-Clausen Anti-Triangularity for Plain Reed-Solomon Codes"
-version: "7.0.0"
-date-released: "2026-12-29"
+title: "Beyond the Johnson Bound on Prime-Order Subgroups: Universal Degree Rigidity Past 3/8, Sign-Tuple Walks, and Hankel Structure for Plain Reed-Solomon Codes"
+version: "8.0.0"
+date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/prime-rs-beyond-johnson"
 authors:
@@ -16,8 +16,10 @@ keywords:
   - "Reed-Solomon codes"
   - "Johnson bound"
   - "proximity gaps"
-  - "Sylvester-Hilbert rigidity"
-  - "Von Staudt-Clausen"
-  - "tropical automaton"
-  - "cubic Wronskian"
+  - "prime-order subgroups"
+  - "Chebotarev's theorem"
+  - "Bernoulli-Hankel matrices"
+  - "nonlinear ODEs"
+  - "sign-tuple walks"
+  - "Weil character sums"
   - "Lean 4 formalization"
