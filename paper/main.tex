@@ -6,7 +6,6 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,tabularx,multirow}
-\usepackage{xcolor}
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc,fit,backgrounds}
 \usepackage{enumitem}
@@ -40,18 +39,6 @@
   \end{center}
 }
 
-% Restrained academic palette
-\definecolor{navy}{HTML}{16324F}
-\definecolor{slate}{HTML}{3B556E}
-\definecolor{crimson}{HTML}{9E2A2B}
-\definecolor{forest}{HTML}{1F6F50}
-\definecolor{gold}{HTML}{9A6B1E}
-\definecolor{softbg}{HTML}{F5F7FA}
-\definecolor{softgreen}{HTML}{EDF6F1}
-\definecolor{softred}{HTML}{FBF0F0}
-\definecolor{softgold}{HTML}{FBF6EA}
-\definecolor{softblue}{HTML}{EAF1F8}
-\definecolor{rulegray}{HTML}{CCCCCC}
 
 % Section formatting (pure classic black ink)
 \titleformat{\section}
@@ -65,7 +52,6 @@
 \pagestyle{fancy}
 \fancyhf{}
 \renewcommand{\headrulewidth}{0.4pt}
-\renewcommand{\headrule}{\vbox to 0pt{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \headrulewidth\hfill}\vss}}
 \fancyhead[L]{\footnotesize\textsc{Plain Reed-Solomon Codes on Prime-Order Subgroups}}
 \fancyhead[R]{\footnotesize\thepage}
 
@@ -129,7 +115,7 @@
 \vspace*{-0.6em}
 \begin{center}
   {\fontsize{14.8pt}{18.5pt}\selectfont\bfseries Beyond the Johnson Bound on Prime-Order Subgroups:\\[0.10em]
-  Universal Degree Rigidity Past $3/8$, Sign-Tuple Walks,\\[0.10em]
+  Universal $11/28$ Rigidity, Quantitative Finitary Capacity,\\[0.10em]
   and Hankel Structure for Plain Reed-Solomon Codes}\\[0.70em]
   {\large Jonas Hertner}\\[0.20em]
   {\normalsize Independent Researcher}\\[0.12em]
@@ -140,13 +126,13 @@
 \vspace{0.25em}
 
 \begin{abstract}
-For decades, deterministic list decoding for plain Reed-Solomon codes stopped at the Johnson radius $\sqrt{kn}$. Proper subgroups fold codewords into elementary counterexamples on composite domains, whereas a prime-order subgroup $H_p\subset\mathbb{F}_q^*$ has no proper subgroups and, by Chebotarev's theorem, no vanishing Fourier minors in characteristic zero. At list size two, decoding reduces to separating polynomial triples: on a disjoint three-partition $(A_0,A_1,A_2)$ of $H_p$, how small can the degree $D_{\min}$ of three nonzero polynomials summing to zero and vanishing on each piece be? Prior nonlinear differential bounds stalled universally at $3p/8$. What breaks that $3/8$ wall for every prime $p\ge 5$, and where do the remaining obstructions sit?
+For decades, deterministic list decoding for plain Reed-Solomon codes stopped at the Johnson radius $\sqrt{kn}$. Proper subgroups fold codewords into elementary counterexamples on composite domains, whereas a prime-order subgroup $H_p\subset\mathbb{F}_q^*$ has no proper subgroups and, by Chebotarev's theorem, no vanishing Fourier minors in characteristic zero. At list size two, decoding reduces to separating polynomial triples: on a disjoint three-partition $(A_0,A_1,A_2)$ of size $N\le p$ in $H_p$, how small can the degree $D_{\min}$ of three nonzero polynomials summing to zero and vanishing on each piece be? How far past $3p/8$ can unconditional all-primes degree rigidity and explicit quantitative capacity rates reach?
 
-The picture splits cleanly across regimes. Over polynomial-size fields, a three-monomial line collapses proximity gaps below $\sqrt{kn}$ (saturating $\mathbb{F}_{2347}$ on $H_{23}$), while a Ceva identity refutes Order-4 MDS on every $H_n$ ($n\ge 7$). On prime $H_p$, Fourier-Pollard bounds give $c\le 0.7443$, Eulerian coprimality settles orders $m=2,\dots,26$ with three sporadic exceptions ($p\in\{31,41,43\}$), Bernoulli denominators push every order $m\ge 12$ and large $p=em+1$ ($e\ge 3$) past Johnson (37 orders classified), and basic geometric cases achieve zero slack ($D_{\min}\ge\lceil(N-1)/2\rceil$).
+The landscape splits sharply across regimes. Over polynomial-size fields, a three-monomial line collapses proximity gaps below $\sqrt{kn}$ (saturating $\mathbb{F}_{2347}$ on $H_{23}$), while a Ceva identity refutes Order-4 MDS on every $H_n$ ($n\ge 7$). On prime $H_p$, Fourier-Pollard bounds yield $c\le 0.7443$, Eulerian coprimality settles orders $m=2,\dots,26$ (three sporadic peaks $p\in\{31,41,43\}$), Bernoulli denominators push every $m\ge 12$ past Johnson (37 orders classified), Sylvester-Hilbert rigidity achieves $c=0$ in basic geometric cases, and $C_6$ walks hit a sharp smooth $S^1$ ceiling at $11/27$.
 
-For general disjoint triples ($N\le p$), a nonlinear ODE gives $8D_{\min}\ge 4N-p-3$ and $12A\le 8k+5p-5$ over $\mathbb{Q}(\zeta_p)$ and split prime fields $\mathbb{F}_q$ ($q>2^{k^2(p-1)/3}$), separating prime from composite domains across $\rho\in(1/4,1/2)$. Eliminating the cubic discriminant, applying a reduced sextic Wronskian, and closing the degenerate cubic stratum for arbitrary recolorings via Galois-averaged window-5 character sums breaks the $3/8$ wall unconditionally for every prime $p\ge 5$ with zero exceptions: every full-density partition obeys $172D_{\min}\ge 65p-70$ ($D_{\min}/p\ge 65/172\approx 0.3779$, $c\le 42/65<2/3$), strictly beating $(4N-p)/8$ on $0\le u<1/12$. Unit-circle 6-cycle walks reach $11p/27-O(p^{1-\delta}\log p)$ on cubic and sextic families, and we prove $11/27$ is a sharp smooth-realizability ceiling on $S^1$. Characteristic-zero Galois splitting gives $D_{\min}\ge\mathrm{rank}_{\mathbb{Q}(\omega)}(H_\chi)$ for all ranks $r\le q$, alongside an even-series rational formula for $B_{2m}$, refutation of rational hypergeometric continued fractions, and certification of 1,851 cubic primes to 35,000 (only $p=31$ drops) plus 299/300 primes $11\le p\le 2,003$ past $4p/9$.
+Fusing cubic-discriminant elimination, reduced sextic Wronskians, Pad\'e-Hankel $m=2$ bounds, $C_0\cup C_3$ Galois propagation, 6-coset-averaged unramified $L=6$ Weil bounds, and 26,372-prime C99 certification ($p\le 650{,}000$), we prove three unconditional all-primes theorems over $\mathbb{Q}(\zeta_p)$ and split $\mathbb{F}_q$ ($q>2^{k^2(p-1)/3}$): (1) every full-density partition obeys $28D_{\min}\ge 11p-4$ ($D_{\min}/p\ge 11/28\approx 0.3929$, $c\le 6/11$) for every prime $p\ge 5$ with zero exceptions, extending to $84D_{\min}\ge 33p-41U-12$ on $0\le 11U\le p$; (2) every arbitrary-density triple obeys $18D_{\min}\ge 8N-p-3$ for all $p\ge 11$ (unique exception $p=7,N=6,D=2$; hence $18D_{\min}\ge 8N-p-5$ for all $p\ge 5$), upgrading unrestricted-overlap $L=2$ decoding to $30A\le 13p+18k+3$ ($4k>p+6$); and (3) fourth-diagonal $c_4\neq 0$ forces $5g\le p+8$ ($2/5$ slope, all $p\ge 11$). On the analytic side, a finitary Popov-Jensen-Marton pipeline proves explicit capacity rates $D_{\min}/p\ge 1/2-O((\log\log p)^{3/2}/\sqrt{\log p})$ on cubic and sextic character partitions and $O((\log\log\log p)^{3/2}/\sqrt{\log\log p})$ for $U^s$-uniform colorings, while isolating the exact Step-4 nilpotent-descent wall.
 
-Analytic, cyclotomic, and Weil-sum proofs reside in the manuscript, paired with 23 zero-import Lean 4.37.1 modules (327 theorems: 121 empty-axiom, 1 propext, 205 standard; 0 sorry, leanchecker verified) and 18 pure-Fraction Python verifiers in this 42-file archive. Because HexagonMath's anc/ allowlist excludes .c files, all 19 standalone C99 certifiers and the full build are archived at https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v8.0.0.
+Analytic, cyclotomic, Weil-sum, and finitary capacity proofs reside in the manuscript, paired with 24 standalone zero-import Lean 4.37.1 modules (342 theorems: 125 empty-axiom, 1 propext, 216 standard; 0 sorry, leanchecker verified), a non-vacuity audit harness, and 19 exact Python verifiers in this 45-file archive. Because HexagonMath's anc/ allowlist excludes .c files, all 20 standalone C99 certifiers and the full build are archived at https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v9.0.0.
 \end{abstract}
 
 \vspace{0.28em}
@@ -155,7 +141,7 @@ Analytic, cyclotomic, and Weil-sum proofs reside in the manuscript, paired with 
 \fontsize{8.4pt}{10.4pt}\selectfont
 \setlength{\parskip}{0.18em}
 \setlength{\parindent}{0pt}
-\noindent{\bfseries Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, prime-order subgroups, Chebotarev's theorem, Bernoulli-Hankel matrices, nonlinear ODEs, sign-tuple walks, Weil character sums, Lean~4 formalization.
+\noindent{\bfseries Keywords:} Reed-Solomon codes, Johnson bound, proximity gaps, prime-order subgroups, Chebotarev's theorem, Bernoulli-Hankel matrices, nonlinear ODEs, Weil character sums, Gowers uniformity, Lean~4 formalization.
 
 \noindent{\bfseries MSC~2020:} 94B05, 11R18, 11B30, 11B68, 11M06, 11T71, 05A15, 68V20.
 \end{minipage}
@@ -172,7 +158,7 @@ A plain Reed-Solomon code $\RS[\F, D, k]$ evaluates all polynomials of degree le
 
 In practice, however, fast Fourier transforms require structured evaluation domains, above all multiplicative subgroups $H_n = \langle \omega \rangle \subset \F_q^*$. Whenever $n$ has a nontrivial divisor $d \mid n$, the map $x \mapsto x^d$ folds codewords onto a subgroup of order $n/d$ and creates large families of bad lines and bad Hamming balls below the Johnson radius. The cleanest domain free of this mechanism is a multiplicative subgroup $H_p \subset \F_q^*$ of \emph{prime} order~$p$: it has no proper subgroups, and Chebotarev's theorem (1926; see~\cite{Tao2005}) ensures that every square minor of the $p \times p$ discrete Fourier matrix $(\zeta_p^{ij})$ is nonzero over~$\C$. Prime-order subgroups are therefore the natural testbed for deterministic Reed-Solomon codes beyond the Johnson bound.
 
-This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-no verdict, prime-order subgroups exhibit a sharp four-part structure summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}: proximity-gap collapse and Order-$4$ failure coexist with unconditional $L = 2$ separation across $\rho \in (1/4, 1/2)$, all-$m$ $\varpi$-adic rigidity for cosets, an unconditional breach strictly past $3p/8$ across every prime $p \ge 5$ ($172 D_{\min} \ge 65p - 70$, $c \le 42/65 < 2/3$), unit-circle $6$-cycle walk bounds to $11p/27$ proved sharp for smooth triples on $S^1$, characteristic-$0$ Galois splitting to $H_\chi$, and three sharply isolated barriers separating the proved theory from universal $4p/9$.
+This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-no verdict, prime-order subgroups exhibit a sharp four-part structure summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}: proximity-gap collapse and Order-$4$ failure coexist with unconditional $L = 2$ separation across $\rho \in (1/4, 1/2)$ upgraded to $30A \le 13p + 18k + 3$ ($p \ge 11$), all-$m$ $\varpi$-adic rigidity for cosets, unconditional all-primes degree rigidity reaching $28 D_{\min} \ge 11p - 4$ ($11/28 \approx 0.3929$, $c \le 6/11$, zero exceptions for $p \ge 5$) and arbitrary-density $18 D_{\min} \ge 8N - p - 3$ ($p \ge 11$; unique exception $(7, 6, 2)$), unit-circle $6$-cycle walk bounds to $11p/27$ proved sharp for smooth triples on $S^1$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on cubic and sextic character partitions, and sharply isolated open barriers before universal $4p/9$.
 
 \begin{figure}[t]
 \centering
@@ -216,19 +202,19 @@ This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-
   };
 
   \node[box, right=of p3] (p4) {
-    {\scriptsize\bfseries IV. Past $3/8$, $S^1$, $H_\chi$, $23$ Lean}\\[0.22em]
-    $\bullet$ \textbf{$172D_{\min} \ge 65p{-}70$} (all $p{\ge}5$,\\
-    \hspace*{0.5em}$c \le 42/65$, $0 \le u < 1/12$)\\[0.12em]
-    $\bullet$ \textbf{$C_6$ walks:} $\frac{11}{27}p$, sharp $S^1$ obs.\\[0.12em]
-    $\bullet$ $H_\chi$ ($r{\le}q$), $H(u)$, $1{,}851$ CF\\[0.12em]
-    $\bullet$ $23$ Lean~4.37.1 ($327$ thms)
+    {\scriptsize\bfseries IV. $11/28$, Capacity, $24$ Lean}\\[0.22em]
+    $\bullet$ \textbf{$28D_{\min} \ge 11p{-}4$} ($p{\ge}5$,\\
+    \hspace*{0.5em}$84D{\ge}33p{-}41U{-}12$, $11U{\le}p$)\\[0.12em]
+    $\bullet$ \textbf{$18D \ge 8N{-}p{-}3$} ($p{\ge}11$; $30A$)\\[0.12em]
+    $\bullet$ Rate $\frac{1}{2}{-}O\bigl(\tfrac{(\log\log p)^{3/2}}{\sqrt{\log p}}\bigr)$\\[0.12em]
+    $\bullet$ $24$ Lean~4.37.1 ($342$ thms)
   };
 
   \draw[arr] (p1.east) to (p2.west);
   \draw[arr] (p2.east) to (p3.west);
   \draw[arr] (p3.east) to (p4.west);
 \end{tikzpicture}
-\caption{Four-part architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. Panel~I covers proximity-gap collapse, Order-$4$ MDS refutation, and Fourier-Pollard separation. Panel~II covers Eulerian coprimality ($m = 2 \dots 26$), two-sided Von Staudt-Clausen anti-triangularity crossing the Johnson radius for every subgroup order $m \ge 12$ and large $p = em + 1$, and classification of $37$ orders across all primes. Panel~III covers $\varpi$-adic Sylvester-Hilbert rigidity (Theorem~U, $c = 0$), rectangular $(K+1)\times K$ Schur complements, and the weight-$4$ nonlinear ODE giving $8D_{\min} \ge 4N - p - 3$ ($\rho \in (1/4, 1/2)$). Panel~IV covers the universal breach past $3/8$ ($172 D_{\min} \ge 65p - 70$, $c \le 42/65$, all primes $p \ge 5$, zero exceptions; strict gain on $0 \le u < 1/12$), unit-circle $C_6$ walk bounds to $11p/27$ and their sharp $S^1$ smooth-realizability obstruction, characteristic-$0$ Galois splitting to $H_\chi$ for all ranks $r \le q$, exact even-series $H(u)$ and $1{,}851$-prime true-CF certification to $35{,}000$, $299/300$ finite-range primes $p \le 2{,}003$, and $23$ standalone Lean~4.37.1 modules ($327$ theorems, $121$ zero-axiom~\texttt{[]}).}
+\caption{Four-part architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. Panel~I covers proximity-gap collapse, Order-$4$ MDS refutation, and Fourier-Pollard separation. Panel~II covers Eulerian coprimality ($m = 2 \dots 26$), two-sided Von Staudt-Clausen anti-triangularity crossing the Johnson radius for every subgroup order $m \ge 12$ and large $p = em + 1$, and classification of $37$ orders across all primes. Panel~III covers $\varpi$-adic Sylvester-Hilbert rigidity (Theorem~U, $c = 0$), rectangular $(K+1)\times K$ Schur complements, and the weight-$4$ nonlinear ODE giving $8D_{\min} \ge 4N - p - 3$ ($\rho \in (1/4, 1/2)$). Panel~IV covers the Version~9.0 universal all-primes leap to $28 D_{\min} \ge 11p - 4$ ($11/28$, $c \le 6/11$, zero exceptions for $p \ge 5$) and high-density $84 D_{\min} \ge 33p - 41U - 12$ ($0 \le 11U \le p$), arbitrary-density $18 D_{\min} \ge 8N - p - 3$ ($p \ge 11$; unique exception $(7,6,2)$; $30A \le 13p + 18k + 3$), fourth-diagonal $c_4 \neq 0$ ($2/5$), unit-circle $C_6$ walks and their sharp $11/27$ $S^1$ obstruction, characteristic-$0$ Galois splitting to $H_\chi$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$, and $24$ standalone Lean~4.37.1 modules ($342$ theorems, $125$ zero-axiom~\texttt{[]}).}
 \label{fig:architecture}
 \end{figure}
 
@@ -324,18 +310,18 @@ For every odd prime~$p$ and every subgroup $H \le \F_p^*$ of order $m \ge 2$ and
 \end{theorem}
 
 \begingroup\emergencystretch=2.2em
-\paragraph{5. Falsification, All-$m$ Bernoulli-Hankel, Universal Rigidity ($172 D_{\min} \ge 65p - 70$), Smooth $S^1$ Obstruction, $H_\chi$ Galois Splitting, and $23$ Lean~4 Modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
+\paragraph{5. Falsification, All-$m$ Bernoulli-Hankel, Universal Rigidity ($28 D_{\min} \ge 11p - 4$), Quantitative Finitary Capacity, and $24$ Lean~4 Modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
 Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct $H_p$ configurations (plus exhaustive all-partitions certification of $H_{11}$ and $H_{13}$), we found \emph{zero} non-coset instances of $\exc \ge +1$ and certified $11$ unconditional beyond-Johnson plain RS codes on $H_{13}, H_{17}, H_{19}$. Section~\ref{sec:allm_bernoulli} elevates the Stirling-Bernoulli theory from $m \le 14$ to \textbf{every subgroup order $m \ge 12$ in all of~$\N$}: four universal structural identities (N\"orlund-Cauchy, M\"obius Block-Splitting, Jacobi-N\"orlund Duality, and exact signed Brownian-Bridge kernel), Two-Sided Von Staudt-Clausen and Adams Anti-Triangularity ($t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$; $0$ Beyond-Johnson failures on $12 \le m \le 500{,}000$, overlapping Dusart's unconditional $m \ge 264{,}492$), contiguous all-primes closure through $m = 19$ ($41$-digit $p_{16}$, $61$-digit $O_{17}$, $80$-digit $E_{19}$ via $21$-step Pocklington chains), Rectangular M\"obius B\'ezout Collapse through $m = 102$ ($37$ classified orders, $m = 86$ non-subgroup drop $p = 1543$), and the Multi-Coset Cauchy Zero-Excess Lift ($D_{\min} \ge 3m$). Section~\ref{sec:universal_sylvester} breaks completely past real-circle topology by proving \textbf{Universal Sylvester-Hilbert Rigidity (Theorem~U)}: $D_{\min} \ge \lceil (N-1)/2 \rceil$ ($c = 0$, zero exceptions in~$\N$) for all Case~$1$ and Case~$2$ arbitrary subsets, all R\'edei cosets, all $w(\infty) \notin \{0, \infty\}$ M\"obius split-torus cosets, and exponential Hamming balls, followed by Two-Case Berlekamp-Massey Differential-Pad\'e Rigidity, Cubic-Wronskian Structural Rigidity ($W_* \equiv 0 \Leftrightarrow$ standard cubic coset; tight $p = 12k+1$ family), and Odd-Harmonic Dual $A(y)^2$ ($p \le 10{,}000$ with $p = 8431$ drop). Section~\ref{sec:universal_38} then resolves both Case~$3$ barriers up to $3p/8$ across all primes $p \ge 5$ in~$\N$: Rectangular $(K+1)\times K$ Sylvester-Schur Theory ($d_* = 2$: $9D_{\min} \ge 4p - 11$); the universal $d_*$-independent nonlinear ODE $\mathcal{N}_{d_*}(g) = 0$ with Weight-$4$ optimality; the general-density bound $\mathbf{8 D_{\min} \ge 4N - p - 3}$ ($N = p$: $3p/8$, $c \le 2/3$, expanding prime-vs-composite $L = 2$ separation via $12A \le 8k + 5p - 5$ across the entire half-unit band $\rho \in (1/4, 1/2)$); and exhaustive $100\%$ Beyond-Johnson certification across \textbf{ALL $299/300$ primes $11 \le p \le 2{,}003$ ($15.69\text{M}$ triples)} with $H_{31}$ ($D_{\min} = 13$) as the unique exception. Section~\ref{sec:c6_badrun_b2m} develops the Universal Complex-to-Real $C_6$ Sign-Tuple Walk Theorem (dead tight $13 = 13$ on $H_{31}$), the Exact Bad-Run Block Identity giving $\mathbf{D_{\min}/p \ge 11/27 - O(p^{-\delta}\log p)}$ on both cubic and sextic families with slashed window-$4$ Weil closures ($p_0 = 971$ cubic, $36{,}067$ sextic), and the complementary Hankel $D_h$ and universal residue vanishing $d_{p-e} \equiv 0 \pmod p$ for~$B_{2m}$.
 
-Section~\ref{sec:v8_universal_65_172} delivers our flagship Version~8.0 breakthrough, breaking the $3/8$ wall unconditionally across \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions}: combining cubic-discriminant divisibility ($16D_{\min} \ge 3D_0 + 5p + 3g - 7$), a reduced sextic Wronskian (Case~A $172D_{\min} \ge 81N - 16p - 70$ across all $12$ branches, Case~B collapse $6d_* = p - 1$ eliminating all $p = 6m + 5$ and coupling $p = 6m + 1$ via $1$-point Lipschitz to $20D_{\min} \ge 4W_{D_{\mathrm{dom}}}(S_{\mathrm{sex}}) + 3p - 5$), Galois-averaged window-$5$ ($81$-term) cubic character sums closing $W_* \equiv 0$ for arbitrary $g \ge 2$ recolorings ($167/438 > 65/172$, $p_0 = 38{,}825$ TB / $15{,}394$ UR, C99 $0/2{,}556$ fails $\le 50{,}000$), complementary $D_{\min} \ge N - \max_j |A_j|$ branches, and strict C99 certification of all $14{,}959$ primes $p = 6m + 1 \le 350{,}000$, we prove $\mathbf{172 D_{\min}(\Q(\zeta_p); A_0, A_1, A_2) \ge 65p - 70}$ ($D_{\min}/p \ge 65/172 \approx 0.377907 > 3/8$, $c \le 42/65 \approx 0.646154 < 2/3$) for every full-density partition and strict dominance over $(4N - p)/8$ on $0 \le u < 1/12$. Section~\ref{sec:v8_universal_65_172} also proves the sharp $11/27$ smooth-realizability obstruction on $S^1$ via $S_3$-equivariant balanced optimal $C_6$ walks (kernel-checked edge-by-edge in \texttt{Lean24} Cert.~16), establishes characteristic-$0$ Galois splitting $D_{\min} \ge \rank_{\Q(\omega)}(H_\chi)$ for all ranks $r \le q$ via a general-rank Sherman-Morrison lemma (\texttt{Lean24} Thm.~10), proves the exact even-series rational formula $H(u) \equiv 2/((4-u^2)^{h+1} E_m(u^2)) \pmod{u^p}$, refutes hypergeometric $\Q$-continued fractions ($42$-digit denominator at $n = 10$), and certifies true continued fractions across all $1{,}851$ cubic primes $p \le 35{,}000$ ($20.33\text{M}$ steps, $1{,}850/1{,}851$ trivial midpoint, $0$ jumps $\mathrm{dq} \ge 3$ at $d \ge 10$). Section~\ref{sec:formal} ships \textbf{twenty-three standalone zero-import Lean~4.37.1 modules ($327$ named non-vacuous theorems, $121$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $23/23$ \texttt{leanchecker} PASS)}.
+Section~\ref{sec:v8_universal_65_172} delivers our flagship Version~8.0 breakthrough, breaking the $3/8$ wall unconditionally across \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions}: combining cubic-discriminant divisibility ($16D_{\min} \ge 3D_0 + 5p + 3g - 7$), a reduced sextic Wronskian (Case~A $172D_{\min} \ge 81N - 16p - 70$ across all $12$ branches, Case~B collapse $6d_* = p - 1$ eliminating all $p = 6m + 5$ and coupling $p = 6m + 1$ via $1$-point Lipschitz to $20D_{\min} \ge 4W_{D_{\mathrm{dom}}}(S_{\mathrm{sex}}) + 3p - 5$), Galois-averaged window-$5$ ($81$-term) cubic character sums closing $W_* \equiv 0$ for arbitrary $g \ge 2$ recolorings ($167/438 > 65/172$, $p_0 = 38{,}825$ TB / $15{,}394$ UR, C99 $0/2{,}556$ fails $\le 50{,}000$), complementary $D_{\min} \ge N - \max_j |A_j|$ branches, and strict C99 certification of all $14{,}959$ primes $p = 6m + 1 \le 350{,}000$, we prove $\mathbf{172 D_{\min}(\Q(\zeta_p); A_0, A_1, A_2) \ge 65p - 70}$ ($D_{\min}/p \ge 65/172 \approx 0.377907 > 3/8$, $c \le 42/65 \approx 0.646154 < 2/3$) for every full-density partition and strict dominance over $(4N - p)/8$ on $0 \le u < 1/12$. Section~\ref{sec:v8_universal_65_172} also proves the sharp $11/27$ smooth-realizability obstruction on $S^1$ via $S_3$-equivariant balanced optimal $C_6$ walks (kernel-checked edge-by-edge in \texttt{Lean24} Cert.~16), establishes characteristic-$0$ Galois splitting $D_{\min} \ge \rank_{\Q(\omega)}(H_\chi)$ for all ranks $r \le q$ via a general-rank Sherman-Morrison lemma (\texttt{Lean24} Thm.~10), proves the exact even-series rational formula $H(u) \equiv 2/((4-u^2)^{h+1} E_m(u^2)) \pmod{u^p}$, refutes hypergeometric $\Q$-continued fractions ($42$-digit denominator at $n = 10$), and certifies true continued fractions across all $1{,}851$ cubic primes $p \le 35{,}000$ ($20.33\text{M}$ steps, $1{,}850/1{,}851$ trivial midpoint, $0$ jumps $\mathrm{dq} \ge 3$ at $d \ge 10$). Section~\ref{sec:v9_universal_11_28_and_engine1} delivers our flagship Version~9.0 dual-engine breakthrough. On the algebraic side (Engine~2), fusing the reduced sextic Wronskian with $m = 2$ Pad\'e-Hankel bounds across all $27$ feasible non-exceptional strata (literal positive-integer Farkas duals kernel-checked \texttt{[]} in \texttt{Lean25} Cert.~15), standalone infeasibility of \texttt{Case~2B[F\_N3]}, $C_0 \cup C_3$ Galois propagation on $S_{\mathrm{sex}}$, $6$-coset-averaged unramified $L = 6$ Weil bounds ($p_0 = 598{,}500$ TB / $246{,}500$ UR), and strict C99 certification of all $26{,}372$ primes $p = 6m + 1 \le 650{,}000$ upgrades universal all-primes full-density rigidity from $65/172$ past $7/18$ to $\mathbf{28 D_{\min} \ge 11p - 4}$ ($11/28 \approx 0.392857$, $c \le 6/11$, zero exceptions for $p \ge 5$) and high-density $\mathbf{84 D_{\min} \ge 33p - 41U - 12}$ ($0 \le 11U \le p$). The same $L = 6$ cubic closure collapses arbitrary-density $\mathbf{18 D_{\min} \ge 8N - p - 3}$ all the way to every prime $p \ge 11$ (pinpointing the exact unique exception $p = 7, N = 6, D = 2$ in $\Z[\zeta_7]$, hence $18 D_{\min} \ge 8N - p - 5$ for all $p \ge 5$) and upgrades unrestricted-overlap $L = 2$ RS decoding to $\mathbf{30A \le 13p + 18k + 3}$ (strictly dominating $(2/3)k + (5/12)p$ on $4k > p + 6$), while the fourth centered diagonal $c_4 \neq 0$ forces $5g \le p + 8$ ($2/5$ slope, all $p \ge 11$, explicitly discharging $p = 13$ pure cubic). On the analytic side (Engine~1), an explicit zero-ergodic-theory Popov-Jensen-Marton pipeline proves quantitative capacity rates $\mathbf{D_{\min}/p \ge 1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})}$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$ and $\mathbf{O((\log\log\log p)^{3/2}/\sqrt{\log\log p})}$ for $U^s$-uniform colorings ($\|f - \bar{f}\|_{U^s} \le C^s p^{-c/2^s}$), while isolating the exact Step-$4$ nilpotent-descent feedback wall and proving finite-window LP lower bounds $N(3, 5/62) \ge 16$ and $R(\eta) \ge \Omega(1/\eta)$. Section~\ref{sec:formal} ships \textbf{twenty-four standalone zero-import Lean~4.37.1 modules ($342$ named non-vacuous theorems, $125$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $24/24$ \texttt{leanchecker} PASS)} together with \texttt{anc/NonVacuityAudit\_Lean25.lean}.
 \endgroup
 
-\begin{table}[t]
+\begin{table}[t!]
 \centering
-\caption{Roadmap of main theorems and verification artifacts across Version~8.0 of the manuscript.}
+\caption{Roadmap of main theorems and verification artifacts across Version~9.0 of the manuscript.}
 \label{tab:roadmap}
-\scriptsize
-\renewcommand{\arraystretch}{1.06}
+\fontsize{6.8pt}{7.8pt}\selectfont
+\renewcommand{\arraystretch}{1.02}
 \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c l@{}}
 \toprule
 \textbf{Result} & \textbf{Headline Statement} & \textbf{Scope} & \textbf{Verification} \\
@@ -355,7 +341,9 @@ Thms.~\ref{thm:grand_universal_4N_minus_p}, \ref{thm:cert_300primes_H31} & \text
 Thms.~\ref{thm:c6_universal_automaton}, \ref{thm:badrun_slashed_weil} & \textbf{Universal $C_6$ ($\frac{11}{27}p$, $\delta{>}\frac{1}{5}, \frac{1}{7}$)}, Exact Bad-Run Identity, $f_{\mathrm{bad}}(u)/3$, slashed $p_0{=}971$/$36\text{k}$ & All $p \equiv 1 \bmod 3$ & Py + C99 $90\text{k}$ + \texttt{Lean21}, \texttt{22} (\texttt{[]}) \\
 Thms.~\ref{thm:b2m_complementary_hankel}, \ref{thm:wstar_extremal_rigidity} & $B_{2m}$ Complementary Hankel $D_h$, $d_{p-e}{\equiv}0$, $1{,}124$ true-CF, $W_*{\neq}0$ $\deg(W_*){=}0$ \& $s{=}8$ ($p \ge 3$) & All odd $p$ & Py + C99 $20\text{k}$ + \texttt{Lean21}, \texttt{22} (\texttt{[]}) \\
 Thms.~\ref{thm:v8_cubic_disc_sextic_wronskian}, \ref{thm:v8_w0_window5_all_r}, \ref{thm:v8_universal_65_172} & \textbf{ALL-PRIMES $172D_{\min} \ge 65p{-}70$ ($c \le 42/65$, ZERO exc.)}: Sextic-Wronskian, $W_*{\equiv}0$ win-$5$ ($81$-term), $0 \le u < \frac{1}{12}$ & All $p \ge 5$ & Py + C99 $350\text{k}$ + \texttt{Lean24} (\texttt{[]}) \\
-Thms.~\ref{thm:v8_s1_obstruction}, \ref{thm:v8_hchi_even_series}, \ref{thm:v8_open_walls} & Sharp $11/27$ $S^1$ obstruction (Cert.~16), $H_\chi$ ($r \le q$), $H(u)$, $\Q$-CF refut., $1{,}851$ CF $\le 35\text{k}$, $23$ Lean ($327$ thms) & Complete & Bundled \texttt{anc/} + GitHub \texttt{v8.0.0} C99 \\
+Thms.~\ref{thm:v8_s1_obstruction}, \ref{thm:v8_hchi_even_series} & Sharp $11/27$ $S^1$ obstruction (Cert.~16), $H_\chi$ ($r \le q$), $H(u)$, $\Q$-CF refut., $1{,}851$ CF $\le 35\text{k}$ & All $p \equiv 1 \bmod 3$ & Py + C99 $35\text{k}$ + \texttt{Lean24} (\texttt{[]}) \\
+Thms.~\ref{thm:v9_arbitrary_density_18D}, \ref{thm:v9_27_branches_and_galois}, \ref{thm:v9_l6_coset_weil_and_universal_11_28} & \textbf{ALL-PRIMES $28D_{\min} \ge 11p{-}4$ ($11/28$, ZERO exc.)}, $84D \ge 33p{-}41U{-}12$ ($11U \le p$), $18D \ge 8N{-}p{-}3$ ($p{\ge}11$; cex $(7,6,2)$), $30A \le 13p{+}18k{+}3$ & All $p \ge 5$ & Py + C99 $650\text{k}$ + \texttt{Lean25} (\texttt{[]}) \\
+Thms.~\ref{thm:v9_c4_diagonal_2_5} to~\ref{thm:v9_open_walls} & $c_4{\neq}0$ $2/5$ (incl.\ $p{=}13$), $p{=}11$ census ($1{,}701$); \textbf{Engine~1} $\frac{1}{2}{-}O((\log\log p)^{3/2}/\sqrt{\log p})$ ($S_{\mathrm{cub}}/S_{\mathrm{sex}}$), $U^s$ rate, Step-$4$ wall; $24$ Lean ($342$ thms) & Complete & Bundled \texttt{anc/} + GitHub \texttt{v9.0.0} C99 \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -1310,98 +1298,99 @@ Every step in Theorem~\ref{thm:cuberoot_discrepancy} and Theorem~\ref{thm:cubero
 \begin{tikzpicture}[x=48cm, y=25.5cm, font=\footnotesize]
   \begin{scope}[shift={(-0.22, -0.46)}]
     % Expanded Cube-Root Pure-Poly separation wedge over rho in [0.25, 0.423699]
-    \fill[softblue]
+    \fill[black!14]
       plot[domain=0.25:0.3014, samples=30] (\x, {1/3 + sqrt(8*\x - 1)/4})
       to (0.423699, 0.71185)
       to (0.333333, 0.666667)
       to (0.25, 0.583333);
 
-    % Subtle green beyond-Johnson wedge below Johnson curve
-    \fill[softgreen]
+    % Subtle grayscale beyond-Johnson wedge below Johnson curve
+    \fill[black!5]
       plot[domain=0.25:0.438, samples=60] (\x, {sqrt(\x)})
       to (0.438, {(2*0.438 + 1)/3})
       to (0.25, 0.50);
 
     % Grid
     \foreach \x/\lbl in {0.25/{$1/4$}, 0.30/{$0.30$}, 0.333333/{$1/3$}, 0.37799/{$0.378$}, 0.40/{$2/5$}, 0.42/{$0.42$}} {
-      \draw[color=rulegray, thin, densely dotted] (\x, 0.46) to (\x, 0.745);
-      \draw[color=navy] (\x, 0.456) to (\x, 0.464);
-      \node[below, color=slate, font=\scriptsize] at (\x, 0.455) {\lbl};
+      \draw[black!22, thin, densely dotted] (\x, 0.46) to (\x, 0.745);
+      \draw[black] (\x, 0.456) to (\x, 0.464);
+      \node[below, font=\scriptsize] at (\x, 0.455) {\lbl};
     }
     \foreach \y/\lbl in {0.50/{$0.50$}, 0.55/{$0.55$}, 0.60/{$0.60$}, 0.65/{$0.65$}, 0.70/{$0.70$}} {
-      \draw[color=rulegray, thin, densely dotted] (0.22, \y) to (0.438, \y);
-      \draw[color=navy] (0.2185, \y) to (0.2215, \y);
-      \node[left, color=slate, font=\scriptsize] at (0.2175, \y) {\lbl};
+      \draw[black!22, thin, densely dotted] (0.22, \y) to (0.438, \y);
+      \draw[black] (0.2185, \y) to (0.2215, \y);
+      \node[left, font=\scriptsize] at (0.2175, \y) {\lbl};
     }
 
     % Axes
-    \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0.22, 0.46) to (0.445, 0.46) node[right, font=\footnotesize\bfseries] {Rate $\rho = k/p$};
-    \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0.22, 0.46) to (0.22, 0.755) node[above, font=\footnotesize\bfseries] {Normalized agreement $\alpha = A/p$};
+    \draw[-{Stealth[length=5pt]}, black, line width=0.85pt] (0.22, 0.46) to (0.445, 0.46) node[right, font=\footnotesize\bfseries] {Rate $\rho = k/p$};
+    \draw[-{Stealth[length=5pt]}, black, line width=0.85pt] (0.22, 0.46) to (0.22, 0.755) node[above, font=\footnotesize\bfseries] {Normalized agreement $\alpha = A/p$};
 
     % L = 2 Combinatorial MDS ceiling: min(rho + 1/3, (1 + rho)/2)
-    \draw[color=crimson, line width=1.25pt] (0.22, 0.55333) to (0.333333, 0.666667) to (0.438, 0.719);
-    \node[color=crimson, font=\scriptsize\bfseries, anchor=south east] at (0.440, 0.724) {$L=2$ MDS ceiling $\min(\rho + \frac{1}{3}, \frac{1+\rho}{2})$};
+    \draw[black, line width=1.15pt, dash pattern=on 6pt off 2pt] (0.22, 0.55333) to (0.333333, 0.666667) to (0.438, 0.719);
+    \node[font=\scriptsize\bfseries, anchor=south east] at (0.440, 0.724) {$L=2$ MDS ceiling $\min(\rho + \frac{1}{3}, \frac{1+\rho}{2})$};
 
-    % Continuation of unique decoding (1+rho)/2 dashed left of 1/3
-    \draw[color=crimson!55, densely dashed, line width=0.7pt] (0.22, 0.61) to (0.333333, 0.666667);
+    % Continuation of unique decoding (1+rho)/2 dotted left of 1/3
+    \draw[black!45, densely dotted, line width=0.7pt] (0.22, 0.61) to (0.333333, 0.666667);
 
-    % Pollard-only curve (Thm. 5.6): dashed gold from 0.25 to 0.392
-    \draw[color=gold, densely dashed, line width=1.05pt] plot[domain=0.25:0.392, samples=60] (\x, {1/3 + sqrt(8*\x - 1)/4});
-    \node[color=gold, font=\scriptsize\bfseries, anchor=south east] at (0.396, 0.703) {Pollard only ($0.378$)};
+    % Pollard-only curve (Thm. 5.6): dash-dot from 0.25 to 0.392
+    \draw[black!70, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=1.0pt] plot[domain=0.25:0.392, samples=60] (\x, {1/3 + sqrt(8*\x - 1)/4});
+    \node[font=\scriptsize, anchor=south east] at (0.396, 0.703) {Pollard only ($0.378$)};
 
-    % Previous Odd-Gap CS-Sharp tangent (Thm. 5.10): thin slate line on [0.305, 0.42078]
-    \draw[color=slate, line width=0.75pt] (0.305, 0.6332) to (0.42078, 0.71039);
+    % Previous Odd-Gap CS-Sharp tangent (Thm. 5.10): thin gray line on [0.305, 0.42078]
+    \draw[black!55, line width=0.75pt] (0.305, 0.6332) to (0.42078, 0.71039);
 
-    % NEW Flagship Cube-Root Pure-Polynomial + Pollard curve (Thm. 5.13): bold navy
-    \draw[color=navy, line width=1.45pt] plot[domain=0.25:0.3014, samples=30] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
+    % Flagship Cube-Root Pure-Polynomial + Pollard curve (Thm. 5.13): bold solid black
+    \draw[black, line width=1.45pt] plot[domain=0.25:0.3014, samples=30] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
 
     % Johnson bound sqrt(rho)
-    \draw[color=slate, dashed, line width=1.05pt] plot[domain=0.22:0.438, samples=80] (\x, {sqrt(\x)});
-    \node[color=slate, font=\scriptsize\bfseries, anchor=east] at (0.438, 0.629) {Johnson $\sqrt{\rho}$};
+    \draw[black!70, dashed, line width=1.0pt] plot[domain=0.22:0.438, samples=80] (\x, {sqrt(\x)});
+    \node[font=\scriptsize\bfseries, anchor=east] at (0.438, 0.629) {Johnson $\sqrt{\rho}$};
 
     % L = 2 Generalized Singleton (2*rho + 1)/3
-    \draw[color=forest, line width=1.1pt] (0.22, 0.48) to (0.438, 0.62533);
-    \node[color=forest, font=\scriptsize\bfseries, anchor=north east] at (0.438, 0.573) {$L=2$ Gen.\ Singleton $\frac{2\rho+1}{3}$};
+    \draw[black!85, line width=1.0pt] (0.22, 0.48) to (0.438, 0.62533);
+    \node[font=\scriptsize\bfseries, anchor=north east] at (0.438, 0.573) {$L=2$ Gen.\ Singleton $\frac{2\rho+1}{3}$};
 
     % Composite H_{3m} diamond at (1/3, 2/3)
-    \node[diamond, fill=crimson, inner sep=2.4pt] (h3m) at (0.333333, 0.666667) {};
-    \draw[color=crimson, -{Stealth[length=4pt]}, line width=0.75pt] (0.285, 0.713) to (0.330, 0.669);
-    \node[color=crimson, font=\scriptsize\bfseries, align=left, anchor=south west] at (0.224, 0.713) {Composite $H_{3m}$ ($k{=}m{+}1$)\\hits exact $L=2$ MDS ceiling};
+    \node[diamond, fill=black, inner sep=2.4pt] (h3m) at (0.333333, 0.666667) {};
+    \draw[black, -{Stealth[length=4pt]}, line width=0.75pt] (0.285, 0.713) to (0.330, 0.669);
+    \node[font=\scriptsize\bfseries, align=left, anchor=south west] at (0.224, 0.713) {Composite $H_{3m}$ ($k{=}m{+}1$)\\hits exact $L=2$ MDS ceiling};
 
     % Cube-Root peak separation bar at rho = 1/3: from 0.65161 to 0.66667
-    \draw[color=navy, line width=1.3pt] (0.333333, 0.65161) to (0.333333, 0.66667);
-    \fill[navy] (0.333333, 0.65161) circle (2.2pt);
-    \draw[color=navy, -{Stealth[length=4pt]}, line width=0.75pt] (0.305, 0.586) to (0.331, 0.649);
-    \node[color=navy, font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.0pt, rounded corners=2pt, draw=navy!40] at (0.296, 0.568) {Cube-Root margin $> p/67$\\($0.6516p$; \texttt{Lean14}: $0.6520p$)};
+    \draw[black, line width=1.3pt] (0.333333, 0.65161) to (0.333333, 0.66667);
+    \fill[black] (0.333333, 0.65161) circle (2.2pt);
+    \draw[black, -{Stealth[length=4pt]}, line width=0.75pt] (0.305, 0.586) to (0.331, 0.649);
+    \node[font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=2.0pt, rounded corners=2pt, draw=black!45] at (0.296, 0.568) {Cube-Root margin $> p/67$\\($0.6516p$; \texttt{Lean14}: $0.6520p$)};
 
     % Sharpened separation bar at rho = 2/5 = 0.40: from 0.69605 to 0.70000
-    \draw[color=navy, line width=1.2pt] (0.40, 0.69605) to (0.40, 0.70000);
-    \fill[navy] (0.40, 0.69605) circle (2.1pt);
-    \draw[color=navy, -{Stealth[length=3.8pt]}, line width=0.7pt] (0.383, 0.674) to (0.3985, 0.694);
-    \node[color=navy, font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.9pt, rounded corners=2pt, draw=navy!40] at (0.377, 0.664) {$\rho{=}2/5$: $0.6965p$ (\texttt{Lean14})};
+    \draw[black, line width=1.2pt] (0.40, 0.69605) to (0.40, 0.70000);
+    \fill[black] (0.40, 0.69605) circle (2.1pt);
+    \draw[black, -{Stealth[length=3.8pt]}, line width=0.7pt] (0.383, 0.674) to (0.3985, 0.694);
+    \node[font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.9pt, rounded corners=2pt, draw=black!45] at (0.377, 0.664) {$\rho{=}2/5$: $0.6965p$ (\texttt{Lean14})};
 
-    % BRAND NEW separation bar at rho = 0.42: from 0.70938 to 0.71000
-    \draw[color=navy, line width=1.2pt] (0.42, 0.70938) to (0.42, 0.71000);
-    \fill[navy] (0.42, 0.70938) circle (2.1pt);
-    \draw[color=navy, -{Stealth[length=3.8pt]}, line width=0.7pt] (0.415, 0.686) to (0.4196, 0.707);
-    \node[color=navy, font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.9pt, rounded corners=2pt, draw=navy!40] at (0.411, 0.676) {NEW $\rho{=}0.42$: $0.7095p$};
+    % Separation bar at rho = 0.42: from 0.70938 to 0.71000
+    \draw[black, line width=1.2pt] (0.42, 0.70938) to (0.42, 0.71000);
+    \fill[black] (0.42, 0.70938) circle (2.1pt);
+    \draw[black, -{Stealth[length=3.8pt]}, line width=0.7pt] (0.415, 0.686) to (0.4196, 0.707);
+    \node[font=\scriptsize\bfseries, align=center, fill=white, fill opacity=0.95, text opacity=1, inner sep=1.9pt, rounded corners=2pt, draw=black!45] at (0.411, 0.676) {$\rho{=}0.42$: $0.7095p$};
 
     % Endpoint dots (1/4, 7/12), Pollard cutoff (0.37799), and Cube-Root cutoff (0.423699)
-    \fill[navy] (0.25, 0.583333) circle (2.0pt);
-    \fill[gold] (0.37799, 0.688996) circle (1.9pt);
-    \fill[navy] (0.423699, 0.71185) circle (2.1pt);
+    \fill[black] (0.25, 0.583333) circle (2.0pt);
+    \fill[white] (0.37799, 0.688996) circle (1.9pt);
+    \draw[black, line width=0.7pt] (0.37799, 0.688996) circle (1.9pt);
+    \fill[black] (0.423699, 0.71185) circle (2.1pt);
 
     % Legend box
-    \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=3.4pt, font=\scriptsize, anchor=south west] at (0.224, 0.466) {
+    \node[draw=black!50, fill=white, rounded corners=3pt, inner sep=3.4pt, font=\scriptsize, anchor=south west] at (0.224, 0.466) {
       \begin{tabular}{@{}cl@{}}
-        \tikz\fill[softblue, draw=navy!50, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Cube-Root + Pollard wedge ($\rho \in (0.25, 0.42369)$, pure poly) \\
-        \tikz\draw[gold, densely dashed, line width=1.05pt] (0,0) to (0.26cm,0); & Galois-Pollard only (Thm.~\ref{thm:linear_separation}, $\rho < 0.378$) \\
-        \tikz\fill[softgreen, draw=forest!50, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Beyond-Johnson $L=2$ regime $\frac{2\rho+1}{3} < \alpha < \sqrt{\rho}$
+        \tikz\fill[black!14, draw=black!60, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Cube-Root + Pollard wedge ($\rho \in (0.25, 0.42369)$, pure poly) \\
+        \tikz\draw[black!70, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=1.0pt] (0,0) to (0.26cm,0); & Galois-Pollard only (Thm.~\ref{thm:linear_separation}, $\rho < 0.378$) \\
+        \tikz\fill[black!5, draw=black!45, rounded corners=0pt] (0,0) rectangle (0.26cm, 0.13cm); & Beyond-Johnson $L=2$ regime $\frac{2\rho+1}{3} < \alpha < \sqrt{\rho}$
       \end{tabular}
     };
   \end{scope}
 \end{tikzpicture}
-\caption{Unconditional prime-versus-composite $L = 2$ rate-radius separation comparing Galois-Pollard alone (Theorem~\ref{thm:linear_separation}, dashed gold curve ending at $\rho \approx 0.378$), Odd-Gap CS-Sharp (Theorem~\ref{thm:sharpened_separation}, thin slate tangent ending at $0.42078$), and the new Cube-Root-of-Unity Pure-Polynomial + Pollard fusion (Theorem~\ref{thm:cuberoot_separation}, solid navy curve reaching $\rho \approx 0.423699$ with zero square roots). Composite subgroups $H_{3m}$ hit the exact $L = 2$ MDS ceiling at $(1/3, 2/3)$, while prime subgroups~$H_p$ reach $0.6516p$ (\texttt{Lean14}: $0.6520p$) at $\rho = 1/3$, $0.69605p$ (\texttt{Lean14}: $0.6965p$) at $\rho = 2/5$, and open brand-new separation ($0.7095p < 0.7100p$, \texttt{Lean14}) at $\rho = 21/50 = 0.42$.}
+\caption{Unconditional prime-versus-composite $L = 2$ rate-radius separation comparing Galois-Pollard alone (Theorem~\ref{thm:linear_separation}, dash-dot curve ending at $\rho \approx 0.378$), Odd-Gap CS-Sharp (Theorem~\ref{thm:sharpened_separation}, thin gray tangent ending at $0.42078$), and the Cube-Root-of-Unity Pure-Polynomial + Pollard fusion (Theorem~\ref{thm:cuberoot_separation}, bold solid curve reaching $\rho \approx 0.423699$ with zero square roots). Composite subgroups $H_{3m}$ hit the exact $L = 2$ MDS ceiling at $(1/3, 2/3)$, while prime subgroups~$H_p$ reach $0.6516p$ (\texttt{Lean14}: $0.6520p$) at $\rho = 1/3$, $0.69605p$ (\texttt{Lean14}: $0.6965p$) at $\rho = 2/5$, and separate prime from composite domains ($0.7095p < 0.7100p$, \texttt{Lean14}) at $\rho = 21/50 = 0.42$.}
 \label{fig:separation}
 \end{figure}
 
@@ -1628,78 +1617,78 @@ $\mathbf{H_{43}}$ & $\langle 4 \rangle$ ($7, 6$) & $4$ & $\mathbf{10}$ ($22$) & 
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:sporadic} records the concrete coding-theoretic impact of these three sporadic primes. Note also a bonus $L = 3$ consequence on $H_{41}$: because $D_1, D_2, D_3$ are palindromic of degree~$2$ (hence lie in the $2$-dimensional space $\mathrm{span}\{x^2 + 1, x\}$), any four of the five cosets of $\langle 3 \rangle$ satisfy an exact scalar syzygy $\sum_{j=0}^3 c_j V_{C_j}(x) = 0$ over $\Q(\zeta_{41})$ at $k' = 9$ with excess $32 - 27 = +5$ (certified in \texttt{Lean4}, \texttt{cert\_H41\_L3\_exc5\_char0}). Figure~\ref{fig:landscape} maps this sporadic peak landscape alongside the non-dihedral short-vanishing-sum turn-on at $p = 17$ and the certified green zone through $H_{19}$.
+Table~\ref{tab:sporadic} records the concrete coding-theoretic impact of these three sporadic primes. Note also a bonus $L = 3$ consequence on $H_{41}$: because $D_1, D_2, D_3$ are palindromic of degree~$2$ (hence lie in the $2$-dimensional space $\mathrm{span}\{x^2 + 1, x\}$), any four of the five cosets of $\langle 3 \rangle$ satisfy an exact scalar syzygy $\sum_{j=0}^3 c_j V_{C_j}(x) = 0$ over $\Q(\zeta_{41})$ at $k' = 9$ with excess $32 - 27 = +5$ (certified in \texttt{Lean4}, \texttt{cert\_H41\_L3\_exc5\_char0}). Figure~\ref{fig:landscape} maps this sporadic peak landscape alongside the non-dihedral short-vanishing-sum turn-on at $p = 17$ and the exhaustively certified region through $H_{19}$.
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}[scale=1.02, font=\footnotesize]
-  % Green certified region covering H_7..H_19
-  \fill[softgreen] (0.35, -0.45) rectangle (4.55, 1.55);
-  \node[color=forest, font=\scriptsize\bfseries, align=left, anchor=north west] at (0.48, 1.48) {Exhaustively certified\\$\exc = +1$ ($11$ codes)};
+  % Certified region covering H_7..H_19
+  \fill[black!7] (0.35, -0.45) rectangle (4.55, 1.55);
+  \node[font=\scriptsize\bfseries, align=left, anchor=north west] at (0.48, 1.48) {Exhaustively certified\\$\exc = +1$ ($11$ codes)};
 
   % Axes
-  \draw[-{Stealth[length=5pt]}, color=navy, line width=0.8pt] (0, -0.5) to (13.45, -0.5) node[right, font=\footnotesize\bfseries] {Prime $p$};
-  \draw[-{Stealth[length=5pt]}, color=navy, line width=0.8pt] (0, -0.5) to (0, 5.2) node[above, font=\footnotesize\bfseries] {Max $\exc$};
+  \draw[-{Stealth[length=5pt]}, black, line width=0.8pt] (0, -0.5) to (13.45, -0.5) node[right, font=\footnotesize\bfseries] {Prime $p$};
+  \draw[-{Stealth[length=5pt]}, black, line width=0.8pt] (0, -0.5) to (0, 5.2) node[above, font=\footnotesize\bfseries] {Max $\exc$};
 
   % Horizontal gridlines and y-ticks
   \foreach \y/\lbl in {0/$0$, 1/$+1$, 2/$+2$, 3/$+3$, 4/$+4$, 4.8/$+5$} {
-    \draw[color=rulegray, thin, densely dotted] (0, \y) to (13.15, \y);
-    \draw[color=navy] (-0.08, \y) to (0.08, \y);
-    \node[left, color=slate] at (-0.12, \y) {\lbl};
+    \draw[black!22, thin, densely dotted] (0, \y) to (13.15, \y);
+    \draw[black] (-0.08, \y) to (0.08, \y);
+    \node[left] at (-0.12, \y) {\lbl};
   }
 
   % Global coset ceiling line at y = 4
-  \draw[color=crimson, dashed, line width=0.9pt] (0, 4.0) to (13.15, 4.0);
-  \node[color=crimson, font=\scriptsize\bfseries, anchor=south east] at (13.15, 4.10) {Global coset ceiling $\exc \le +4$ (Thm.~\ref{thm:sporadic}, all $p \in \N$)};
+  \draw[black, dashed, line width=0.9pt] (0, 4.0) to (13.15, 4.0);
+  \node[font=\scriptsize\bfseries, anchor=south east] at (13.15, 4.10) {Global coset ceiling $\exc \le +4$ (Thm.~\ref{thm:sporadic}, all $p \in \N$)};
 
   % x-ticks for landmark primes
   \foreach \x/\p in {0.7/$7$, 1.4/$11$, 2.1/$13$, 3.1/$17$, 4.1/$19$, 5.2/$23$, 6.3/$29$, 7.5/$31$, 8.8/$41$, 10.1/$43$, 11.3/$61$, 12.5/$127$} {
-    \draw[color=navy] (\x, -0.58) to (\x, -0.42);
-    \node[below, color=slate, font=\scriptsize] at (\x, -0.58) {\p};
+    \draw[black] (\x, -0.58) to (\x, -0.42);
+    \node[below, font=\scriptsize] at (\x, -0.58) {\p};
   }
 
   % Certified exc=0 dihedral-only points (H_7, H_11, H_13)
   \foreach \x in {0.7, 1.4, 2.1} {
-    \fill[forest] (\x, 0) circle (2.6pt);
+    \fill[black] (\x, 0) circle (2.4pt);
   }
-  \node[color=forest, font=\scriptsize, anchor=north] at (1.4, -0.06) {dih.\ only};
+  \node[font=\scriptsize, anchor=north] at (1.4, -0.06) {dih.\ only};
 
   % Non-dihedral short vanishing sum turn-on at p = 17, 19, 23, 29
   \foreach \x in {3.1, 4.1, 5.2, 6.3} {
-    \fill[gold] (\x, 0) circle (3.2pt);
-    \draw[navy, thin] (\x, 0) circle (3.2pt);
+    \fill[white] (\x, 0) circle (3.1pt);
+    \draw[black, line width=0.8pt] (\x, 0) circle (3.1pt);
   }
-  \draw[color=gold, -{Stealth[length=4pt]}, line width=0.75pt] (5.3, 1.85) to (3.25, 0.16);
-  \node[align=left, color=gold, font=\scriptsize\bfseries, anchor=south] at (5.35, 1.85) {Non-dih.\ $(3,3,4)$\\starts at $p=17$};
+  \draw[black, -{Stealth[length=4pt]}, line width=0.75pt] (5.3, 1.85) to (3.25, 0.16);
+  \node[align=left, font=\scriptsize\bfseries, anchor=south] at (5.35, 1.85) {Non-dih.\ $(3,3,4)$\\starts at $p=17$};
 
   % Sporadic coset peaks (31,+4), (41,+2), (43,+1)
-  \draw[color=crimson, line width=1.1pt] (7.5, 0) to (7.5, 4.0);
-  \node[diamond, fill=crimson, inner sep=2.4pt] at (7.5, 4.0) {};
-  \node[color=crimson, font=\scriptsize\bfseries, anchor=east] at (7.30, 3.66) {$(31,10)$: $+4$};
+  \draw[black, line width=1.1pt] (7.5, 0) to (7.5, 4.0);
+  \node[diamond, fill=black, inner sep=2.4pt] at (7.5, 4.0) {};
+  \node[font=\scriptsize\bfseries, anchor=east] at (7.30, 3.66) {$(31,10)$: $+4$};
 
-  \draw[color=crimson, line width=1.1pt] (8.8, 0) to (8.8, 2.0);
-  \node[diamond, fill=crimson, inner sep=2.4pt] at (8.8, 2.0) {};
-  \node[color=crimson, font=\scriptsize\bfseries, anchor=west] at (8.98, 1.98) {$(41,8)$: $+2$};
+  \draw[black, line width=1.1pt] (8.8, 0) to (8.8, 2.0);
+  \node[diamond, fill=black, inner sep=2.4pt] at (8.8, 2.0) {};
+  \node[font=\scriptsize\bfseries, anchor=west] at (8.98, 1.98) {$(41,8)$: $+2$};
 
-  \draw[color=crimson, line width=1.1pt] (10.1, 0) to (10.1, 1.0);
-  \node[diamond, fill=crimson, inner sep=2.4pt] at (10.1, 1.0) {};
-  \node[color=crimson, font=\scriptsize\bfseries, anchor=south] at (10.1, 1.15) {$(43,7)$: $+1$};
+  \draw[black, line width=1.1pt] (10.1, 0) to (10.1, 1.0);
+  \node[diamond, fill=black, inner sep=2.4pt] at (10.1, 1.0) {};
+  \node[font=\scriptsize\bfseries, anchor=south] at (10.1, 1.15) {$(43,7)$: $+1$};
 
   % Exact boundary coset twins (43,14), (61,10), (127,14) at exc=0
   \foreach \x in {10.1, 11.3, 12.5} {
-    \node[rectangle, fill=navy, inner sep=2.5pt] at (\x, 0) {};
+    \node[rectangle, fill=black!55, draw=black, inner sep=2.3pt] at (\x, 0) {};
   }
-  \node[color=navy, font=\scriptsize\bfseries, anchor=south] at (11.9, 0.56) {Boundary $\exc=0$ twins};
-  \draw[color=navy, -{Stealth[length=3.5pt]}, thin] (11.65, 0.54) to (11.33, 0.12);
-  \draw[color=navy, -{Stealth[length=3.5pt]}, thin] (12.15, 0.54) to (12.47, 0.12);
+  \node[font=\scriptsize\bfseries, anchor=south] at (11.9, 0.56) {Boundary $\exc=0$ twins};
+  \draw[black, -{Stealth[length=3.5pt]}, thin] (11.65, 0.54) to (11.33, 0.12);
+  \draw[black, -{Stealth[length=3.5pt]}, thin] (12.15, 0.54) to (12.47, 0.12);
 
   % Legend box
-  \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=4pt, font=\scriptsize, anchor=north east] at (13.15, 3.82) {
+  \node[draw=black!50, fill=white, rounded corners=3pt, inner sep=4pt, font=\scriptsize, anchor=north east] at (13.15, 3.82) {
     \begin{tabular}{@{}cl@{}}
-      \tikz\node[diamond,fill=crimson,inner sep=1.8pt,rounded corners=0pt]{}; & Sporadic coset peak ($\exc > 0$) \\
-      \tikz\node[rectangle,fill=navy,inner sep=1.8pt,rounded corners=0pt]{}; & Coset boundary twin ($\exc = 0$) \\
-      \tikz\fill[gold] (0,0) circle (2.3pt); & Non-dih.\ short sum ($\exc = 0$) \\
-      \tikz\fill[forest] (0,0) circle (2.2pt); & Dihedral-only $\exc = 0$
+      \tikz\node[diamond,fill=black,inner sep=1.8pt,rounded corners=0pt]{}; & Sporadic coset peak ($\exc > 0$) \\
+      \tikz\node[rectangle,fill=black!55,draw=black,inner sep=1.7pt,rounded corners=0pt]{}; & Coset boundary twin ($\exc = 0$) \\
+      \tikz{\fill[white](0,0) circle (2.3pt);\draw[black,line width=0.7pt](0,0) circle (2.3pt);} & Non-dih.\ short sum ($\exc = 0$) \\
+      \tikz\fill[black] (0,0) circle (2.2pt); & Dihedral-only $\exc = 0$
     \end{tabular}
   };
 \end{tikzpicture}
@@ -2140,51 +2129,52 @@ Figure~\ref{fig:phase_diagram} plots the global rate-agreement phase diagram: al
 \centering
 \begin{tikzpicture}[x=10.5cm, y=7.2cm, font=\footnotesize]
   % Shaded beyond-Johnson L=2 wedge: (2*rho+1)/3 <= alpha <= sqrt(rho) for rho in [0.25, 1]
-  \fill[softgreen]
+  \fill[black!8]
     plot[domain=0.25:1.0, samples=80] (\x, {sqrt(\x)})
     to (0.25, 0.5);
 
   % Light grid
   \foreach \x in {0.2, 0.4, 0.6, 0.8, 1.0} {
-    \draw[color=rulegray, thin, densely dotted] (\x, 0) to (\x, 1.0);
-    \draw[color=navy] (\x, -0.015) to (\x, 0.015);
-    \node[below, color=slate, font=\scriptsize] at (\x, -0.02) {\x};
+    \draw[black!22, thin, densely dotted] (\x, 0) to (\x, 1.0);
+    \draw[black] (\x, -0.015) to (\x, 0.015);
+    \node[below, font=\scriptsize] at (\x, -0.02) {\x};
   }
   \foreach \y in {0.2, 0.4, 0.6, 0.8, 1.0} {
-    \draw[color=rulegray, thin, densely dotted] (0, \y) to (1.0, \y);
-    \draw[color=navy] (-0.01, \y) to (0.01, \y);
-    \node[left, color=slate, font=\scriptsize] at (-0.015, \y) {\y};
+    \draw[black!22, thin, densely dotted] (0, \y) to (1.0, \y);
+    \draw[black] (-0.01, \y) to (0.01, \y);
+    \node[left, font=\scriptsize] at (-0.015, \y) {\y};
   }
 
   % Axes
-  \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0, 0) to (1.05, 0) node[right, font=\footnotesize\bfseries] {Rate $\rho = k/p$};
-  \draw[-{Stealth[length=5pt]}, color=navy, line width=0.85pt] (0, 0) to (0, 1.06) node[above, font=\footnotesize\bfseries] {Normalized agreement $\alpha = A/p$};
+  \draw[-{Stealth[length=5pt]}, black, line width=0.85pt] (0, 0) to (1.05, 0) node[right, font=\footnotesize\bfseries] {Rate $\rho = k/p$};
+  \draw[-{Stealth[length=5pt]}, black, line width=0.85pt] (0, 0) to (0, 1.06) node[above, font=\footnotesize\bfseries] {Normalized agreement $\alpha = A/p$};
 
   % Capacity diagonal alpha = rho
-  \draw[color=slate!55, dotted, line width=0.75pt] (0, 0) to (1, 1);
-  \node[color=slate, font=\scriptsize, rotate=34] at (0.115, 0.082) {Capacity $\alpha = \rho$};
+  \draw[black!45, dotted, line width=0.75pt] (0, 0) to (1, 1);
+  \node[font=\scriptsize, rotate=34] at (0.115, 0.082) {Capacity $\alpha = \rho$};
 
   % Unique decoding (1 + rho)/2
-  \draw[color=slate, dashed, line width=0.8pt] plot[domain=0:1, samples=2] (\x, {0.5 + 0.5*\x});
-  \node[color=slate, font=\scriptsize, rotate=19, anchor=south] at (0.68, 0.865) {Unique decoding $(1+\rho)/2$};
+  \draw[black!60, dashed, line width=0.8pt] plot[domain=0:1, samples=2] (\x, {0.5 + 0.5*\x});
+  \node[font=\scriptsize, rotate=19, anchor=south] at (0.68, 0.865) {Unique decoding $(1+\rho)/2$};
 
   % Prime H_p Cube-Root Fourier-Pollard separation arc on [0.25, 0.423699]
-  \draw[color=navy, line width=1.4pt] plot[domain=0.25:0.3014, samples=20] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
+  \draw[black, line width=1.6pt] plot[domain=0.25:0.3014, samples=20] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
 
   % Johnson bound sqrt(rho)
-  \draw[color=navy, line width=1.15pt] plot[domain=0:1, samples=120] (\x, {sqrt(\x)});
-  \node[color=navy, font=\scriptsize\bfseries, align=center, anchor=west] at (0.090, 0.248) {Johnson\\$\sqrt{\rho}$};
+  \draw[black, line width=1.05pt] plot[domain=0:1, samples=120] (\x, {sqrt(\x)});
+  \node[font=\scriptsize\bfseries, align=center, anchor=west] at (0.090, 0.248) {Johnson\\$\sqrt{\rho}$};
 
   % Critical c = 1/4 tangent line (9*rho + 4)/12
-  \draw[color=gold, densely dashed, line width=0.95pt] plot[domain=0:1, samples=2] (\x, {(9*\x + 4)/12});
-  \node[color=gold, font=\scriptsize\bfseries, rotate=27, anchor=south west] at (0.015, 0.365) {$c{=}1/4$: $(9\rho+4)/12$};
+  \draw[black!75, densely dashed, line width=0.95pt] plot[domain=0:1, samples=2] (\x, {(9*\x + 4)/12});
+  \node[font=\scriptsize\bfseries, rotate=27, anchor=south west] at (0.015, 0.365) {$c{=}1/4$: $(9\rho+4)/12$};
 
   % Generalized Singleton L=2 bound (2*rho + 1)/3
-  \draw[color=forest, line width=1.2pt] plot[domain=0:1, samples=2] (\x, {(2*\x + 1)/3});
-  \node[color=forest, font=\scriptsize\bfseries, anchor=north west] at (0.55, 0.675) {$L=2$ Gen.\ Singleton $(2\rho+1)/3$};
+  \draw[black!85, dash pattern=on 5pt off 2pt on 1.5pt off 2pt, line width=1.1pt] plot[domain=0:1, samples=2] (\x, {(2*\x + 1)/3});
+  \node[font=\scriptsize\bfseries, anchor=north west] at (0.55, 0.675) {$L=2$ Gen.\ Singleton $(2\rho+1)/3$};
 
   % Tangent point (4/9, 2/3)
-  \fill[gold] (0.4444, 0.6667) circle (2.2pt);
+  \fill[white] (0.4444, 0.6667) circle (2.2pt);
+  \draw[black, line width=0.8pt] (0.4444, 0.6667) circle (2.2pt);
 
   % Plot all 11 certified beyond-Johnson RS codes
   \foreach \r/\a in {
@@ -2192,32 +2182,32 @@ Figure~\ref{fig:phase_diagram} plots the global rate-agreement phase diagram: al
     0.3529/0.5882, 0.5294/0.7059, 0.5882/0.7647, 0.7059/0.8235,
     0.4211/0.6316, 0.4737/0.6842, 0.5789/0.7368, 0.6316/0.7895, 0.7368/0.8421
   } {
-    \fill[forest] (\r, \a) circle (2.6pt);
-    \draw[white, very thin] (\r, \a) circle (2.6pt);
+    \fill[black] (\r, \a) circle (2.5pt);
+    \draw[white, very thin] (\r, \a) circle (2.5pt);
   }
 
   % Sporadic H_31 (k=14, A=21): rho=14/31=0.4516, alpha=21/31=0.6774 > sqrt(14/31)=0.6720
-  \node[diamond, fill=crimson, inner sep=2.2pt] (h31) at (0.4516, 0.6774) {};
-  \draw[color=crimson, -{Stealth[length=4pt]}, line width=0.75pt] (0.28, 0.85) to (h31);
-  \node[color=crimson, font=\scriptsize\bfseries, align=left, anchor=south] at (0.26, 0.85) {Sporadic $H_{31}$ ($k=14, A=21$)\\exceeds $\sqrt{\rho}$!};
+  \node[diamond, fill=black, inner sep=2.2pt] (h31) at (0.4516, 0.6774) {};
+  \draw[black, -{Stealth[length=4pt]}, line width=0.75pt] (0.28, 0.85) to (h31);
+  \node[font=\scriptsize\bfseries, align=left, anchor=south] at (0.26, 0.85) {Sporadic $H_{31}$ ($k=14, A=21$)\\exceeds $\sqrt{\rho}$!};
 
   % Zero-Sum H_23 (k=6, A=8): rho=6/23=0.2609, alpha=8/23=0.3478
-  \node[rectangle, fill=crimson, inner sep=2.3pt] (h23) at (0.2609, 0.3478) {};
-  \draw[color=crimson, -{Stealth[length=4pt]}, line width=0.75pt] (0.47, 0.42) to (h23);
-  \node[color=crimson, font=\scriptsize\bfseries, align=left, anchor=west] at (0.47, 0.42) {Zero-Sum $H_{23}$ ($k=6, A=8$):\\$100\%$ of $\F_{2347}$ bad!};
+  \node[rectangle, fill=white, draw=black, line width=0.9pt, inner sep=2.2pt] (h23) at (0.2609, 0.3478) {};
+  \draw[black, -{Stealth[length=4pt]}, line width=0.75pt] (0.47, 0.42) to (h23);
+  \node[font=\scriptsize\bfseries, align=left, anchor=west] at (0.47, 0.42) {Zero-Sum $H_{23}$ ($k=6, A=8$):\\$100\%$ of $\F_{2347}$ bad!};
 
   % Legend
-  \node[draw=rulegray, fill=white, rounded corners=3pt, inner sep=3.4pt, font=\scriptsize, anchor=south east] at (0.985, 0.03) {
+  \node[draw=black!50, fill=white, rounded corners=3pt, inner sep=3.4pt, font=\scriptsize, anchor=south east] at (0.985, 0.03) {
     \begin{tabular}{@{}cl@{}}
-      \tikz\fill[forest] (0,0) circle (2.2pt); & $11$ certified beyond-Johnson codes ($H_{13}, H_{17}, H_{19}$) \\
-      \tikz\draw[navy, line width=1.4pt] (0,0) to (0.26cm,0); & Cube-Root + Pollard arc $\rho \in (0.25, 0.42369)$ (Fig.~\ref{fig:separation}) \\
-      \tikz\node[diamond,fill=crimson,inner sep=1.7pt,rounded corners=0pt]{}; & Sporadic $H_{31}$ coset violation above $\AJ$ \\
-      \tikz\node[rectangle,fill=crimson,inner sep=1.7pt,rounded corners=0pt]{}; & Zero-Sum $100\%$ proximity-gap saturation ($H_{23}$) \\
-      \tikz\fill[gold] (0,0) circle (2.0pt); & Exact $c = 1/4$ tangency point $(\rho, \alpha) = (4/9, 2/3)$
+      \tikz\fill[black] (0,0) circle (2.2pt); & $11$ certified beyond-Johnson codes ($H_{13}, H_{17}, H_{19}$) \\
+      \tikz\draw[black, line width=1.6pt] (0,0) to (0.26cm,0); & Cube-Root + Pollard arc $\rho \in (0.25, 0.42369)$ (Fig.~\ref{fig:separation}) \\
+      \tikz\node[diamond,fill=black,inner sep=1.7pt,rounded corners=0pt]{}; & Sporadic $H_{31}$ coset violation above $\AJ$ \\
+      \tikz\node[rectangle,fill=white,draw=black,line width=0.8pt,inner sep=1.7pt,rounded corners=0pt]{}; & Zero-Sum $100\%$ proximity-gap saturation ($H_{23}$) \\
+      \tikz{\fill[white](0,0) circle (2.0pt);\draw[black,line width=0.8pt](0,0) circle (2.0pt);} & Exact $c = 1/4$ tangency point $(\rho, \alpha) = (4/9, 2/3)$
     \end{tabular}
   };
 \end{tikzpicture}
-\caption{Global rate-agreement phase diagram for plain Reed-Solomon codes on prime-order subgroups~$H_p$. The shaded wedge marks the $L=2$ beyond-Johnson region $(2\rho+1)/3 < \alpha < \sqrt{\rho}$ for $\rho \in (1/4, 1)$, containing all $11$ certified codes on $H_{13}, H_{17}, H_{19}$; the navy arc above $\sqrt{\rho}$ marks the unconditional pure-polynomial Cube-Root + Pollard separation curve out to $\rho = 0.423699$ (zoomed in Figure~\ref{fig:separation}), and the dashed gold line $(9\rho+4)/12$ marks the exact $c = 1/4$ asymptotic Johnson threshold tangent to $\sqrt{\rho}$ at $\rho = 4/9$.}
+\caption{Global rate-agreement phase diagram for plain Reed-Solomon codes on prime-order subgroups~$H_p$. The shaded wedge marks the $L=2$ beyond-Johnson region $(2\rho+1)/3 < \alpha < \sqrt{\rho}$ for $\rho \in (1/4, 1)$, containing all $11$ certified codes on $H_{13}, H_{17}, H_{19}$; the bold arc above $\sqrt{\rho}$ marks the unconditional pure-polynomial Cube-Root + Pollard separation curve out to $\rho = 0.423699$ (zoomed in Figure~\ref{fig:separation}), and the densely dashed line $(9\rho+4)/12$ marks the exact $c = 1/4$ asymptotic Johnson threshold tangent to $\sqrt{\rho}$ at $\rho = 4/9$.}
 \label{fig:phase_diagram}
 \end{figure}
 
@@ -2704,67 +2694,67 @@ Set $A(y) := \operatorname{artanh}(\sqrt{y})/\sqrt{y} = \sum_{k \ge 0} \frac{y^k
 \begin{tikzpicture}[font=\scriptsize]
   % Left panel: Two-Sided VSC Rank Deficit Compression (x in [-0.5, 5.1])
   \begin{scope}[xshift=0cm]
-    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (-0.35, 3.82) {(a) All-$m$ VSC Deficit ($[12, 500\text{k}]$)};
-    \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0, 0) to (5.05, 0);
-    \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0, 0) to (0, 3.30);
-    \node[color=slate, anchor=east] at (-0.05, 0.0) {$0$};
-    \node[color=slate, anchor=east] at (-0.05, 1.0) {$40$};
-    \node[color=slate, anchor=east] at (-0.05, 2.0) {$80$};
-    \node[color=slate, anchor=east] at (-0.05, 3.0) {$120$};
+    \node[font=\footnotesize\bfseries, anchor=west] at (-0.35, 3.82) {(a) All-$m$ VSC Deficit ($[12, 500\text{k}]$)};
+    \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0, 0) to (5.05, 0);
+    \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0, 0) to (0, 3.30);
+    \node[anchor=east] at (-0.05, 0.0) {$0$};
+    \node[anchor=east] at (-0.05, 1.0) {$40$};
+    \node[anchor=east] at (-0.05, 2.0) {$80$};
+    \node[anchor=east] at (-0.05, 3.0) {$120$};
     \foreach \y in {1.0, 2.0, 3.0} {
-      \draw[color=rulegray, thin, densely dotted] (0, \y) to (4.95, \y);
+      \draw[black!22, thin, densely dotted] (0, \y) to (4.95, \y);
     }
     % Max deficit: M0=112 (2.80), M1=57 (1.425), M2=32 (0.80)
-    \fill[crimson!75] (0.30, 0) rectangle (0.82, 2.80);
-    \node[above, color=crimson, font=\scriptsize\bfseries] at (0.56, 2.80) {$112$};
-    \fill[gold!85] (0.92, 0) rectangle (1.44, 1.425);
-    \node[above, color=gold, font=\scriptsize\bfseries] at (1.18, 1.425) {$57$};
-    \fill[forest!85] (1.54, 0) rectangle (2.06, 0.80);
-    \node[above, color=forest, font=\scriptsize\bfseries] at (1.80, 0.80) {$32$};
-    \node[below, color=navy, align=center] at (1.18, -0.08) {Max deficit\\($\mathrm{gen} - r$)};
+    \fill[black!25, draw=black, line width=0.5pt] (0.30, 0) rectangle (0.82, 2.80);
+    \node[above, font=\scriptsize\bfseries] at (0.56, 2.80) {$112$};
+    \fill[black!55, draw=black, line width=0.5pt] (0.92, 0) rectangle (1.44, 1.425);
+    \node[above, font=\scriptsize\bfseries] at (1.18, 1.425) {$57$};
+    \fill[black!90, draw=black, line width=0.5pt] (1.54, 0) rectangle (2.06, 0.80);
+    \node[above, font=\scriptsize\bfseries] at (1.80, 0.80) {$32$};
+    \node[below, align=center] at (1.18, -0.08) {Max deficit\\($\mathrm{gen} - r$)};
 
     % Avg x 10: M0=9.27 (2.32), M1=4.83 (1.21), M2=2.66 (0.67)
-    \fill[crimson!45, draw=crimson, line width=0.5pt] (2.85, 0) rectangle (3.37, 2.32);
-    \node[above, color=crimson, font=\scriptsize\bfseries] at (3.11, 2.32) {$9.27$};
-    \fill[gold!45, draw=gold, line width=0.5pt] (3.47, 0) rectangle (3.99, 1.21);
-    \node[above, color=gold, font=\scriptsize\bfseries] at (3.73, 1.21) {$4.83$};
-    \fill[forest!45, draw=forest, line width=0.5pt] (4.09, 0) rectangle (4.61, 0.67);
-    \node[above, color=forest, font=\scriptsize\bfseries] at (4.35, 0.67) {$2.66$};
-    \node[below, color=navy, align=center] at (3.73, -0.08) {Avg ($\times 10$ scale)\\$0$ BJ fails ($M_2$)};
+    \fill[black!15, draw=black, line width=0.5pt] (2.85, 0) rectangle (3.37, 2.32);
+    \node[above, font=\scriptsize\bfseries] at (3.11, 2.32) {$9.27$};
+    \fill[black!45, draw=black, line width=0.5pt] (3.47, 0) rectangle (3.99, 1.21);
+    \node[above, font=\scriptsize\bfseries] at (3.73, 1.21) {$4.83$};
+    \fill[black!80, draw=black, line width=0.5pt] (4.09, 0) rectangle (4.61, 0.67);
+    \node[above, font=\scriptsize\bfseries] at (4.35, 0.67) {$2.66$};
+    \node[below, align=center] at (3.73, -0.08) {Avg ($\times 10$ scale)\\$0$ BJ fails ($M_2$)};
 
-    \node[draw=rulegray, fill=white, rounded corners=2pt, inner sep=2.2pt, anchor=north east] at (4.98, 3.26) {
+    \node[draw=black!50, fill=white, rounded corners=2pt, inner sep=2.2pt, anchor=north east] at (4.98, 3.26) {
       \begin{tabular}{@{}cl@{}}
-        \tikz[rounded corners=0pt]\fill[crimson!75] (0,0) rectangle (0.20cm,0.12cm); & $M_0$: Trail $t{=}1$ \\
-        \tikz[rounded corners=0pt]\fill[gold!85] (0,0) rectangle (0.20cm,0.12cm); & $M_1$: 2-Sided $t{=}1$ \\
-        \tikz[rounded corners=0pt]\fill[forest!85] (0,0) rectangle (0.20cm,0.12cm); & $M_2$: 2-Sided $t{\le}3$
+        \tikz[rounded corners=0pt]\fill[black!25, draw=black, line width=0.4pt] (0,0) rectangle (0.20cm,0.12cm); & $M_0$: Trail $t{=}1$ \\
+        \tikz[rounded corners=0pt]\fill[black!55, draw=black, line width=0.4pt] (0,0) rectangle (0.20cm,0.12cm); & $M_1$: 2-Sided $t{=}1$ \\
+        \tikz[rounded corners=0pt]\fill[black!90, draw=black, line width=0.4pt] (0,0) rectangle (0.20cm,0.12cm); & $M_2$: 2-Sided $t{\le}3$
       \end{tabular}
     };
   \end{scope}
 
-  % Right panel: Universal Partition Landscape (top-down anchor=north west, guaranteed zero overlap!)
+  % Right panel: Universal Partition Landscape (monochrome)
   \begin{scope}[xshift=5.55cm]
-    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (0, 3.82) {(b) Universal $H_p$ Partition Landscape (Thm.~U + Case~3)};
-    \node[draw=forest, fill=softgreen, rounded corners=3pt, line width=0.8pt,
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 3.82) {(b) Universal $H_p$ Partition Landscape (Thm.~U + Case~3)};
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           anchor=north west, text width=9.45cm, inner sep=4.2pt, align=left]
           at (0, 3.44) {
-      {\scriptsize\bfseries\color{forest} Cases~1 \& 2 (Thm.~U): $D_{\min} \ge \lceil(N{-}1)/2\rceil$, $c{=}0$ (ZERO exc.\ in $\N$)}\\[0.22em]
-      {\scriptsize\color{slate} Generic subsets, R\'edei cosets, $w(\infty){\notin}\{0,\infty\}$ M\"obius, Hamming balls}
+      {\scriptsize\bfseries Cases~1 \& 2 (Thm.~U): $D_{\min} \ge \lceil(N{-}1)/2\rceil$, $c{=}0$ (ZERO exc.\ in $\N$)}\\[0.22em]
+      {\scriptsize Generic subsets, R\'edei cosets, $w(\infty){\notin}\{0,\infty\}$ M\"obius, Hamming balls}
     };
 
-    \fill[softblue, draw=navy, rounded corners=3pt, line width=0.75pt] (0, 1.05) rectangle (3.12, 2.20);
-    \node[color=navy, font=\scriptsize\bfseries, align=center] at (1.56, 1.625) {Case~3: $d_* = 2$\\$9D_{\min} \ge 4p{-}20$\\($p \le 10\text{k}$: $\ge \frac{p-1}{2}{-}3$)};
+    \fill[black!3, draw=black!80, rounded corners=3pt, line width=0.75pt] (0, 1.05) rectangle (3.12, 2.20);
+    \node[font=\scriptsize\bfseries, align=center] at (1.56, 1.625) {Case~3: $d_* = 2$\\$9D_{\min} \ge 4p{-}20$\\($p \le 10\text{k}$: $\ge \frac{p-1}{2}{-}3$)};
 
-    \fill[softgold, draw=gold, rounded corners=3pt, line width=0.75pt] (3.31, 1.05) rectangle (6.44, 2.20);
-    \node[color=gold, font=\scriptsize\bfseries, align=center] at (4.875, 1.625) {Open Wall~1\\$d_* \in [3, \frac{7}{18}p)$\\(Kolchin-Osgood)};
+    \fill[black!10, draw=black!80, dashed, rounded corners=3pt, line width=0.75pt] (3.31, 1.05) rectangle (6.44, 2.20);
+    \node[font=\scriptsize\bfseries, align=center] at (4.875, 1.625) {Open Wall~1\\$d_* \in [3, \frac{7}{18}p)$\\(Kolchin-Osgood)};
 
-    \fill[softgreen, draw=forest, rounded corners=3pt, line width=0.75pt] (6.63, 1.05) rectangle (9.75, 2.20);
-    \node[color=forest, font=\scriptsize\bfseries, align=center] at (8.19, 1.625) {Case~3 ($W_* \neq 0$)\\$d_* \ge \frac{7}{18}p - g$\\$D_0 > \frac{4}{9}p$ in $\F_p[u]$!};
+    \fill[black!3, draw=black!80, rounded corners=3pt, line width=0.75pt] (6.63, 1.05) rectangle (9.75, 2.20);
+    \node[font=\scriptsize\bfseries, align=center] at (8.19, 1.625) {Case~3 ($W_* \neq 0$)\\$d_* \ge \frac{7}{18}p - g$\\$D_0 > \frac{4}{9}p$ in $\F_p[u]$!};
 
-    \node[draw=crimson, fill=softred, rounded corners=3pt, line width=0.75pt,
+    \node[draw=black!80, fill=black!7, dashed, rounded corners=3pt, line width=0.75pt,
           anchor=north west, text width=9.45cm, inner sep=4.2pt, align=left]
           at (0, 0.78) {
-      {\scriptsize\bfseries\color{crimson} Open Wall~2 ($W_*{\equiv}0$): Standard Cubic Cosets $d_* = (p{-}1)/3$}\\[0.22em]
-      {\scriptsize\color{slate} Certified $1{,}123/1{,}124$ ($p \le 19{,}993$, $H_{31}$ unique); ALL $m \ge 12$ beat $\AJ$}
+      {\scriptsize\bfseries Open Wall~2 ($W_*{\equiv}0$): Standard Cubic Cosets $d_* = (p{-}1)/3$}\\[0.22em]
+      {\scriptsize Certified $1{,}123/1{,}124$ ($p \le 19{,}993$, $H_{31}$ unique); ALL $m \ge 12$ beat $\AJ$}
     };
   \end{scope}
 \end{tikzpicture}
@@ -2967,84 +2957,84 @@ Finally, combining Theorem~\ref{thm:rect_sylvester_duality} with multi-threaded 
   % Left panel: Expanded Half-Unit Linear Separation rho in (1/4, 1/2)
   \begin{scope}[xshift=0cm, x=23.5cm, y=15.0cm]
     \begin{scope}[shift={(-0.23, -0.49)}]
-      \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (0.218, 0.806) {(a) Half-Unit Linear Separation $\rho \in (1/4, 1/2)$};
-      % NEW v6.0 linear separation wedge over [0.25, 0.50]
-      \fill[softblue]
+      \node[font=\footnotesize\bfseries, anchor=west] at (0.218, 0.806) {(a) Half-Unit Linear Separation $\rho \in (1/4, 1/2)$};
+      % v6.0 linear separation wedge over [0.25, 0.50]
+      \fill[black!7]
         (0.25, 0.583333) to (0.333333, 0.666667) to (0.50, 0.75) to (0.25, 0.583333);
-      % v5.0 Cube-Root + Pollard wedge (darker blue)
-      \fill[navy!18]
+      % v5.0 Cube-Root + Pollard wedge (darker gray)
+      \fill[black!18]
         plot[domain=0.25:0.3014, samples=25] (\x, {1/3 + sqrt(8*\x - 1)/4})
         to (0.423699, 0.71185) to (0.333333, 0.666667) to (0.25, 0.583333);
 
       \foreach \x/\lbl in {0.25/{$1/4$}, 0.333333/{$1/3$}, 0.4237/{$0.424$}, 0.50/{$1/2$}} {
-        \draw[color=rulegray, thin, densely dotted] (\x, 0.50) to (\x, 0.768);
-        \draw[color=navy] (\x, 0.496) to (\x, 0.504);
-        \node[below, color=slate] at (\x, 0.495) {\lbl};
+        \draw[black!22, thin, densely dotted] (\x, 0.50) to (\x, 0.768);
+        \draw[black] (\x, 0.496) to (\x, 0.504);
+        \node[below] at (\x, 0.495) {\lbl};
       }
       \foreach \y/\lbl in {0.55/{$0.55$}, 0.60/{$0.60$}, 0.65/{$0.65$}, 0.70/{$0.70$}, 0.75/{$0.75$}} {
-        \draw[color=rulegray, thin, densely dotted] (0.23, \y) to (0.515, \y);
-        \draw[color=navy] (0.228, \y) to (0.232, \y);
-        \node[left, color=slate] at (0.227, \y) {\lbl};
+        \draw[black!22, thin, densely dotted] (0.23, \y) to (0.515, \y);
+        \draw[black] (0.228, \y) to (0.232, \y);
+        \node[left] at (0.227, \y) {\lbl};
       }
-      \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0.23, 0.50) to (0.525, 0.50) node[right, font=\scriptsize\bfseries] {$\rho$};
-      \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0.23, 0.50) to (0.23, 0.778) node[left=1pt, font=\scriptsize\bfseries] {$\alpha$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.23, 0.50) to (0.525, 0.50) node[right, font=\scriptsize\bfseries] {$\rho$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.23, 0.50) to (0.23, 0.778) node[left=1pt, font=\scriptsize\bfseries] {$\alpha$};
 
       % L=2 MDS ceiling
-      \draw[color=crimson, line width=1.15pt] (0.23, 0.56333) to (0.333333, 0.666667) to (0.515, 0.7575);
-      \node[color=crimson, font=\scriptsize\bfseries, anchor=south east] at (0.512, 0.758) {$L{=}2$ MDS};
+      \draw[black, dash pattern=on 6pt off 2pt, line width=1.1pt] (0.23, 0.56333) to (0.333333, 0.666667) to (0.515, 0.7575);
+      \node[font=\scriptsize\bfseries, anchor=south east] at (0.512, 0.758) {$L{=}2$ MDS};
       % v5.0 Cube-Root curve
-      \draw[color=gold, densely dashed, line width=0.95pt] plot[domain=0.25:0.3014, samples=25] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
-      % NEW v6.0 Linear curve (2/3)rho + 5/12
-      \draw[color=navy, line width=1.40pt] (0.25, 0.583333) to (0.50, 0.75);
+      \draw[black!70, densely dashed, line width=0.95pt] plot[domain=0.25:0.3014, samples=25] (\x, {1/3 + sqrt(8*\x - 1)/4}) to (0.423699, 0.71185);
+      % v6.0 Linear curve (2/3)rho + 5/12
+      \draw[black, line width=1.40pt] (0.25, 0.583333) to (0.50, 0.75);
       % Johnson sqrt(rho)
-      \draw[color=slate, dashed, line width=0.85pt] plot[domain=0.23:0.515, samples=50] (\x, {sqrt(\x)});
+      \draw[black!65, dashed, line width=0.85pt] plot[domain=0.23:0.515, samples=50] (\x, {sqrt(\x)});
       % Gen Singleton
-      \draw[color=forest, line width=0.95pt] (0.23, 0.48667) to (0.515, 0.67667);
+      \draw[black!85, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=0.95pt] (0.23, 0.48667) to (0.515, 0.67667);
 
       % Key markers
-      \fill[navy] (0.333333, 0.63889) circle (2.0pt);
-      \fill[navy] (0.45, 0.71667) circle (2.0pt);
-      \fill[navy] (0.50, 0.75) circle (2.0pt);
-      \node[color=navy, font=\scriptsize\bfseries, anchor=north west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (0.336, 0.633) {v6: $\frac{2}{3}\rho{+}\frac{5}{12}$};
-      \node[color=gold, font=\scriptsize\bfseries, anchor=south east] at (0.420, 0.716) {v5 ($0.424$)};
-      \node[color=forest, font=\scriptsize\bfseries, anchor=north east] at (0.515, 0.642) {$\frac{2\rho+1}{3}$};
-      \node[color=slate, font=\scriptsize\bfseries, anchor=west] at (0.452, 0.672) {$\sqrt{\rho}$};
+      \fill[black] (0.333333, 0.63889) circle (2.0pt);
+      \fill[black] (0.45, 0.71667) circle (2.0pt);
+      \fill[black] (0.50, 0.75) circle (2.0pt);
+      \node[font=\scriptsize\bfseries, anchor=north west, fill=white, fill opacity=0.92, text opacity=1, inner sep=1.5pt] at (0.336, 0.633) {v6: $\frac{2}{3}\rho{+}\frac{5}{12}$};
+      \node[font=\scriptsize, anchor=south east] at (0.420, 0.716) {v5 ($0.424$)};
+      \node[font=\scriptsize\bfseries, anchor=north east] at (0.515, 0.642) {$\frac{2\rho+1}{3}$};
+      \node[font=\scriptsize\bfseries, anchor=west] at (0.452, 0.672) {$\sqrt{\rho}$};
     \end{scope}
   \end{scope}
 
-  % Right panel: Complete Version 6.0 Partition Stratification (guaranteed zero overlap via below=)
+  % Right panel: Complete Version 6.0 Partition Stratification (monochrome)
   \begin{scope}[xshift=7.45cm]
-    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (0, 4.74) {(b) Version~6.0 Complete $H_p$ Stratification};
-    \node[draw=forest, fill=softgreen, rounded corners=3pt, line width=0.8pt,
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.74) {(b) Version~6.0 Complete $H_p$ Stratification};
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           anchor=north west, text width=7.55cm, inner sep=3.4pt, align=left]
           (v6b1) at (0, 4.44) {
-      {\scriptsize\bfseries\color{forest} Cases~1 \& 2 (Thm.~U): $D_{\min} \ge \lceil(N{-}1)/2\rceil$, $c{=}0$ (ZERO exc.)}\\[0.12em]
-      {\scriptsize\color{slate} Generic subsets, R\'edei, $w(\infty){\notin}\{0,\infty\}$ M\"obius, Hamming balls}
+      {\scriptsize\bfseries Cases~1 \& 2 (Thm.~U): $D_{\min} \ge \lceil(N{-}1)/2\rceil$, $c{=}0$ (ZERO exc.)}\\[0.12em]
+      {\scriptsize Generic subsets, R\'edei, $w(\infty){\notin}\{0,\infty\}$ M\"obius, Hamming balls}
     };
 
-    \node[draw=navy, fill=softblue, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v6b1.south west, anchor=north west, text width=7.55cm, inner sep=3.4pt, align=left]
           (v6b2) {
-      {\scriptsize\bfseries\color{navy} ALL Case~3 ($W_*{\neq}0$, ALL $d_* \ge 2$): $\mathcal{N}_{d_*}(g){=}0$ + Wronskian}\\[0.12em]
-      {\scriptsize\color{slate} $d_*=2$: $9D_{\min} \ge 4p{-}11$; Case~3A: $\ge \frac{2}{5}p$; Case~3B: $8D_{\min} \ge 4N{-}p{-}3$}
+      {\scriptsize\bfseries ALL Case~3 ($W_*{\neq}0$, ALL $d_* \ge 2$): $\mathcal{N}_{d_*}(g){=}0$ + Wronskian}\\[0.12em]
+      {\scriptsize $d_*=2$: $9D_{\min} \ge 4p{-}11$; Case~3A: $\ge \frac{2}{5}p$; Case~3B: $8D_{\min} \ge 4N{-}p{-}3$}
     };
 
-    \node[draw=forest, fill=softgreen, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v6b2.south west, anchor=north west, text width=7.55cm, inner sep=3.4pt, align=left]
           (v6b3) {
-      {\scriptsize\bfseries\color{forest} $W_*{\equiv}0$ Cubic Cosets (CLOSED ALL $p \in \N$!)}\\[0.12em]
-      {\scriptsize\color{slate} Weil: $\ge \frac{3}{8}p$ ($0$ exc.), $\ge \frac{181}{450}p$ Markov; $610/611$ full rank $\le 10\text{k}$}
+      {\scriptsize\bfseries $W_*{\equiv}0$ Cubic Cosets (CLOSED ALL $p \in \N$!)}\\[0.12em]
+      {\scriptsize Weil: $\ge \frac{3}{8}p$ ($0$ exc.), $\ge \frac{181}{450}p$ Markov; $610/611$ full rank $\le 10\text{k}$}
     };
 
-    \node[draw=gold, fill=softgold, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!7, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v6b3.south west, anchor=north west, text width=7.55cm, inner sep=3.4pt, align=left]
           (v6b4) {
-      {\scriptsize\bfseries\color{gold} Complete Finite Range + Remaining $3/8 \to 4/9$ Gap}\\[0.12em]
-      {\scriptsize\color{slate} \textbf{$299/300$ primes $\le 2003$ ($15.69\text{M}$): 100\% $> \frac{4}{9}p$} ($H_{31}$ unique!)}
+      {\scriptsize\bfseries Complete Finite Range + Remaining $3/8 \to 4/9$ Gap}\\[0.12em]
+      {\scriptsize \textbf{$299/300$ primes $\le 2003$ ($15.69\text{M}$): 100\% $> \frac{4}{9}p$} ($H_{31}$ unique!)}
     };
   \end{scope}
 \end{tikzpicture}
-\caption{Version~6.0 breakthroughs. Panel~(a): Unconditional prime-versus-composite $L = 2$ linear separation expands from Version~5.0's Cube-Root + Pollard cutoff $\rho \approx 0.4237$ (dashed gold) across the entire half-unit band $\rho \in (1/4, 1/2)$ via our purely linear Theorem~\ref{thm:grand_universal_4N_minus_p} curve $\alpha = \frac{2}{3}\rho + \frac{5}{12}$ (solid navy, hitting $23/36$ at $\rho = 1/3$ and $43/60$ at $\rho = 0.45$ with zero Fourier and zero Pollard). Panel~(b): Complete Version~6.0 stratification of all $3$-partitions of~$H_p$, closing both $W_* \neq 0$ and $W_* \equiv 0$ unconditionally above $3/8 p$ across all primes $p \ge 5$ in~$\N$ and certifying $100\%$ Beyond-Johnson across $299/300$ primes up to $p = 2{,}003$.}
+\caption{Version~6.0 breakthroughs in pure monochrome layout. Panel~(a): Unconditional prime-versus-composite $L = 2$ linear separation expands from Version~5.0's Cube-Root + Pollard cutoff $\rho \approx 0.4237$ (densely dashed) across the entire half-unit band $\rho \in (1/4, 1/2)$ via our purely linear Theorem~\ref{thm:grand_universal_4N_minus_p} curve $\alpha = \frac{2}{3}\rho + \frac{5}{12}$ (bold solid, hitting $23/36$ at $\rho = 1/3$ and $43/60$ at $\rho = 0.45$ with zero Fourier and zero Pollard; further upgraded in Section~\ref{sec:v9_universal_11_28_and_engine1} to $\frac{3}{5}\rho + \frac{13}{30}$ for all $p \ge 11$). Panel~(b): Complete Version~6.0 stratification of all $3$-partitions of~$H_p$, closing both $W_* \neq 0$ and $W_* \equiv 0$ unconditionally above $3/8 p$ across all primes $p \ge 5$ in~$\N$ and certifying $100\%$ Beyond-Johnson across $299/300$ primes up to $p = 2{,}003$.}
 \label{fig:v6_separation_and_landscape}
 \end{figure}
 
@@ -3178,88 +3168,89 @@ For every prime $p \ge 5$ and every Case~3B $W_* \not\equiv 0$ partition ($\kapp
   % Left panel: Exact General-Density C_6 Curve f_bad(u)/3 vs Section 12 (4N-p)/8 and Ceilings
   \begin{scope}[xshift=0cm, x=18.2cm, y=13.4cm]
     \begin{scope}[shift={(0.02, -0.10)}]
-      \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (-0.015, 0.495) {(a) General-Density Curve $f_{\mathrm{bad}}(u)/3$};
+      \node[font=\footnotesize\bfseries, anchor=west] at (-0.015, 0.495) {(a) General-Density Curve $f_{\mathrm{bad}}(u)/3$};
       % Shaded gain region between f_bad(u)/3 and (4N-p)/8 on u in [0, 1/3]
-      \fill[softgreen]
+      \fill[black!10]
         (0.0, 0.40741) to (0.04, 0.3812) to (0.08333, 0.3521) to (0.125, 0.3249)
         to (0.16667, 0.2994) to (0.20, 0.2810) to (0.25, 0.25926) to (0.33333, 0.22222)
         to (0.33333, 0.20833) to (0.0, 0.375) to (0.0, 0.40741);
 
       \foreach \x/\lbl in {0.0/{$0$}, 0.08333/{$1/12$}, 0.16667/{$1/6$}, 0.25/{$1/4$}, 0.33333/{$1/3$}} {
-        \draw[color=rulegray, thin, densely dotted] (\x, 0.15) to (\x, 0.455);
-        \draw[color=navy] (\x, 0.146) to (\x, 0.154);
-        \node[below, color=slate] at (\x, 0.145) {\lbl};
+        \draw[black!22, thin, densely dotted] (\x, 0.15) to (\x, 0.455);
+        \draw[black] (\x, 0.146) to (\x, 0.154);
+        \node[below] at (\x, 0.145) {\lbl};
       }
       \foreach \y/\lbl in {0.20/{$0.20$}, 0.25/{$0.25$}, 0.30/{$0.30$}, 0.35/{$0.35$}, 0.40/{$0.40$}, 0.44444/{$4/9$}} {
-        \draw[color=rulegray, thin, densely dotted] (0.0, \y) to (0.345, \y);
-        \draw[color=navy] (-0.004, \y) to (0.004, \y);
-        \node[left, color=slate] at (-0.005, \y) {\lbl};
+        \draw[black!22, thin, densely dotted] (0.0, \y) to (0.345, \y);
+        \draw[black] (-0.004, \y) to (0.004, \y);
+        \node[left] at (-0.005, \y) {\lbl};
       }
-      \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0.0, 0.15) to (0.358, 0.15) node[right, font=\scriptsize\bfseries] {$u$};
-      \draw[-{Stealth[length=4pt]}, color=navy, line width=0.75pt] (0.0, 0.15) to (0.0, 0.468) node[left=1pt, font=\scriptsize\bfseries] {$D/p$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.15) to (0.358, 0.15) node[right, font=\scriptsize\bfseries] {$u$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.15) to (0.0, 0.468) node[left=1pt, font=\scriptsize\bfseries] {$D/p$};
 
       % 4/9 target line
-      \draw[color=crimson, densely dotted, line width=0.95pt] (0.0, 0.44444) to (0.345, 0.44444);
-      \node[color=crimson, font=\scriptsize\bfseries, anchor=north east] at (0.342, 0.442) {Target $4/9$};
+      \draw[black!75, densely dotted, line width=0.95pt] (0.0, 0.44444) to (0.345, 0.44444);
+      \node[font=\scriptsize\bfseries, anchor=north east] at (0.342, 0.442) {Target $4/9$};
 
-      % Exact f_bad(u)/3 curve (piecewise smooth)
-      \draw[color=forest, line width=1.40pt]
+      % Exact f_bad(u)/3 curve (bold solid black)
+      \draw[black, line width=1.40pt]
         (0.0, 0.40741) to (0.04, 0.3812) to (0.08333, 0.3521) to (0.125, 0.3249)
         to (0.16667, 0.2994) to (0.20, 0.2810) to (0.25, 0.25926) to (0.33333, 0.22222);
 
       % Window-4 B1+B2 linear bound (31/81 - 40/81 u) on [0, 1/4]
-      \draw[color=navy, densely dashed, line width=1.05pt] (0.0, 0.38272) to (0.25, 0.25926);
+      \draw[black!80, densely dashed, line width=1.05pt] (0.0, 0.38272) to (0.25, 0.25926);
 
       % Section 12 (4N-p)/8 = 3/8 - (1/2) u
-      \draw[color=gold, line width=1.05pt] (0.0, 0.375) to (0.33333, 0.20833);
+      \draw[black!60, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=1.0pt] (0.0, 0.375) to (0.33333, 0.20833);
 
       % Key markers
-      \fill[forest] (0.0, 0.40741) circle (2.0pt);
-      \fill[navy] (0.0, 0.38272) circle (1.8pt);
-      \fill[gold] (0.0, 0.375) circle (1.8pt);
-      \fill[forest] (0.08333, 0.3521) circle (1.8pt);
-      \node[color=forest, font=\scriptsize\bfseries, anchor=south west] at (0.010, 0.401) {$\frac{11}{27}$ ($f_{\mathrm{bad}}/3$, slope $-\frac{2}{3}$)};
-      \node[color=navy, font=\scriptsize\bfseries, anchor=south west] at (0.128, 0.326) {$B_1{+}B_2$: $\frac{31}{81}{-}\frac{40}{81}u$};
-      \node[color=gold, font=\scriptsize\bfseries, anchor=north east] at (0.235, 0.248) {v6: $\frac{3}{8}{-}\frac{1}{2}u$};
+      \fill[black] (0.0, 0.40741) circle (2.0pt);
+      \fill[white] (0.0, 0.38272) circle (1.8pt);
+      \draw[black, line width=0.7pt] (0.0, 0.38272) circle (1.8pt);
+      \fill[black!55] (0.0, 0.375) circle (1.8pt);
+      \fill[black] (0.08333, 0.3521) circle (1.8pt);
+      \node[font=\scriptsize\bfseries, anchor=south west] at (0.010, 0.401) {$\frac{11}{27}$ ($f_{\mathrm{bad}}/3$, slope $-\frac{2}{3}$)};
+      \node[font=\scriptsize, anchor=south west] at (0.128, 0.326) {$B_1{+}B_2$: $\frac{31}{81}{-}\frac{40}{81}u$};
+      \node[font=\scriptsize, anchor=north east] at (0.235, 0.248) {v6: $\frac{3}{8}{-}\frac{1}{2}u$};
     \end{scope}
   \end{scope}
 
   % Right panel: Slashed Weil Thresholds & B_{2m} Complementary Hankel Architecture
   \begin{scope}[xshift=7.70cm]
-    \node[font=\footnotesize\bfseries\color{navy}, anchor=west] at (0, 5.29) {(b) Slashed Weil Thresholds \& $B_{2m}$ Anatomy};
-    \node[draw=forest, fill=softgreen, rounded corners=3pt, line width=0.8pt,
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 5.29) {(b) Slashed Weil Thresholds \& $B_{2m}$ Anatomy};
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           anchor=north west, text width=7.25cm, inner sep=3.4pt, align=left]
           (v7b1) at (0, 4.96) {
-      {\scriptsize\bfseries\color{forest} Pure Window-4 $B_1{+}B_2$ Slashes Weil Thresholds (-43\% to -48\%)}\\[0.12em]
-      {\scriptsize\color{slate} Cubic ($U \ge 0$): $p_0{=}4{,}503 \to \mathbf{2{,}505}$ TB, $1{,}874 \to \mathbf{971}$ UR ($0$ $L{=}5$ rescues!)}\\
-      {\scriptsize\color{slate} Sextic ($U{=}0$): $p_0{=}87{,}199 \to \mathbf{45{,}658}$ TB, $70{,}359 \to \mathbf{36{,}067}$ UR ($\le 51\text{k}$)}
+      {\scriptsize\bfseries Pure Window-4 $B_1{+}B_2$ Slashes Weil Thresholds (-43\% to -48\%)}\\[0.12em]
+      {\scriptsize Cubic ($U \ge 0$): $p_0{=}4{,}503 \to \mathbf{2{,}505}$ TB, $1{,}874 \to \mathbf{971}$ UR ($0$ $L{=}5$ rescues!)}\\
+      {\scriptsize Sextic ($U{=}0$): $p_0{=}87{,}199 \to \mathbf{45{,}658}$ TB, $70{,}359 \to \mathbf{36{,}067}$ UR ($\le 51\text{k}$)}
     };
 
-    \node[draw=navy, fill=softblue, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v7b1.south west, anchor=north west, text width=7.25cm, inner sep=3.4pt, align=left]
           (v7b2) {
-      {\scriptsize\bfseries\color{navy} $B_{2m}$ Complementary $h{\times}(h{+}1)$ Hankel $D_h$ \& Residue Vanishing}\\[0.12em]
-      {\scriptsize\color{slate} $\rank(B_{2m}) = m + \rank(D_h)$; \textbf{$d_{p-e} \equiv 0 \pmod p$} (even $H(u)$ residue!)}\\
-      {\scriptsize\color{slate} Centrosymmetric $B^{(+)} \oplus B^{(-)}$ ($p{=}31$: $7/8{+}6/7{=}13$); M\"obius $E_m(u^2)$}
+      {\scriptsize\bfseries $B_{2m}$ Complementary $h{\times}(h{+}1)$ Hankel $D_h$ \& Residue Vanishing}\\[0.12em]
+      {\scriptsize $\rank(B_{2m}) = m + \rank(D_h)$; \textbf{$d_{p-e} \equiv 0 \pmod p$} (even $H(u)$ residue!)}\\
+      {\scriptsize Centrosymmetric $B^{(+)} \oplus B^{(-)}$ ($p{=}31$: $7/8{+}6/7{=}13$); M\"obius $E_m(u^2)$}
     };
 
-    \node[draw=gold, fill=softgold, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v7b2.south west, anchor=north west, text width=7.25cm, inner sep=3.4pt, align=left]
           (v7b3) {
-      {\scriptsize\bfseries\color{gold} Corrected True-CF Across ALL $1{,}124$ Cubic Primes $p \le 20{,}000$}\\[0.12em]
-      {\scriptsize\color{slate} $(z{-}1)^{2m+1}/(z A_{2m})$: $1{,}123/1{,}124$ $\mathrm{mid\_dq}{=}1$ (sole $H_{31}$: $\mathrm{dq}{=}5$, drop $2$)}\\
-      {\scriptsize\color{slate} $37 \le p \le 20{,}000$: \textbf{$\max_{d \ge 10}\mathrm{pq} \le 2$} ($1{:}569$, $2{:}551$, $\ge 3{:}0$!)}
+      {\scriptsize\bfseries Corrected True-CF Across ALL $1{,}124$ Cubic Primes $p \le 20{,}000$}\\[0.12em]
+      {\scriptsize $(z{-}1)^{2m+1}/(z A_{2m})$: $1{,}123/1{,}124$ $\mathrm{mid\_dq}{=}1$ (sole $H_{31}$: $\mathrm{dq}{=}5$, drop $2$)}\\
+      {\scriptsize $37 \le p \le 20{,}000$: \textbf{$\max_{d \ge 10}\mathrm{pq} \le 2$} ($1{:}569$, $2{:}551$, $\ge 3{:}0$!)}
     };
 
-    \node[draw=crimson, fill=softred, rounded corners=3pt, line width=0.8pt,
+    \node[draw=black!80, fill=black!7, rounded corners=3pt, line width=0.8pt,
           below=0.14cm of v7b3.south west, anchor=north west, text width=7.25cm, inner sep=3.4pt, align=left]
           (v7b4) {
-      {\scriptsize\bfseries\color{crimson} Exact Open Barriers Before Asymptotic $4/9 p$ (Thm.~\ref{thm:v7_open_walls})}\\[0.12em]
-      {\scriptsize\color{slate} (1) $C_6$ ceiling $\frac{11}{27} < \frac{4}{9}$ (gap $\frac{1}{27}$); (2) $1/p$ $\mathrm{dq}{=}2$ on $D_h$; (3) $\deg(W_*){=}\varepsilon p$ wall}
+      {\scriptsize\bfseries Exact Open Barriers Before Asymptotic $4/9 p$ (Thm.~\ref{thm:v7_open_walls})}\\[0.12em]
+      {\scriptsize (1) $C_6$ ceiling $\frac{11}{27} < \frac{4}{9}$ (gap $\frac{1}{27}$); (2) $1/p$ $\mathrm{dq}{=}2$ on $D_h$; (3) $\deg(W_*){=}\varepsilon p$ wall}
     };
   \end{scope}
 \end{tikzpicture}
-\caption{Version~7.0 breakthroughs. Panel~(a): Our exact general-density $C_6$ curve $f_{\mathrm{bad}}(u)/3$ (solid forest, intercept $11/27 \approx 0.40741$, initial slope $-2/3$) and purely nonnegative window-$4$ $B_1 + B_2$ lower bound $\frac{31}{81} - \frac{40}{81}u$ (dashed navy) strictly dominate Version~6.0's $\frac{3}{8} - \frac{1}{2}u$ (gold) across the entire density range $u \in [0, 1/3]$, while pinning down the exact $1/27$ real-circle gap below the $4/9$ target (dotted crimson). Panel~(b): Summary of our $-43\%$ to $-48\%$ slashed Weil thresholds, $B_{2m}$ complementary Hankel and residue-vanishing anatomy, corrected $1{,}124$-prime true-CF certification, and the three sharp open barriers.}
+\caption{Version~7.0 breakthroughs in pure monochrome layout. Panel~(a): Our exact general-density $C_6$ curve $f_{\mathrm{bad}}(u)/3$ (bold solid, intercept $11/27 \approx 0.40741$, initial slope $-2/3$) and purely nonnegative window-$4$ $B_1 + B_2$ lower bound $\frac{31}{81} - \frac{40}{81}u$ (densely dashed) strictly dominate Version~6.0's $\frac{3}{8} - \frac{1}{2}u$ (dash-dot) across the entire density range $u \in [0, 1/3]$, while pinning down the exact $1/27$ real-circle gap below the $4/9$ target (densely dotted). Panel~(b): Summary of our $-43\%$ to $-48\%$ slashed Weil thresholds, $B_{2m}$ complementary Hankel and residue-vanishing anatomy, corrected $1{,}124$-prime true-CF certification, and the three sharp open barriers.}
 \label{fig:v7_badrun_and_b2m}
 \end{figure}
 
@@ -3571,29 +3562,411 @@ Version~8.0 permanently breaks the universal $3/8$ ($c \le 2/3$) ceiling across 
   at $65/172$. Reaching $4/9$ unconditionally on $W_* \not\equiv 0$ requires either higher-order Wronskian elimination on $V_E N_6^6$ or breaking the Weight-$4$ ODE ceiling on $H_{(K+1)\times K}^{(1)}(K_{d_*})$.
   \item \textbf{The $W_* \equiv 0$ algebraic jugular ($11/27 \to 4/9$ on $H_\chi$ and $B_{2m}$):} Because $11/27$ is now a proved smooth-realizability obstruction on~$S^1$, and $B_{2m}$ true-CF steps through $p \le 35{,}000$ ($20.33\text{M}$ steps) match random $1/p$ minor vanishing ($1{,}249$ vs.\ $1{,}225.86$), proving $\rank_{\Q(\omega)}(H_\chi) > 4p/9$ or $\rank_{\F_p}(D_h) > p/9$ for all large cubic primes remains the central Diophantine challenge (alongside closing the $O(m^{0.525})$ prime-gap deficit of $H(G_m)$ and uniform $m \ge 27$ Eulerian closure).
 \end{enumerate}
+
+Section~\ref{sec:v9_universal_11_28_and_engine1} resolves the first two fronts decisively and breaks the $11/27$ barrier quantitatively on character partitions: it pushes unrestricted-overlap $L = 2$ decoding past $12A \le 8k + 5p - 5$ to $30A \le 13p + 18k + 3$ (all $p \ge 11$), pushes universal all-primes full-density rigidity past $7/18$ to $28 D_{\min} \ge 11p - 4$ ($0 \le 11U \le p$: $84 D_{\min} \ge 33p - 41U - 12$), and proves explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$.
 \end{theorem}
 
 %=============================================================================
-\section{Lean 4.37.1 Formalization (23 Modules), Verification Scope, and Package Manifest}
+\section{All-Primes \texorpdfstring{$11/28$}{11/28} Rigidity, Arbitrary-Density \texorpdfstring{$18 D_{\min} \ge 8N - p - 3$}{18 Dmin >= 8N - p - 3}, and Quantitative Finitary Capacity Rates}
+\label{sec:v9_universal_11_28_and_engine1}
+%=============================================================================
+\begingroup\emergencystretch=1.8em
+
+Version~8.0 broke the universal $3/8$ wall at $65/172$ and left two concrete algebraic limits plus one analytic frontier: (i)~Case~I rejoined $(4N - p)/8$ at $u = 1/12$, leaving unrestricted-overlap $L = 2$ decoding at $12A \le 8k + 5p - 5$; (ii)~the Case~A bottleneck stood at $65/172 < 7/18$, and arbitrary-density $18 D_{\min} \ge 8N - p - 3$ from $m = 2$ Pad\'e-Hankel was restricted to astronomical primes $p \ge 9 \times 10^{14}$; and (iii)~real-circle $C_6$ walks hit a proved $11/27$ ceiling on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$ with no explicit quantitative $1/2 - o(1)$ capacity rate.
+
+This section resolves all three fronts with zero exceptions in~$\N$. On the algebraic side (Engine~2), fusing the reduced sextic Wronskian with the overlap inequality $g \le H + r$ and the $m = 2$ Pad\'e-Hankel bound $2g \le r + 5H + 2$, introducing $C_0 \cup C_3$ Galois propagation on $S_{\mathrm{sex}}$, annihilating all $4{,}390$ ramified sextic Fourier modes via $6$-coset-averaged $L = 6$ character sums, and certifying all $26{,}372$ primes $p = 6m + 1 \le 650{,}000$ in strict C99 establishes:
+\begin{itemize}
+  \item $\mathbf{18 D_{\min} \ge 8N - p - 3}$ for \textbf{all primes $p \ge 11$ and all densities $0 \le N \le p$} (with unique exception $p = 7, N = 6, D = 2$ in $\Z[\zeta_7]$, hence $\mathbf{18 D_{\min} \ge 8N - p - 5}$ for all $p \ge 5$), upgrading unrestricted-overlap $L = 2$ decoding to $\mathbf{30A \le 13p + 18k + 3}$ (strictly beating $(2/3)k + (5/12)p$ on all $4k > p + 6$);
+  \item $\mathbf{28 D_{\min} \ge 11p - 4}$ ($D_{\min}/p \ge 11/28 \approx 0.392857 > 7/18$, $c \le 6/11 \approx 0.545455$) for \textbf{every prime $p \ge 5$ with zero exceptions}, extending uniformly to $\mathbf{84 D_{\min} \ge 33p - 41U - 12}$ across $0 \le 11U \le p$ ($0 \le u \le 1/11$, strictly dominating $(8N - p)/18$ throughout $0 \le u < 1/11$);
+  \item fourth-centered-diagonal $c_4 \neq 0$ rigidity $\mathbf{5g \le p + 8}$ ($10 D_{\min} \ge 4p - 8$, slope $2/5$) for all $p \ge 11$, explicitly discharging $p = 13$ pure cubic where $c_4 = -b' \neq 0$.
+\end{itemize}
+On the analytic side (Engine~1), we construct a self-contained finitary Popov-Jensen-Marton pipeline (zero weak limits, zero compactness) proving explicit quantitative capacity rates $D_{\min}/p \ge \mathbf{1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})}$ on both $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$, and $\mathbf{O((\log\log\log p)^{3/2}/\sqrt{\log\log p})}$ on general $U^{2 R_1}$-uniform colorings with controlled $U^s$ prefactors, while pinpointing the exact Step-$4$ nilpotent-descent wall for arbitrary non-uniform colorings and proving lower bounds on finite-window LPs.
+
+\subsection{All-Primes Arbitrary-Density \texorpdfstring{$18 D_{\min} \ge 8N - p - 3$}{18 Dmin >= 8N - p - 3} (\texorpdfstring{$p \ge 11$}{p >= 11}), Unique Exception \texorpdfstring{$(7, 6, 2)$}{(7,6,2)}, and \texorpdfstring{$30A \le 13p + 18k + 3$}{30A <= 13p + 18k + 3}}
+
+Let $(A_0, A_1, A_2)$ be a disjoint triple of total size $N = p - U \le p$ in $H_p$ admitting a degree-$D$ polynomial triple $(F, G, F - G)$ over $\Q(\zeta_p)$ with $F, G, F - G$ all nonzero and each $|A_j| \le D$. Write $g := N - 2D$ for the degree gap, $\beta := \deg\gcd_{\F_p}(F, G)$ for the $\pi$-adic common-factor degree, $d := \deg(f_0, g_0)$ for the reduced degree modulo $\pi = \zeta_p - 1$, $H := D - d - \beta \ge 0$ for the Hankel excess, and $r := \deg(f_0 g_0' - g_0 f_0') + 1 \le d$ for the reduced Wronskian order (so $D = d + H + \beta$ and $e := U + \beta$).
+
+\begin{theorem}[All-Primes Arbitrary-Density $18 D_{\min} \ge 8N - p - 3$, Unique Exception $(7, 6, 2)$, and Unrestricted-Overlap $L = 2$ Upgrade (\texttt{Lean25} Thm.~1, Certs.~12 to~14, {\texttt{[]}})]
+\label{thm:v9_arbitrary_density_18D}
+Let $p \ge 5$ be prime and let $(A_0, A_1, A_2)$ be any disjoint $3$-partition of $N \le p$ points of $H_p$ with $|A_j| \le D_{\min}$ ($j = 0, 1, 2$).
+\begin{enumerate}
+  \item \textbf{All primes $p \ge 11$, all densities $0 \le N \le p$:} Unconditionally over $\Q(\zeta_p)$ (and over every split prime field $\F_q$ with $q \equiv 1 \pmod p$ and $q > Q_0(p, k)$),
+  \[
+    \mathbf{18\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; 8\, N - p - 3}.
+  \]
+  \item \textbf{Exact unique exception at $p = 7, N = 6, D = 2$ and universal $p \ge 5$ bound:} Exhaustive search over all $136$ symmetry-reduced $(N, A_0, A_1, A_2)$ pairs at $p = 5$ finds zero violations, and over all $2{,}080$ pairs at $p = 7$ finds exactly $6$ symmetry-reduced violations, ALL with $N = 6, D = 2$ and collapsing to \textbf{one unique $\mathrm{AGL}_1(\F_7) \times S_3$ orbit} (the cubic partition $S_{\mathrm{cub}}$ on $\F_7^*$, omitting $0$). Explicitly, clearing denominators in $F(X) = (X - \zeta_7)(X - \zeta_7^6)$ and $G_0(X) = (X - \zeta_7^2)(X - \zeta_7^5)$ yields degree-$2$ polynomials $F_{\mathrm{sc}}, G_{\mathrm{sc}} \in \Z[\zeta_7][X]$ kernel-certified zero-axiom \texttt{[]} in \texttt{Lean25} Cert.~12 with $18 \cdot 2 = 36 < 8 \cdot 6 - 7 - 3 = 38$ and $18 \cdot 2 = 8 \cdot 6 - 7 - 5$. Consequently,
+  \[
+    \mathbf{18\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; 8\, N - p - 5}
+  \]
+  holds for \textbf{every prime $p \ge 5$ and every $0 \le N \le p$ with zero exceptions}.
+  \item \textbf{Unrestricted-overlap $L = 2$ Reed-Solomon upgrade ($p \ge 11$):} Combining $3A \le p + N + 2s$, $D = k - s$, $s \ge 3A - 2p$, and $18D \ge 8N - p - 3$ (\texttt{Lean25} Thm.~1) yields, for every prime $p \ge 11$, every $1 \le k < p$, and every split field $\F_q$ ($q > Q_0(p, k)$), every $3$-codeword collision in $\RS[\F_q, H_p, k]$ satisfies
+  \[
+    \mathbf{30\, A \;\le\; 13\, p + 18\, k + 3} \qquad \left(\text{i.e.\ } A \le \frac{3}{5}\, k + \frac{13}{30}\, p + \frac{1}{10}\right),
+  \]
+  strictly dominating Theorem~\ref{thm:grand_universal_4N_minus_p}'s $12A \le 8k + 5p$ across the entire nontrivial rate band $4k > p + 6$ ($\rho \in (1/4, 1)$), while matching $p = 7$ at $30A \le 13p + 18k + 5$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $g = N - 2D \le 0$ or $2D \ge p - 1$ (forcing $g \le 1$), then $9g \le p + N + 3$ is immediate. Assume $g \ge 2$ and $2D < p - 1$ (so $p \ge 7$, $r \ge 2$, $2d \le 2D < p - 1$, $r + 3 < p$, $2d + e < p$, and $3d + e \ge p$).
+
+\emph{Non-pure case (all $p \ge 5$, arbitrary $0 \le N \le p$):} The $m = 2$ Pad\'e-Hankel inequality $2g \le r + 5H + 2$, the rigidity bound $2r + 4H + 2g + 2\beta + 1 \le p$ (valid whenever the reduced pair is not in the pure cubic class, including when $\infty$ is a color), and the color root count $N - \beta \le 3d$ (equivalently $6H + 3g + 4\beta \le N$) combine by positive linear multipliers (\texttt{Lean25} Thm.~1) to give $9g + 6\beta \le p + N + 3$, hence $18D \ge 8N - p - 3$.
+
+\emph{Pure cubic class ($p = 6m + 1 \ge 13$, $d = r = (p - 1)/3$):} Suppose for contradiction that $9g > p + N + 3$. Substituting $N = 2D + g$ and $D - \beta = (p - 1)/3 + H$ gives (\texttt{Lean25} Thm.~1)
+\[
+  12\bigl(2(N - \beta) - (p - 1) - 2D\bigr) \;=\; 24g + 24H - 4(p - 1) \;\ge\; p + 11 \;>\; 0
+\]
+for every $p \ge 7$, with $N - \beta > D$. Shifting the unique missing pole to~$0$, for every $u \in \F_p^*$ the cross-determinant $F G^{(u)} - G F^{(u)}$ (degree $\le 2D$) vanishes on more than $2D$ points of $S_0 \cap u^{-1} S_0$, hence vanishes identically. Dividing out $h = \gcd(F, G)$ yields a $\F_p^*$-equivariant coprime pair $(F_*, G_*)$ satisfying $S_{\mathrm{cub}}$ on all of $\F_p^*$ ($S_0 \setminus \mathrm{roots}(h)$ is nonempty since $N - \beta > D \ge \deg h$). Multiplying by $(X - 1)$ gives a full-density $p$-site solution $((X - 1)F_*, (X - 1)G_*)$ of degree $\le D + 1$ with $18 D_{\min}(S_{\mathrm{cub}}) \le 18(D + 1) \le 7p + 14$ (simultaneous vanishing at $X = 1$ is explicitly permitted by both Theorem~\ref{thm:c6_universal_automaton} and Theorem~\ref{thm:v8_hchi_even_series}). Three overlapping ranges close every cubic prime $p \ge 13$:
+\begin{itemize}
+  \item For $p \ge 52{,}000$ (TB) / $18{,}400$ (UR): the $L = 6$ cubic Weil bound of Theorem~\ref{thm:v9_l6_coset_weil_and_universal_11_28} (\texttt{Lean25} Thm.~9, Cert.~13 \texttt{[]}) gives $18 D_{\min}(S_{\mathrm{cub}}) \ge 7p + 15$ (with the complementary branch $D_{\min} \ge (2p - 2)/3$ also giving $18 D_{\min} \ge 12p - 12 \ge 7p + 15$ for all $p \ge 6$).
+  \item For $37 < p \le 650{,}000$: strict C99 certification (\texttt{cert\_\allowbreak wave200a\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 650k.c}) verifies $18\lceil W_{D_{\mathrm{dom}}}(S_{\mathrm{cub}})/3\rceil \ge 7p + 15$ across all $26{,}372$ primes $p = 6m + 1 \le 650{,}000$ with $0$ failures.
+  \item For $13 \le p \le 307$: Theorem~\ref{thm:v8_hchi_even_series} gives $D_{\min}(S_{\mathrm{cub}}) \ge \rank_{\Q(\omega)}(H_\chi)$, and \texttt{Lean25} Cert.~14 (\texttt{[]}) certifies $18\,\rank_{\Q(\omega)}(H_\chi) \ge 7p + 15$ across all cubic primes $13 \le p \le 307$ ($p = 13$: $108 \ge 106$; $p = 19$: $162 \ge 148$; $p = 31$: $234 \ge 232$; $p = 37$: $324 \ge 274$).
+\end{itemize}
+For (3), eliminating $N$ and $s$ via $8(3A - p - 2s) \le 8N \le 18(k - s) + p + 3$ yields $24A \le 9p + 18k - 2s + 3$, and substituting $-2s \le 4p - 6A$ yields $30A \le 13p + 18k + 3$, with $2(13p + 18k + 3) < 5(8k + 5p) \iff 4k > p + 6$.
+\end{proof}
+
+\subsection{Universal All-Primes \texorpdfstring{$28 D_{\min} \ge 11p - 4$}{28 Dmin >= 11p - 4} and High-Density \texorpdfstring{$84 D_{\min} \ge 33p - 41U - 12$}{84 Dmin >= 33p - 41U - 12}}
+
+We now push universal all-primes degree rigidity strictly past both $65/172 = 0.377907$ and $7/18 = 0.388889$ to $\mathbf{11/28 = 0.392857}$ (excess slope $c \le 6/11 \approx 0.545455$) across every prime $p \ge 5$ with zero exceptions, and uniformly across the high-density band $0 \le 11U \le p$.
+
+\begin{theorem}[All $27$ Non-Exceptional Strata, Standalone \texttt{Case~2B[F\_N3]} Infeasibility, Decoupled $U < g$, and $C_0 \cup C_3$ Galois Propagation (\texttt{Lean25} Thms.~3 to~8 \& Cert.~15, {\texttt{[]}})]
+\label{thm:v9_27_branches_and_galois}
+Let $p \ge 7$ be prime, $0 \le 11U \le p$, $N = p - U$, and let $(A_0, A_1, A_2)$ be a disjoint triple with $2D < N - 1$ ($g = N - 2D \ge 2$).
+\begin{enumerate}
+  \item \textbf{Decoupled rigidity trigger across all branches} (\texttt{Lean25} Thm.~7): Independently of $3d = p - 1$, whenever $84D < 33p - 41U - 12$ on $0 \le 11U \le p$, we have $42g = 42(p - U) - 84D > 9p - U + 12 \ge 98U + 12 > 42U$, hence unconditionally
+  \[
+    U < g \qquad \text{and} \qquad 2d + 2e = p + U - g - 2H < p,
+  \]
+  automatically validating the rigidity hypothesis $4r \le 5d + 2e - p - 1$ and Case~II-b across every stratum.
+  \item \textbf{All $27$ feasible non-exceptional strata with $m \le 2$ Pad\'e-Hankel only} (\texttt{Lean25} Thms.~3 to~5 \& Cert.~15 \texttt{[]}): Combining the overlap inequality $g \le H + r$ and the $m = 2$ Pad\'e-Hankel inequality $2g \le r + 5H + 2$ with Theorem~\ref{thm:v8_cubic_disc_sextic_wronskian}'s cubic-discriminant and reduced sextic-Wronskian inequalities across all $28$ non-exceptional branches splits into two parts:
+  \begin{itemize}
+    \item \emph{Standalone algebraic infeasibility of Case~2B[$F_{N3}$]} (\texttt{Lean25} Thm.~6): Expanding $\deg N_6 = d - r + w$ and $k = 3d + e - p$, the condition $3\deg N_6 + e \le 3w + k + 1$ simplifies to $3r \ge p - 1$, whereas $q \ge 0$ ($4r \le 5d + 2e - p - 1$) and $2k \le d$ ($5d + 2e \le 2p$) force $4r \le p - 1$, yielding $4(p - 1) \le 12r \le 3(p - 1)$, impossible for every $p \ge 2$.
+    \item \emph{All $27$ feasible branches dominate $84 D \ge 33p - 41U - 12$:} Every one of the $27$ feasible branches (Case~0: $12D \ge 5p - 5U - 2$; Case~1A: $42D \ge 17p - 21U + 2$; Case~2-I: $45D \ge 19p - 35U - 3$; Case~2-IIa: $90D \ge 37p - 42U - 15$; $12$ Case~2A branches; $11$ Case~2B separation-failure branches) admits an explicit nonnegative-integer Farkas dual certificate kernel-verified literally in \texttt{Lean25} Cert.~15 (\texttt{[]}). The global bottleneck is Case~2A[$M_0 = 2q, t_4$] with Farkas multipliers $(18, 19, 3, 2)$ on $(b \ge 0,\; \text{overlap},\; \text{Pad\'e-}2,\; W_{6, t_4})$, yielding
+    \[
+      \mathbf{84\, D \;\ge\; 33\, p - 41\, U + 2}
+    \]
+    (next tightest: $459D \ge 181p - 222U - 61$ and $114D \ge 45p - 53U + 6$), dominating $84D \ge 33p - 41U - 12$ across all $p \ge 7$ and $0 \le 11U \le p$, and $28D \ge 11p - 4$ at $U = 0$.
+  \end{itemize}
+  \item \textbf{$C_0 \cup C_3$ Galois propagation on $S_{\mathrm{sex}}$ and $\F_p^*$ propagation on $S_{\mathrm{cub}}$} (\texttt{Lean25} Thm.~8): In the only two remaining exceptional classes (pure cubic $S_{\mathrm{cub}}$ and Case~B exact sextic $S_{\mathrm{sex}}$, both forcing $p = 6m + 1$ and $d = (p - 1)/3$, with zero Case~B solutions at $p = 6m + 5$), shifting the unique pole $-\lambda \in E$ to~$0$ leaves $S_0 \subset \F_p^*$ of size $N - \beta$. Multiplication by any $u \in C_0 \cup C_3 = (\F_p^*)^3$ preserves $S_{\mathrm{sex}}$ via a $\mathrm{GL}_2(\Z)$ target action ($\mathrm{id}$ on $C_0$; $(F, G) \mapsto (G - F, G)$ swapping colors $0 \leftrightarrow 2$ and fixing~$1$ on $C_3$). Passing from $\C$ to $\Q(\zeta_p)$ by linear algebra and assuming $84D < 33p - 41U - 12$ forces (\texttt{Lean25} Thm.~8):
+  \[
+    2(N - \beta) - (p - 1) > 2D, \qquad 3\bigl((N - \beta) - (H + \beta)\bigr) > 2(p - 1), \qquad 28(D + 1) \le 11p + 23.
+  \]
+  The first inequality kills the cross-determinant $F G^{(u)} - G F^{(u)} \equiv 0$ for every $u \in C_0 \cup C_3$. Localizing at the discrete valuation ring $R = \Z[\zeta_p]_{(\pi)}$ (UFD $R[X]$) and factoring $F = h F_*$, $G = h G_*$ into $\pi$-primitive factors forces $\deg(F_*, G_*) \ge \deg(F_* \bmod \pi, G_* \bmod \pi) \ge d = (p - 1)/3$, hence $\deg h \le D - d = H + \beta$. By the second inequality, $|S_0 \setminus \mathrm{roots}(h)| \ge (N - \beta) - (H + \beta) > 2(p - 1)/3$, so $S_0 \setminus \mathrm{roots}(h)$ \textbf{must intersect all three} $(p - 1)/3$-element orbits $C_0 \cup C_3$, $C_1 \cup C_4$, $C_2 \cup C_5$ of $C_0 \cup C_3$ on $\F_p^*$. Orbit transitivity propagates exact $S_{\mathrm{sex}}$ agreement across all of $\F_p^*$, and multiplying by $(X - 1)$ produces a full-density $p$-site solution $((X - 1)F_*, (X - 1)G_*)$ of degree $\le D + 1$ with $28 D_{\min}(S_{\mathrm{sex}}) \le 28(D + 1) \le 11p + 23$ (completely eliminating~$\beta$!). The identical inequality yields $28 D_{\min}(S_{\mathrm{cub}}) \le 11p + 23$ for $S_{\mathrm{cub}}$.
+\end{enumerate}
+\end{theorem}
+
+To close $28 D_{\min}(S_{\mathrm{cub}}) \ge 11p + 24$ and $28 D_{\min}(S_{\mathrm{sex}}) \ge 11p + 24$ across all primes $p = 6m + 1 > 307$, we introduce the $6$-coset-averaged $L = 6$ unramified character-sum filter. Define the $8$-clause $S_3$-invariant local indicator $f_6 : \{0, 1, 2\}^6 \to \{0, 1, 2\}$ by
+\[
+  f_6 \;:=\; B_1 + B_2 + B_3 + B_4 + O_5 + O_{6, B_2} + O_{6, G_2, L} + O_{6, G_2, R},
+\]
+scoring maximal bad runs of lengths $1$ to $4$ together with isolated odd bad-run blocks of span $5$ and $6$ (uniquely anchored at index~$1$ by their left-flanking good run). Its mean is $\frac{276}{729} = \frac{92}{243}$, giving $W_{D_{\mathrm{dom}}}/(3p)$ main term $\frac{289}{729} \approx 0.396433 > \frac{11}{28} \approx 0.392857$, and the pointwise bound $2 W_{D_{\mathrm{dom}}}(w) \ge 2n + \sum_{x \in \Z/n\Z} f_6(w[x \dots x + 5])$ holds for every cyclic word of length $n \ge 6$ (kernel-certified \texttt{[]} on all $729$ words of length $6$ in \texttt{Lean25} Cert.~13 and exhaustively verified across all $9{,}477$ words of lengths $6, 7, 8$).
+
+\begin{theorem}[Coset-Averaged $L = 6$ Unramified Weil Closure and Flagship All-Primes $11/28$ Theorem (\texttt{Lean25} Thms.~8 to~10 \& Certs.~13, 14, {\texttt{[]}})]
+\label{thm:v9_l6_coset_weil_and_universal_11_28}
+The following three results close the cubic and sextic exceptional strata across all primes $p \ge 5$ in~$\N$:
+\begin{enumerate}
+  \item \textbf{$729$-point cubic and $46{,}656$-point $6$-coset-averaged sextic $L = 6$ Weil bounds} (\texttt{Lean25} Thm.~9, Cert.~13 \texttt{[]}): Both exceptional families close via exact $\Z[\omega]$ discrete Fourier transforms:
+  \begin{itemize}
+    \item On $S_{\mathrm{cub}}$, exact $\Z[\omega]$ radix-$3$ FFT on $(\Z/3\Z)^6$ ($729$ points, kernel-certified zero-axiom \texttt{[]} via height-$6$ trinary tree in \texttt{Lean25} Cert.~13) yields $242$ nonzero modes, \textbf{$0$ ramified} ($\sum e_j \equiv 0 \pmod 3$), all purely rational, with $(C_{\mathrm{TB}}, K_{\mathrm{TB}}) = (7{,}434,\; 9{,}822)$ and $(C_{\mathrm{UR}}, K_{\mathrm{UR}}) = (4{,}314,\; 12{,}942)$:
+    \begin{align*}
+      729\, N_6(S_{\mathrm{cub}}) &\;\ge\; 276\, p - 7{,}434\, s_p - 9{,}822 \quad (\text{TB}), \\
+      729\, N_6(S_{\mathrm{cub}}) &\;\ge\; 276\, p - 4{,}314\, s_p - 12{,}942 \quad (\text{UR}),
+    \end{align*}
+    where $s_p := \lceil \sqrt{p} \rceil$, forcing $18 D_{\min}(S_{\mathrm{cub}}) \ge 7p + 15$ for all $p \ge 52{,}000$ TB ($18{,}400$ UR) and $28 D_{\min}(S_{\mathrm{cub}}) \ge 11p + 24$ for all $p \ge \mathbf{229{,}000}$ TB ($\mathbf{78{,}800}$ UR).
+    \item On $S_{\mathrm{sex}}$, because $D_{\min}(g^r \cdot S_{\mathrm{sex}}) = D_{\min}(S_{\mathrm{sex}})$ for all $r \in \{0, \dots, 5\}$ (with $r + 3$ swapping colors $0 \leftrightarrow 2$ and fixing~$1$, so $\sum_{r=0}^5 = 2\sum_{r=0}^2$ identically), averaging $N_6(g^r \cdot S_{\mathrm{sex}})$ across all $6$ coset shifts \textbf{annihilates all $4{,}390$ ramified modes ($\sum e_j \not\equiv 0 \pmod 6$) identically}, leaving $2{,}194$ unramified modes ($206$ order-$3$, $1{,}988$ order-$6$, $0$ order-$2$; every mode non-power with $d_{\mathrm{supp}} \ge 2$). Exact $\Z[\omega]$ $46{,}656$-point DFT yields $(C_{\mathrm{TB}}, K_{\mathrm{TB}}) = (772{,}224,\; 728{,}640)$ and $(C_{\mathrm{UR}}, K_{\mathrm{UR}}) = (493{,}248,\; 1{,}007{,}616)$:
+    \[
+      15{,}552\, \sum_{r=0}^2 N_6(g^r \cdot S_{\mathrm{sex}}) \;\ge\; 17{,}664\, p - 772{,}224\, s_p - 728{,}640 \quad (\text{TB}),
+    \]
+    slashing the sextic $11/28$ Weil threshold by $\sim 9\times$ from $5.29\text{M}$ down to monotonic $\mathbf{p \ge 598{,}500}$ TB ($\mathbf{246{,}500}$ UR) in \texttt{Lean25} Thm.~9.
+  \end{itemize}
+  \item \textbf{Complementary Theorem~\ref{thm:c6_universal_automaton} branch} (\texttt{Lean25} Thms.~8 \& 10): Whenever Theorem~\ref{thm:c6_universal_automaton}(1)'s hypothesis $D_{\min} < p - \max_j |A_j|$ fails on $S_{\mathrm{cub}}$ or $S_{\mathrm{sex}}$, since both partitions satisfy $\max_j |A_j| = (p + 2)/3$, we immediately obtain $D_{\min} \ge p - (p + 2)/3 = (2p - 2)/3$, which implies $28 D_{\min} \ge 11p + 24$ (since $56p - 56 \ge 33p + 72 \iff p \ge 6$) and $18 D_{\min} \ge 7p + 15$ for every prime $p \ge 7$.
+  \item \textbf{Flagship All-Primes $11/28$ and High-Density $84D \ge 33p - 41U - 12$ Theorem} (\texttt{Lean25} Thm.~10, Cert.~14 \texttt{[]}): Strict 16-thread C99 certification (\texttt{cert\_\allowbreak wave200a\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 650k.c}, archived in companion release \texttt{v9.0.0}) certifies ALL \textbf{$26{,}372$ primes $p = 6m + 1 \le 650{,}000$} ($+51{,}500$ overlap past $598{,}500$) with $0/26{,}372$ failures (min margins $+61$ at $p = 313$ cubic and $+133$ at $p = 337$ sextic), while all $60$ primes $7 \le p \le 307$ are kernel-certified \texttt{[]} from Pad\'e-Hankel gap bounds in \texttt{Lean25} Cert.~14 (and $p = 5$ has only $U = 0$ with $D_{\min} \ge 2$, $28 \cdot 2 = 56 \ge 51$). Consequently, for \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions} and \textbf{every disjoint $3$-partition $(A_0, A_1, A_2)$ of $N = p - U$ points of $H_p$ with $0 \le 11U \le p$},
+  \[
+    \mathbf{84\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; 33\, p - 41\, U - 12},
+  \]
+  and at full density ($U = 0$, $N = p$),
+  \[
+    \mathbf{28\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; 11\, p - 4},
+  \]
+  giving $D_{\min}/p \ge 11/28 \approx 0.392857$ and $c \le 6/11 \approx 0.545455$. The identical bounds transfer unconditionally to every split prime field $\F_q$ ($q \equiv 1 \pmod p$, $q > Q_0(p, k)$).
+\end{enumerate}
+\end{theorem}
+
+\subsection{Higher Centered Diagonal \texorpdfstring{$c_4 \neq 0$}{c4 != 0} (\texorpdfstring{$2/5$}{2/5} Slope) and Exhaustive \texorpdfstring{$p = 11$}{p = 11} Census}
+
+Moving up the centered reciprocal expansion $g_0/f_0 = z^{-r}(1 + c_2 z^{-2} + c_3 z^{-3} + c_4 z^{-4} + \cdots)$ past $c_2 = c_3 = 0$ pushes the degree slope to $2/5 = 0.40000$, with one delicate small-prime branch at $p = 13$ that requires explicit handling.
+
+\begin{theorem}[Fourth Centered Diagonal $c_4 \neq 0$ ($2/5$ Slope) and $p = 11$ Census (\texttt{Lean25} Thm.~2)]
+\label{thm:v9_c4_diagonal_2_5}
+Let $p \ge 11$ be prime and let $(A_0, A_1, A_2)$ be a disjoint triple of size $N \le p$ whose reduced pair satisfies $c_2 = c_3 = 0$ and $c_4 \neq 0$ in $\F_p$. Then unconditionally
+\[
+  \mathbf{5\, g \;\le\; p + 8}, \qquad \mathbf{10\, D_{\min} \;\ge\; 5\, N - p - 8}
+\]
+(at full density $N = p$: $\mathbf{10\, D_{\min} \ge 4\, p - 8}$, slope $D_{\min}/p \ge 2/5$).
+Furthermore, exhaustive enumeration of all \textbf{$1{,}701$} shift/$S_3$ orbits of $3$-colorings of $\F_{11}$ satisfying $1 \le |A_j| \le 5$ (including all \textbf{$525$} strictly balanced $\{4, 4, 3\}$ orbits) yields \textbf{$0/1{,}701$} reduced pairs with $d \le 4, r \ge 2, c_2 = c_3 = 0$.
+\end{theorem}
+\begin{proof}
+Consider first the pure cubic exceptional class ($3d = p - 1$, $r = d$, centered reciprocal $z^{-d}(1 - b' z^{-d} + \cdots)$). For every prime $p \ge 19$, we have $d = (p - 1)/3 \ge 6 > 4$, so $c_4 = 0$ and the hypothesis $c_4 \neq 0$ excludes the pure cubic class automatically. At $p = 13$, however, $d = r = 4$ gives $c_2 = c_3 = 0$ and $c_4 = -b' \neq 0$, while the non-pure rigidity bound $2r + 4H + 2g + 1 \le p$ can fail (e.g.\ at $H = 0, g = 3$, $2 \cdot 4 + 6 + 1 = 15 > 13$). We discharge $p = 13$ directly from the color root count $6H + 3g \le N \le 13$: since $H \ge 0$, $3g \le 13$ forces $g \le 4$, whence $5g \le 20 < 21 = 13 + 8$ (\texttt{Lean25} Thm.~2).
+
+In all remaining cases, the reduced pair is non-pure and obeys $2r + 4H + 2g + 1 \le p$. If $g \le 3H + 4$, combining $2(g \le 3H + 4)$ with $6H + 3g \le N \le p$ yields $5g \le N + 8 \le p + 8$. Otherwise $g > 3H + 4$: the $j = 4$ centered diagonal argument yields pole multiplicity $a \ge 4$, $b \le \lfloor H/4 \rfloor$, and $2g \le r - H + 6\lfloor H/4 \rfloor + 6$, hence $4g \le 2r + H + 12$; combining with $2r + 4H + 2g + 1 \le p$ gives $6g + 3H \le p + 11$, which implies $5g \le p + 8$ for every $p \ge 11$ (\texttt{Lean25} Thm.~2). For $S_{\mathrm{sex}}$, $g_0/f_0 = z^{-q}(1 + \mu z^{-2q})^{-1}$ satisfies $c_1 = c_2 = c_3 = 0$ and $c_{2q} = -\mu \neq 0$ ($p = 13$ has $q = 2, c_4 \neq 0$, discharged above; $p \ge 19$ has $c_4 = 0$).
+\end{proof}
+
+\subsection{Engine~1: Quantitative Finitary Capacity Rates on Character and \texorpdfstring{$U^s$}{Us}-Uniform Partitions}
+
+Real-circle $C_6$ walks stall at $11/27$ (Theorem~\ref{thm:v8_s1_obstruction}), and prior ergodic-theoretic compactness arguments gave only qualitative $D_{\min} \ge (\frac{1}{2} - o(1))p$ with zero explicit rate. We now build a fully finitary analytic pipeline directly on $\F_p$ (zero weak limits, zero compactness) that breaks $11/27$ and $4/9$ all the way to $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$.
+
+\begin{theorem}[Exact Finitary Popov Profile, Unit-Constant Entire Extension, and Punctured-Window Rigidity (\texttt{Lean25} Thm.~11)]
+\label{thm:v9_engine1_primitives}
+Let $p \ge 5$ be prime and $c : \F_p \to \{0, 1, 2\}$ any $3$-coloring.
+\begin{enumerate}
+  \item \textbf{Exact Popov/Kronecker solution profile} (\cite{Popov1972}, \texttt{Lean25} Thm.~11): For any $m$-coordinate rational site-constraint system $U_x \subseteq \C^m$ on $\mu_p$, the $\C[X]$-module of admissible polynomial vectors is free of rank~$m$ with minimal row degrees $d_1 \le \cdots \le d_m$ summing to $\sum_x \operatorname{codim}(U_x)$. Hence for every $0 \le k < p$,
+  \[
+    \nu_p(k) \;=\; \sum_{j=1}^{m} (k + 1 - d_j)_+, \qquad \nu_p(k) - \nu_p(k - 1) \;=\; \#\{j : d_j \le k\},
+  \]
+  holding with zero asymptotic error directly on $\F_p$ (for $m = 2$, $d_1 + d_2 = p$ and $d_1 = D_{\min}$).
+  \item \textbf{$p$-independent unit-constant entire extension and cross-determinant:} Fix $\eta \in (0, 1/4)$, $r := (1 - \eta)/2$, $d := \lfloor r p \rfloor$, and suppose $D_{\min} \le (1/2 - \eta)p$. For each affine reindexing $c^{(a, b)}(x) := c(b + ax)$ ($(a, b) \in \F_p^* \times \F_p$), let $R^{(a, b)}$ be the orthogonal projection in $(\C^2)^{\F_p}$ onto admissible degree-$\le d$ pairs and $Z^{(a, b)} := \operatorname{tr} R^{(a, b)}(0, 0) \in [0, 2]$. Then $\mathbb{E}_{a, b}[Z^{(a, b)}] = \nu_p(d)/p \ge \eta/2$, so $\Pr[Z^{(a, b)} \ge \eta/4] \ge \eta/8$. For any $(a, b) \in E_{\mathrm{hi}} := \{Z^{(a, b)} \ge \epsilon_0\}$ ($0 < \epsilon_0 \le \eta/8$), taking the larger coordinate column $v^{(a, b), l} = R^{(a, b)} e_{(0, l)}$, normalizing $u^{(a, b)} := v^{(a, b), l}/\|v^{(a, b), l}\|_{\ell^2}$, and demodulating by $e^{-\pi i d x / p}$ yields an entire vector $(f(z), g(z))$ satisfying
+  \[
+    |f(z)|^2 + |g(z)|^2 \;\le\; \frac{d + 1}{p}\, e^{2\pi r |\Im z|} \;\le\; e^{2\pi r |\Im z|} \qquad (\forall\, z \in \C)
+  \]
+  with constant~$1$ independent of~$p$, $\|u^{(a, b)}(0)\|_2 \ge \sqrt{Z^{(a, b)}/2}$, and at every site $j \in \F_p$ the exact orthogonal-projection diagonal inequality
+  \[
+    |f(j)|^2 + |g(j)|^2 \;=\; \|u^{(a, b)}(j)\|_2^2 \;\le\; Z^{(a, b + aj)}.
+  \]
+  By the $2 \times 2$ Cauchy-Schwarz/Lagrange identity (\texttt{Lean25} Thm.~11), the cross-determinant $W(z) := f_1(z) g_2(z) - g_1(z) f_2(z)$ of any two $(a_1, b_1), (a_2, b_2) \in E_{\mathrm{hi}}$ obeys $|W(z)| \le e^{2\pi r |\Im z|}$ on all of~$\C$. If $c^{(a_1, b_1)}(0) \neq c^{(a_2, b_2)}(0)$, then $|W(0)| \ge \epsilon_0 / (2\sqrt{2})$. If their words disagree on at most $d_H \le 2m$ positions in $[-R_1, R_1] \setminus \{0\}$, monotone-integral Jensen on $|z| \le R_1$ forces
+  \[
+    2(m + 1)\Bigl(1 + \log\frac{R_1}{m + 1}\Bigr) \;\ge\; 2\eta R_1 - \log\frac{2\sqrt{2}}{\epsilon_0}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Explicit Quantitative Capacity Rates on $S_{\mathrm{cub}}$, $S_{\mathrm{sex}}$, and $U^s$-Uniform Colorings]
+\label{thm:v9_engine1_quantitative_rates}
+Let $c : \F_p \to \{0, 1, 2\}$ be a $3$-coloring whose $(2R_1 + 1)$-term affine progression law $\mu_p^{(R_1)}$ satisfies $d_{\mathrm{TV}}(\mu_p^{(R_1)}, \mathrm{Unif}(\{0, 1, 2\}^{2R_1 + 1})) \le \delta_{\mathrm{TV}}$.
+\begin{enumerate}
+  \item \textbf{Cubic and sextic character partitions:} Unconditionally as $p \to \infty$ over primes $p = 6m + 1$,
+  \[
+    \mathbf{D_{\min}\!\bigl(\Q(\zeta_p);\, S_{\mathrm{cub}}\bigr),\; D_{\min}\!\bigl(\Q(\zeta_p);\, S_{\mathrm{sex}}\bigr) \;\ge\; \left(\frac{1}{2} - O\!\left(\frac{(\log\log p)^{3/2}}{\sqrt{\log p}}\right)\right) p},
+  \]
+  and the identical bound holds for every fixed-order-$m$ multiplicative character partition.
+  \item \textbf{General $U^{2 R_1}(\F_p)$-uniform colorings:} If the color indicators $f_j = \mathbf{1}_{A_j}$ satisfy the explicit $s$-prefactor Gowers decay $\|f_j - \bar{f}_j\|_{U^s(\F_p)} \le C^s p^{-c/2^s}$ for absolute constants $C, c > 0$ (satisfied by multiplicative characters with $\|\chi\|_{U^s(\F_p)} \le 2 p^{-1/2^{s+1}}$), then
+  \[
+    \mathbf{D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr) \;\ge\; \left(\frac{1}{2} - O\!\left(\frac{(\log\log\log p)^{3/2}}{\sqrt{\log\log p}}\right)\right) p}.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Suppose $D_{\min} \le (1/2 - \eta)p$ with $\eta \in (0, 1/4)$. We derive a contradiction once $\delta_{\mathrm{TV}}$ is sufficiently small.
+
+\emph{Step~1 (Single-function perturbed weighted Jensen applied to both $f$ and $g$):} Set
+\[
+  R_2 \;:=\; \lceil 120 \log(100/\eta) \rceil \;\ge\; 719, \qquad \epsilon_0 \;:=\; \frac{\eta}{32 R_2^2}\, e^{-14 R_2} \;<\; \frac{\eta}{8}.
+\]
+Suppose $S \subseteq ([-R_2, R_2] \cap \Z) \setminus \{0\}$ ($m := |S| \le 2 R_2$) satisfies the \emph{weighted Jensen condition}
+\[
+  W(S) \;:=\; \sum_{k \in S} \log\frac{R_2}{|k|} \;\ge\; \frac{7}{6} R_2,
+\]
+and $|f(k)|, |g(k)| \le \sqrt{\epsilon_0}$ for every $k \in S$. Let $P_S(z)$ be the Lagrange interpolant of $f$ on~$S$. For each $k \in S$ with $a$ elements of $S$ below~$k$ and $b = m - 1 - a$ above~$k$, the denominator satisfies $\prod_{j \in S \setminus \{k\}} |k - j| \ge a! b! \ge (m - 1)!/2^{m - 1}$, while $\prod_{j \in S \setminus \{k\}} |z - j| \le (2 R_2)^{m - 1}$ on $|z| \le R_2$. Using the elementary power-series inequality $(4 R_2)^{m - 1}/(m - 1)! < e^{4 R_2}$ (valid for all $m \ge 1, R_2 \ge 1$),
+\[
+  \max_{|z| \le R_2} |P_S(z)| \;\le\; 2 R_2 \sqrt{\epsilon_0}\, \frac{(4 R_2)^{m - 1}}{(m - 1)!} \;<\; 2 R_2 \cdot \frac{\sqrt{\eta}}{\sqrt{32} R_2}\, e^{-7 R_2} \cdot e^{4 R_2} \;<\; e^{-2 R_2}.
+\]
+Then $h(z) := f(z) - P_S(z)$ is entire, vanishes on~$S$, and obeys $|h(z)| \le e^{\pi r |\Im z|} + e^{-2 R_2} \le 2 e^{\pi r |\Im z|}$ on $|z| = R_2$. Applying Jensen's formula on $|z| \le R_2$ gives
+\[
+  \log|h(0)| + W(S) \;\le\; \frac{1}{2\pi}\int_0^{2\pi} \log\!\bigl(2 e^{\pi r R_2 |\sin\theta|}\bigr)\,d\theta \;=\; \log 2 + 2r R_2 \;<\; \log 2 + R_2.
+\]
+Subtracting $W(S) \ge \frac{7}{6}R_2$ yields $|h(0)| \le 2 e^{-R_2/6}$, hence $|f(0)| \le 2 e^{-R_2/6} + e^{-2 R_2} < \sqrt{\eta/16}$ (since $R_2/6 \ge 20\log(100/\eta)$). Applying the identical argument to $g(z)$ yields $|g(0)| < \sqrt{\eta/16}$, so $\|u(0)\|_2 = \sqrt{|f(0)|^2 + |g(0)|^2} < \sqrt{\eta/8}$.
+
+\emph{Step~2 (Marton concentration at $R_1 = O(\eta^{-2}\log^3(1/\eta))$):} Partition $E_{\mathrm{hi}}$ by $c^{(a, b)}(0) \in \{0, 1, 2\}$ into $A_0, A_1, A_2$, and choose $j_*$ maximizing $\nu(A_j)$ (where $\nu$ is the uniform probability on $\F_p^* \times \F_p$; $\nu(A_{j_*}) \ge \eta/24$). Set $\tau := \frac{\eta}{400(2 R_2 + 1)}$. Under $\mathrm{Unif}(\{0, 1, 2\}^{2 R_1 + 1})$, Marton's transportation inequality~\cite{Marton1986} shows that if $\nu(A_j) \ge \tau + \delta_{\mathrm{TV}}$ for some $j \neq j_*$, then there exist $(a_1, b_1) \in A_{j_*}$ and $(a_2, b_2) \in A_j$ with Hamming distance
+\[
+  d_H\bigl(w_1, w_2\bigr) \;\le\; \sqrt{\frac{2 R_1 + 1}{2}}\left(\sqrt{\log\frac{30}{\eta}} + \sqrt{\log\frac{1}{\tau}}\right) \;=\; O\!\bigl(\sqrt{R_1 \log(1/\eta)}\bigr).
+\]
+Choosing $R_1 = \lceil C_0 \eta^{-2} \log^3(1/\eta) \rceil$ for a suitable absolute constant $C_0$ (using $\log(2\sqrt{2}/\epsilon_0) = O(R_2) = O(\log(1/\eta))$) violates Theorem~\ref{thm:v9_engine1_primitives}(2)'s Jensen lower bound. Thus $\nu(A_j) < \tau + \delta_{\mathrm{TV}}$ for both $j \neq j_*$.
+
+\emph{Step~3 (Weighted-Jensen Hoeffding contradiction):} Consider the weighted sum $W_{a, b} := \sum_{1 \le |j| \le R_2} \mathbf{1}[c(b + aj) \neq j_*]\log(R_2/|j|)$. Under i.i.d.\ $\mathrm{Unif}(\{0, 1, 2\})$, Stirling's bound gives mean
+\[
+  \mu \;=\; \frac{4}{3}\sum_{k=1}^{R_2} \log\frac{R_2}{k} \;\ge\; \frac{4}{3} R_2 - \frac{2}{3}\log(2\pi R_2) - 1,
+\]
+so for $R_2 \ge 719$ we have $\mu - \frac{7}{6} R_2 > \frac{1}{7} R_2$. Moreover, the sum of squared weights satisfies
+\[
+  \sum_{1 \le |j| \le R_2} \Bigl(\log\frac{R_2}{|j|}\Bigr)^2 \;=\; 2\sum_{k=1}^{R_2} \Bigl(\log\frac{R_2}{k}\Bigr)^2 \;\le\; 2\int_0^{R_2}\Bigl(\log\frac{R_2}{x}\Bigr)^2\,dx \;=\; 4 R_2.
+\]
+By Hoeffding's inequality,
+\[
+  \Pr_{\mathrm{Unif}}\!\left[W < \frac{7}{6} R_2\right] \;\le\; \exp\!\left(-\frac{2 (R_2/7)^2}{4 R_2}\right) \;=\; \exp\!\left(-\frac{R_2}{98}\right) \;<\; \frac{\eta}{100}
+\]
+(also bounded by $\exp(-R_2/128)$ for all $R_2 \ge 60$, and verified numerically strictly $< \eta/100$ across $\eta = 10^{-2} \dots 10^{-10}$ in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}). Whenever $\delta_{\mathrm{TV}} \le \tau$, the union bound leaves at least $\frac{\eta}{8} - \frac{\eta}{100} - \delta_{\mathrm{TV}} - (2 R_2 + 1)(2\tau + 2\delta_{\mathrm{TV}}) > \frac{\eta}{16} > 0$ pairs $(a, b)$ where simultaneously $Z^{(a, b)} \ge \eta/4$ (hence $\|u^{(a, b)}(0)\|_2 \ge \sqrt{\eta/8}$), $W_{a, b} \ge \frac{7}{6}R_2$, and every $j \in [-R_2, R_2] \setminus \{0\}$ with $c(b + aj) \neq j_*$ lies outside $E_{\mathrm{hi}}$ (hence $|f(j)|, |g(j)| \le \sqrt{Z^{(a, b+aj)}} < \sqrt{\epsilon_0}$). Step~1 then forces $\|u^{(a, b)}(0)\|_2 < \sqrt{\eta/8}$, contradiction.
+
+\emph{Step~4 (Inversion to explicit rates):}
+(1)~For $S_{\mathrm{cub}}$ ($m = 3$) and $S_{\mathrm{sex}}$ ($m = 6$, via data processing through the $2$-to-$1$ map $\phi_6 : \Z/6\Z \to \{0, 1, 2\}$), Weil's character-sum bound~\cite{Weil1948} gives $\delta_{\mathrm{TV}} \le m^{2 R_1 + 1}(2 R_1 + 1)/\sqrt{p}$. Requiring $\delta_{\mathrm{TV}} \le \tau$ holds whenever $R_1 \le c_1 \log p$. Setting $\eta = C_1 (\log\log p)^{3/2}/\sqrt{\log p}$ makes $R_1 = O(\eta^{-2}\log^3(1/\eta)) = O(\frac{1}{8 C_1^2}\log p) \le c_1 \log p$.
+(2)~For $U^{2 R_1}$-uniform colorings with $\|f_j - \bar{f}_j\|_{U^s} \le C^s p^{-c/2^s}$, the Generalized von Neumann theorem gives $\delta_{\mathrm{TV}} \le (3C)^{2 R_1 + 1} p^{-c / 2^{2 R_1}}$. Requiring $\delta_{\mathrm{TV}} \le \tau$ holds once $R_1 \le c_2 \log\log p$; inverting $R_1 = O(\eta^{-2}\log^3(1/\eta)) \le c_2 \log\log p$ yields the sharp exponent $\eta = O\bigl((\log\log\log p)^{3/2}/\sqrt{\log\log p}\bigr)$.
+\end{proof}
+
+\subsection{Arbitrary Non-Uniform Colorings: Exact Step-4 Obstruction, LP Lower Bounds, and Version~9.0 Synthesis}
+
+Extending Theorem~\ref{thm:v9_engine1_quantitative_rates} to arbitrary non-uniform colorings via $U^{s_1 + 1}(\F_p)$ arithmetic regularity~\cite{GreenTao2010,LengSahSawhney2024} finitizes cleanly through Steps~1 to~3 and isolates one sharp irreducible barrier in Step~4.
+
+\begin{theorem}[Finitary Reduction Through Step~3, Exact Step-4 Feedback Wall, and Finite-Window LP Lower Bounds]
+\label{thm:v9_step4_obstruction_and_lb}
+For arbitrary $3$-colorings $c : \F_p \to \{0, 1, 2\}$, the finitary arithmetic-regularity pipeline exhibits three sharp structural properties:
+\begin{enumerate}
+  \item \textbf{Steps~1 to~3 finitize with explicit $L^1$-modulus of continuity:} At fixed $s_1 = 2R_1 - 1 = O(\eta^{-2}\log^3(1/\eta))$, decomposing $f = f_{\mathrm{str}} + f_{\mathrm{sml}} + f_{\mathrm{unf}}$ on an $s_1$-step nilmanifold $G/\Gamma$ of complexity $M_1$ makes the conditional law of $(c(b + aj))_{|j| \le R_1}$ given $P_{a, b} \in \mathcal{M} = \widetilde{G}/\widetilde{\Gamma}$ a product measure. Fiberwise Marton concentration eliminates the ambiguity set~$B$ at fixed $s_1$ and proves the high-diagonal predictor $\widetilde{Y}(P)$ is locally constant on $A_{\mathrm{hi}}$ at scale $\delta_{\mathrm{cont}} = \Omega(\eta / (M_1^{C s_1} R_1^{s_1 + 1}))$, yielding a thickened extension $\widehat{Y} : \mathcal{M} \to \{0, 1, 2, *\}$ with explicit $L^1$-modulus $\Pr[\widehat{Y}(uP) \neq \widehat{Y}(P)] \le O(D_{\mathcal{M}} d(u, 1)/\delta_{\mathrm{cont}})$.
+  \item \textbf{Irreducible Step-4 feedback obstruction (nilpotent descent $H_{s_1} \subseteq \cdots \subseteq H_0$):} Quantitative equidistribution on an ergodic fiber $\mathcal{M}_\gamma$ at step size $\tau = c\Delta \delta_{\mathrm{cont}}/D_{\mathcal{M}}$ demands a window radius $R^{(k)} \gg \mathrm{poly}(M_1, 1/\tau) \gg M_1(s_1)$. Sites $j \in [-R^{(k)}, R^{(k)}]$ with $0 < Z^{(a, b + aj)} < \epsilon_{\mathrm{hi}}$ are neither forced to match $\widehat{Y}$ nor exact zeros of $W$; controlling them via perturbed Lagrange-Jensen requires $Z^{(a, b + aj)} < \epsilon_{\mathrm{lo}} := e^{-C R^{(k)}}$, feeding back into $s_1 \ge \frac{1}{\eta}\log(1/\epsilon_{\mathrm{lo}}) \gg M_1(s_1)$. Introducing a pigeonhole gap $[\epsilon_{\mathrm{lo}}, \epsilon_{\mathrm{hi}})$ of density $\mu_{\mathrm{gap}}$ fails the $K(\epsilon_{\mathrm{hi}}) = O(1/\tau)$ union bound because $Z^{(a, b)}$ depends jointly on $a$ and~$b$ (Galois $\sigma_{a^{-1}}$ is non-unitary on $\C^p$), depriving $I_{\mathrm{gap}}(a, b)$ of two-transitivity Chebyshev concentration.
+  \item \textbf{Explicit finite-window LP lower bounds:} Two explicit colorings establish sharp window-size lower bounds:
+  \begin{itemize}
+    \item \emph{Prime-cycle witness $X^{(31)}$:} The affine law of $S_{\mathrm{cub}}$ on $\F_{31}$ ($D_{\min} = 13$, $\eta = 5/62$, $d = 14$, $\nu_{31}(14) = 2$) satisfies every shift, invertible stride ($\gcd(h, 31) = 1$ for $2 \le h \le 15$), and two-transitivity variance constraint with $\mathbb{E}[H_R] \ge 2/31 > 0$ for all $1 \le R \le 15$, proving $N(3, 5/62) \ge 16$.
+    \item \emph{$3$-Arc Bohr coloring $c(x) = \lfloor 3x/p \rfloor$:} Attains exact $D_{\min} = (p - 1)/2$ across $p = 7 \dots 43$, yet places $3a \bmod p$ within $p/(10R)$ of~$0$ for an $\Omega(1/R)$ fraction of $(a, b) \in \F_p^* \times \F_p$, yielding exact period-$3$ windows on $[-R, R]$. On any period-$3$ word, the explicit band-limited witness $f_0(j) = \sin(\pi j/3)\,\mathrm{sinc}(0.05 j)$, $f_1(j) = \sin(\pi(j - 1)/3)\,\mathrm{sinc}(0.05 j)$ satisfies every site constraint with $H_N(\text{period-}3) \ge 0.068$ independently of~$N$, proving $\mathbb{E}[H_R] \ge \Omega(1/R)$ and hence $R(\eta) \ge \Omega(1/\eta)$ even for $1$-step rotations.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Left panel: Version 9.0 Partial-Density Dominance across u in [0, 1/3]
+  \begin{scope}[xshift=0cm, x=18.0cm, y=21.2cm]
+    \begin{scope}[shift={(0.02, -0.20)}]
+      \node[font=\footnotesize\bfseries, anchor=west] at (-0.015, 0.436) {(a) Version~9.0 Universal Density Envelope};
+      % Shaded v9 gain over v7 (3/8 - u/2) across [0, 1/3]
+      \fill[black!10]
+        (0.0, 0.39286) to (0.09091, 0.34848) to (0.33333, 0.24074)
+        to (0.33333, 0.20833) to (0.0, 0.37500) to (0.0, 0.39286);
+
+      \foreach \x/\lbl in {0.0/{$0$}, 0.09091/{$1/11$}, 0.16667/{$1/6$}, 0.25/{$1/4$}, 0.33333/{$1/3$}} {
+        \draw[black!22, thin, densely dotted] (\x, 0.20) to (\x, 0.415);
+        \draw[black] (\x, 0.197) to (\x, 0.203);
+        \node[below] at (\x, 0.196) {\lbl};
+      }
+      \foreach \y/\lbl in {0.20/{$0.20$}, 0.25/{$0.25$}, 0.30/{$0.30$}, 0.35/{$0.35$}, 0.40/{$0.40$}} {
+        \draw[black!22, thin, densely dotted] (0.0, \y) to (0.345, \y);
+        \draw[black] (-0.004, \y) to (0.004, \y);
+        \node[left] at (-0.005, \y) {\lbl};
+      }
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.20) to (0.358, 0.20) node[right, font=\scriptsize\bfseries] {$u$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.20) to (0.0, 0.422);
+      \node[anchor=east, font=\scriptsize\bfseries] at (-0.006, 0.420) {$D/p$};
+
+      % v9 High-Density: (33 - 41 u)/84 on [0, 1/11] (bold solid black)
+      \draw[black, line width=1.55pt] (0.0, 0.39286) to (0.09091, 0.34848);
+      % v9 Arbitrary-Density: (7 - 8 u)/18 on [0, 1/3] (solid black)
+      \draw[black, line width=1.15pt] (0.09091, 0.34848) to (0.33333, 0.24074);
+      \draw[black!70, densely dashed, line width=0.85pt] (0.0, 0.38889) to (0.09091, 0.34848);
+      % v8 Case A: (65 - 81 u)/172 on [0, 1/12] (dash-dot)
+      \draw[black!60, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=0.95pt] (0.0, 0.37791) to (0.08333, 0.33866);
+      % v7 (3 - 4 u)/8 on [0, 1/3] (dotted)
+      \draw[black!55, densely dotted, line width=1.05pt] (0.0, 0.37500) to (0.33333, 0.20833);
+
+      % Legend box upper right
+      \draw[black!60, fill=white, line width=0.45pt, rounded corners=1.5pt] (0.140, 0.342) rectangle (0.352, 0.416);
+      \draw[black, line width=1.5pt] (0.148, 0.405) to (0.175, 0.405);
+      \node[anchor=west, font=\tiny\bfseries] at (0.178, 0.405) {v9: $(33{-}41u)/84$ ($u \le \frac{1}{11}$)};
+      \draw[black, line width=1.05pt] (0.148, 0.388) to (0.175, 0.388);
+      \node[anchor=west, font=\tiny] at (0.178, 0.388) {v9: $(7{-}8u)/18$ ($p \ge 11$)};
+      \draw[black!60, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=0.95pt] (0.148, 0.371) to (0.175, 0.371);
+      \node[anchor=west, font=\tiny] at (0.178, 0.371) {v8: $(65{-}81u)/172$ ($u < \frac{1}{12}$)};
+      \draw[black!55, densely dotted, line width=1.05pt] (0.148, 0.354) to (0.175, 0.354);
+      \node[anchor=west, font=\tiny] at (0.178, 0.354) {v7: $(3{-}4u)/8$};
+
+      \fill[black] (0.0, 0.39286) circle (1.9pt);
+      \fill[black] (0.09091, 0.34848) circle (1.8pt);
+      \node[anchor=south west, font=\scriptsize\bfseries] at (0.008, 0.394) {$\frac{11}{28}$};
+      \draw[black!70, thin] (0.09091, 0.34848) to (0.072, 0.318);
+      \node[anchor=north east, font=\scriptsize] at (0.088, 0.318) {$(\frac{1}{11}, \frac{23}{66})$};
+    \end{scope}
+  \end{scope}
+
+  % Right panel: Monochrome Version 9.0 Dual-Engine Architecture
+  \begin{scope}[xshift=7.45cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.98) {(b) Version~9.0 Dual-Engine Proof Architecture};
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          anchor=north west, text width=7.40cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v9b1) at (0, 4.68) {
+      {\bfseries 1. Universal All-Primes $11/28$ \& High-Density Band (\texttt{Lean25} Thms.~3 to~10)}\\[0.10em]
+      $27$ literal Farkas duals (Cert.~15 \texttt{[]}) + \texttt{Case~2B[F\_N3]} infeasible + decoupled $U < g$\\
+      $C_0 \cup C_3$ Galois prop.\ + $6$-coset-avg $L{=}6$ Weil ($p_0{=}598.5\text{k}$ TB) + $26{,}372$ C99 $\le 650\text{k}$
+    };
+
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v9b1.south west, anchor=north west, text width=7.40cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v9b2) {
+      {\bfseries 2. Arbitrary-Density $18D \ge 8N{-}p{-}3$ ($p \ge 11$) \& $30A \le 13p{+}18k{+}3$ (Thm.~1)}\\[0.10em]
+      Collapsed from $p \ge 9{\times}10^{14}$ to $p \ge 11$; unique cex $(7,6,2)$ in $\Z[\zeta_7]$ (Cert.~12 \texttt{[]})\\
+      Universal $p \ge 5$: $18D \ge 8N{-}p{-}5$; beats $\frac{2}{3}k + \frac{5}{12}p$ across all $4k > p + 6$
+    };
+
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v9b2.south west, anchor=north west, text width=7.40cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v9b3) {
+      {\bfseries 3. Fourth Diagonal $c_4 \neq 0$ ($2/5$) \& $p{=}11$ Census (\texttt{Lean25} Thm.~2)}\\[0.10em]
+      $5g \le p + 8$ for all $p \ge 11$ (explicit $p{=}13$ pure-cubic discharge; $p \ge 19$ has $c_4 = 0$)\\
+      $0/1{,}701$ orbits ($1 \le |A_j| \le 5$; $525$ balanced $\{4,4,3\}$) at $p{=}11$ with $c_2 = c_3 = 0$
+    };
+
+    \node[draw=black!80, fill=black!7, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v9b3.south west, anchor=north west, text width=7.40cm, inner sep=3.4pt, align=left, font=\scriptsize\raggedright]
+          (v9b4) {
+      {\bfseries 4. Engine~1 Quantitative Finitary Capacity Rates \& Step-4 Wall (Thm.~11)}\\[0.10em]
+      Weighted Jensen ($R_2{=}\lceil 120\log(100/\eta)\rceil$, tail ${<}e^{-R_2/98}$) + Marton:\\
+      $S_{\mathrm{cub}}/S_{\mathrm{sex}}$: $\frac{1}{2}{-}O\bigl((\log\log p)^{3/2}/\sqrt{\log p}\bigr)$;\; Step-$4$ wall\\
+      $U^s$-uniform: $O\bigl((\log\log\log p)^{3/2}/\sqrt{\log\log p}\bigr)$ ($C^s p^{-c/2^s}$)
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Version~9.0 breakthroughs in pure monochrome academic layout. Panel~(a): The Version~9.0 universal lower envelope (solid bold $84D \ge 33p - 41U - 12$ on $0 \le u \le 1/11$ joining solid $18D \ge 8N - p - 3$ on $u \in [1/11, 1/3]$) strictly dominates both Version~8.0 (dash-dot, $65/172$) and Version~7.0 (dotted, $(3 - 4u)/8$) across the entire density range $u \in [0, 1/3]$, lifting full-density rigidity to $11/28 \approx 0.3929$. Panel~(b): The four audited pillars of Version~9.0, formalized in \texttt{Lean25} ($15$ theorems/certificates, $4$ genuinely zero-axiom~\texttt{[]}).}
+\label{fig:v9_universal_11_28}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Version~8.0 to Version~9.0 quantitative leap across universal full-density rigidity, arbitrary-density $L = 2$ decoding, fourth-diagonal structure, and finitary quantitative capacity rates.}
+\label{tab:v9_leap}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\toprule
+\textbf{Regime / Metric} & \textbf{Version~8.0 Record} & \textbf{Version~9.0 Unconditional Upgrade} & \textbf{Verification} \\
+\midrule
+Universal full density ($N = p$, all $p \ge 5$) & $172D_{\min} \ge 65p - 70$ ($0.37791p$, $c \le 42/65$) & \textbf{$28 D_{\min} \ge 11p - 4$} ($\frac{11}{28} \approx 0.39286p$, $\mathbf{c \le 6/11 \approx 0.54545}$, ZERO exceptions in~$\N$) & \texttt{Lean25} Thms.~3 to~10, Certs.~13 to~15 + C99 $650\text{k}$ \\
+High-density partial ($N = p - U$, $0 \le 11U \le p$) & Strict gain on $0 \le u < 1/12$ only & \textbf{$84 D_{\min} \ge 33p - 41U - 12$} across all $p \ge 5$, strictly dominating $(8N - p)/18$ on $0 \le u < 1/11$ & \texttt{Lean25} Thms.~3 to~10, Cert.~15 (\texttt{[]}) + Py exact \\
+Arbitrary density ($0 \le N \le p$) \& $L = 2$ RS & $8D_{\min} \ge 4N - p - 3$; $12A \le 8k + 5p - 5$ & \textbf{$18 D_{\min} \ge 8N - p - 3$} (all $p \ge 11$; unique cex $(7,6,2)$ in $\Z[\zeta_7]$; $18D \ge 8N{-}p{-}5$ all $p \ge 5$); \textbf{$30A \le 13p + 18k + 3$} ($4k > p + 6$) & \texttt{Lean25} Thm.~1, Certs.~12 to~14 (\texttt{[]}) + C99 $650\text{k}$ \\
+Fourth centered diagonal ($c_4 \neq 0$) & Stopped at $c_2, c_3 \neq 0$ & \textbf{$5g \le p + 8$} ($10D_{\min} \ge 4p - 8$, $2/5$ slope, all $p \ge 11$; $p = 13$ pure cubic explicitly discharged); $0/1{,}701$ orbits at $p = 11$ & \texttt{Lean25} Thm.~2 + Py exact \\
+Character / $U^s$ capacity rates (Engine~1) & $C_6$ stalled at $11/27$; qualitative $o(p)$ only & \textbf{Finitary Popov-Jensen-Marton:} $S_{\mathrm{cub}}, S_{\mathrm{sex}} \ge (\frac{1}{2} - O(\frac{(\log\log p)^{3/2}}{\sqrt{\log p}}))p$; $U^s$-uniform: $O(\frac{(\log\log\log p)^{3/2}}{\sqrt{\log\log p}})$ & Analytic proof (Thm.~\ref{thm:v9_engine1_quantitative_rates}) + \texttt{Lean25} Thm.~11 + Py exact \\
+Arbitrary non-uniform colorings (Engine~1) & Uncontrolled recursive termination & Steps~1 to~3 finitized with explicit $\delta_{\mathrm{cont}}$; exact Step-4 nilpotent-descent wall isolated; $N(3, 5/62) \ge 16$ & Analytic proof (Thm.~\ref{thm:v9_step4_obstruction_and_lb}) + Py exact \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Sharpened Version~9.0 Open Frontiers]
+\label{thm:v9_open_walls}
+Version~9.0 upgrades universal all-primes degree rigidity past $7/18$ to $11/28$ ($28 D_{\min} \ge 11p - 4$, zero exceptions for $p \ge 5$), extends arbitrary-density $18 D_{\min} \ge 8N - p - 3$ and unrestricted-overlap $L = 2$ decoding $30A \le 13p + 18k + 3$ down to every prime $p \ge 11$, and establishes the first explicit quantitative $1/2 - o(1)$ capacity rates on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$. Three sharply isolated problems remain \textbf{OPEN}:
+\begin{enumerate}
+  \item \textbf{Breaking $11/28$ toward $2/5$ and $4/9$ on non-exceptional $W_* \not\equiv 0$:} The global algebraic bottleneck sits at \texttt{Case~2A[M0=2q, t4]} ($84D \ge 33p - 41U + 2$, slope $11/28$). Surpassing $11/28$ unconditionally requires either Pad\'e-Hankel bounds at $m \ge 3$ with controlled small-prime closure or a sharper elimination bound on the Hankel excess $H = D - d - \beta$.
+  \item \textbf{Quantitative finitary $1/2 - o(1)$ capacity for arbitrary non-uniform colorings:} Overcoming Theorem~\ref{thm:v9_step4_obstruction_and_lb}(2)'s Step-$4$ feedback wall requires replacing $z$-thresholding with an $L^2$-ergodic-component or Popov-module descent acting directly on exact algebraic vanishing~$Y^\#$, avoiding the $\epsilon_{\mathrm{lo}} = e^{-C R^{(k)}}$ blowup.
+  \item \textbf{Deterministic polynomial-size finite fields and $H_\chi$ / $B_{2m}$ effective rank:} Lowering the characteristic-$0$-to-$\F_q$ split-prime threshold below $Q_0(p, k) = 2^{k^2(p-1)/3}$ and proving an effective polynomial-margin bound $\rank_{\Q(\omega)}(H_\chi) > 4p/9$ for all large cubic primes remain open Diophantine challenges.
+\end{enumerate}
+\end{theorem}
+\endgroup
+
+
+%=============================================================================
+\section{Lean 4.37.1 Formalization (24 Modules), Verification Scope, and Package Manifest}
 \label{sec:formal}
 %=============================================================================
 
 \paragraph{Honest verification scope.}
 To keep the boundary between analytical proof, formal kernel checking, and exact computation transparent, our verification architecture consists of three distinct layers:
 \begin{enumerate}
-  \item \textbf{Analytical, cyclotomic, and arithmetic proofs (Sections~\ref{sec:prelim} to~\ref{sec:v8_universal_65_172}):}
-  All infinite-field and analytic steps are proved in the manuscript, including cyclotomic-field transfers to split prime fields $\F_q$ ($q > Q_0(p,k)$), Kummer cyclotomic-unit independence, Dirichlet $L$-value exhaustion, Kronecker's theorem, Mittag-Leffler contour integration, Baker-Harman-Pintz and Dusart prime-gap bounds, Weil's character-sum estimate, Jacobi's complementary minor theorem, formal residue calculus, smooth realization on~$S^1$, Kummer Gauss-sum valuation splitting, and asymptotic Parseval-Weil limits.
-  \item \textbf{Machine-checked Lean~4.37.1 modules ($23$ bundled files in \texttt{anc/}):}
-  \begingroup\emergencystretch=1.2em
-  Twenty-three standalone, zero-import Lean~4.37.1 modules (Table~\ref{tab:lean}) formalize and kernel-check \textbf{$327$ named non-vacuous theorems and kernel \texttt{rfl}/\texttt{decide} certificates} ($121$ with empty axiom set \texttt{[]}, $1$ with \texttt{[propext]}, and $205$ with standard \texttt{[propext, Classical.choice, Quot.sound]}; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero warnings, zero \texttt{set\_option} directives across \texttt{Lean15} to \texttt{Lean24}, and $23/23$ external \texttt{leanchecker} PASS). They formally verify the exact ring and polynomial identities, combinatorial backtrack and surplus bounds, Dyson's involution and Pollard's theorem in $\Z/p\Z$, Fourier-discrepancy and LP dual certificates, all-$m$ Eulerian coprimality inequalities, Von Staudt-Clausen and Adams index bounds, $21$-step Pocklington primality chains ($61$-digit $O_{17}$, $80$-digit $E_{19}$), Sylvester-Hilbert index and valuation algebra, the Two-Case Berlekamp-Massey rank bridge, Cubic-Wronskian and nonlinear ODE identities, the $C_6$ local Taylor multiplicity reduction, the $6$-state automaton coupled-chain law, the Exact Bad-Run Block Identity, cubic-discriminant and sextic-resolvent identities, all $24$ Case~A and Case~B-fail LP dual certificates, the $81$-term window-$5$ cubic Fourier certificate and arbitrary-$r$ Galois-averaged Weil threshold, complementary $\max_j|A_j|$ and $0 \le u < 1/12$ crossover bounds, real edge-by-edge $C_6$ walks for $p \in \{31, 37, 43\}$, the general-rank ($r \le q$) Sherman-Morrison splitting theorem, and exact finite-field/integer determinant and adjugate certificates. They do not claim an end-to-end Mathlib formalization of Weil's theorem or algebraic number theory.
-  \endgroup
-  \item \textbf{Exact rational Python verifiers (bundled) and standalone C99 certifiers (GitHub companion release \texttt{v8.0.0}):}
-  Eighteen zero-dependency pure-\texttt{Fraction} Python verifiers and zero-shared-code auditors in \texttt{anc/*.py} cross-check all rational identities, series dualities, walk realizations, general-rank Sherman-Morrison inverses, and finite certificates under \texttt{python3 -W error} with zero violations, while nineteen standalone C99 certifiers carry out the exhaustive finite-range sweeps ($500{,}000$-order VSC sweep, $15.69\text{M}$ Case~$3$ triples across $300$ primes $11 \le p \le 2{,}003$, $4{,}338$ $C_6$ primes $p \le 90{,}000$, $14{,}959$ cubic/sextic primes $p \le 350{,}000$, $2{,}556$ arbitrary-$r$ window-$5$ cubic primes $p \le 50{,}000$, and $1{,}851$ true-$B_{2m}$-CF cubic primes $p \le 35{,}000$).
+  \item \textbf{Analytical, cyclotomic, and arithmetic proofs (Sections~\ref{sec:prelim} to~\ref{sec:v9_universal_11_28_and_engine1}):}
+  All infinite-field and analytic steps are proved in the manuscript, including cyclotomic-field transfers to split prime fields $\F_q$ ($q > Q_0(p,k)$), Kummer cyclotomic-unit independence, Dirichlet $L$-value exhaustion, Kronecker's theorem, Mittag-Leffler contour integration, Baker-Harman-Pintz and Dusart prime-gap bounds, Weil's character-sum estimate, Jacobi's complementary minor theorem, formal residue calculus, smooth realization on~$S^1$, Kummer Gauss-sum valuation splitting, $C_0 \cup C_3$ DVR localization in $\Z[\zeta_p]_{(\pi)}$, asymptotic Parseval-Weil limits, and the entire Engine~1 complex-analytic pipeline (entire extensions, weighted Lagrange-Jensen, Marton concentration, Gowers $U^s$ Generalized von Neumann, and Green-Tao / Leng-Sah-Sawhney arithmetic regularity).
+  \item \textbf{Machine-checked Lean~4.37.1 modules ($24$ zero-import files + audit harness in \texttt{anc/}):}
+  {\emergencystretch=1.8em
+  Twenty-four standalone, zero-import Lean~4.37.1 modules (Table~\ref{tab:lean}) formalize and kernel-check \textbf{$342$ named non-vacuous theorems and kernel \texttt{rfl}/\texttt{decide} certificates} ($125$ with empty axiom set \texttt{[]}, $1$ with \texttt{[propext]}, and $216$ with standard \texttt{[propext, Classical.choice, Quot.sound]}; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero warnings, zero \texttt{set\_option} directives across \texttt{Lean15} to \texttt{Lean25}, and $24/24$ external \texttt{leanchecker} PASS), accompanied by \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean} exercising every theorem and branch on genuine prime and nonzero-$U$ witnesses. In Version~9.0, \texttt{Lean25} kernel-checks the arbitrary-density $18D \ge 8N - p - 3$ and $30A \le 13p + 18k + 3$ reductions, the $c_4 \neq 0$ $2/5$ bound including the explicit $p = 13$ pure-cubic discharge, all $27$ non-exceptional $m \le 2$ branch bounds together with their literal nonnegative-integer Farkas dual multipliers (Cert.~15 \texttt{[]}), standalone \texttt{Case~2B[F\_N3]} infeasibility, decoupled $U < g$ and $2d + 2e < p$, $C_0 \cup C_3$ propagation and complementary $(2p - 2)/3$ inequalities, monotonic $L = 6$ integer-$s_p$ Weil thresholds, the exact $\Z[\zeta_7]$ $(p=7, N=6, D=2)$ counterexample (Cert.~12 \texttt{[]}), the $729$-point $L = 6$ cubic $\Z[\omega]$ radix-$3$ FFT and pointwise bad-run check (Cert.~13 \texttt{[]}), all $60$ small primes $7 \le p \le 307$ (Cert.~14 \texttt{[]}), and the Engine~1 finite-difference Popov and integer $2 \times 2$ Cauchy-Schwarz identities. \emph{Explicit formalization boundary:} \texttt{Lean25} does \emph{not} kernel-verify (i)~the $46{,}656$-point $6$-coset-averaged sextic $S_{\mathrm{sex}}$ DFT (verified in exact $\Z[\omega]$ integer arithmetic in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py} and taken as a hypothesis in \texttt{Lean25} Thm.~9), (ii)~the $211{,}572$ Pad\'e-Hankel gap profiles for $7 \le p \le 307$ (imported as certified table data in Cert.~14 and independently recomputed on $p = 7 \dots 23$ in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}), (iii)~the $26{,}372$-prime C99 certification $307 < p \le 650{,}000$, or (iv)~any complex-analytic, probabilistic, or additive-combinatorial component of Engine~1 (proved analytically in Section~\ref{sec:v9_universal_11_28_and_engine1} and numerically cross-checked in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}).\par}
+  \item \textbf{Exact Python verifiers (bundled) and standalone C99 certifiers (GitHub companion release \texttt{v9.0.0}):}
+  {\emergencystretch=1.8em
+  Nineteen zero-dependency Python verifiers and zero-shared-code auditors in \texttt{anc/*.py} cross-check all exact rational identities, Farkas duals, $729$- and $46{,}656$-point $\Z[\omega]$ DFTs, exhaustive $p = 5, 7, 11$ searches, Popov profiles, and Engine~1 weighted-Jensen Hoeffding numerics under \texttt{python3 -W error} with zero violations, while twenty standalone C99 certifiers carry out the exhaustive finite-range sweeps ($500{,}000$-order VSC sweep, $15.69\text{M}$ Case~$3$ triples across $300$ primes $11 \le p \le 2{,}003$, $4{,}338$ $C_6$ primes $p \le 90{,}000$, $14{,}959$ cubic/sextic primes $p \le 350{,}000$, $2{,}556$ arbitrary-$r$ window-$5$ cubic primes $p \le 50{,}000$, $1{,}851$ true-$B_{2m}$-CF cubic primes $p \le 35{,}000$, and all $26{,}372$ cubic/sextic primes $p = 6m + 1 \le 650{,}000$ in \texttt{cert\_\allowbreak wave200a\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 650k.c}).\par}
 \end{enumerate}
 
 \begin{table}[t!]
 \centering
-\caption{Complete inventory of all twenty-three standalone zero-import Lean~4.37.1 formalization modules ($327$ named non-vacuous theorems/certificates, $121$ genuinely zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $23/23$ \texttt{leanchecker} PASS).}
+\caption{Complete inventory of all twenty-four standalone zero-import Lean~4.37.1 formalization modules ($342$ named non-vacuous theorems/certificates, $125$ genuinely zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $24/24$ \texttt{leanchecker} PASS).}
 \label{tab:lean}
 \fontsize{6.7pt}{7.6pt}\selectfont
 \setlength{\tabcolsep}{2.5pt}
@@ -3626,15 +3999,16 @@ Lean21\_BeyondThreeEighths\newline AndC6Cubic & $18$ & Universal $C_6$ Taylor re
 Lean22\_BadRunBlockAnd\newline B2mComplementary\newline Hankel & $15$ & Exact Bad-Run Identity ($L{=}3..6$ + $108$ BFS), slope $-2$, slashed $B_1{+}B_2$ Weil ($p_0{=}994$/$2551$ cub, $36272$/$45940$ sex, $273$-key link), $D_h$, $d_{p-e}{\equiv}0$, $p{=}31$ true-CF $\mathrm{dq}{=}5$, $s{=}8$ $\F_3/\F_5$ & $6$: \texttt{[]}; $9$: std \\
 \midrule
 Lean24\_UniversalBeyond\newline ThreeEighthsV8 & $18$ & Cubic-discriminant \& sextic-resolvent identities, $24$ Case~A/B-fail duals, $1$-pt Lipschitz, $81$-term win-$5$ $W_*{\equiv}0$ ($p_0{=}38{,}825$/$15{,}394$), $0 \le u < \frac{1}{12}$, compl.\ $\max|A_j|$, $172D_{\min} \ge 65p{-}70$, real $6$-walk Cert.~16, $H_\chi$ ($r{\le}q$) Sherman-Morrison \& $\F_4$, even $H(u)$ & $8$: \texttt{[]}; $10$: std \\
+Lean25\_Wave200A\_Quantitative\newline EffectiveRS & $15$ & All-primes $18D \ge 8N{-}p{-}3$ ($p{\ge}11$) \& $30A \le 13p{+}18k{+}3$, $c_4{\neq}0$ ($p{=}13$ cubic), $27$ literal Farkas duals (Cert.~15), \texttt{F\_N3} infeasible, decoupled $U{<}g$, $C_0{\cup}C_3$ prop., compl.\ $(2p{-}2)/3$, $L{=}6$ $729$-DFT (Cert.~13), $\Z[\zeta_7]$ cex (Cert.~12), $60$ primes (Cert.~14), $28D \ge 11p{-}4$, Popov/CS & $4$: \texttt{[]}; $11$: std \\
 \midrule
-\normalfont\bfseries Total ($23$ Modules) & \textbf{$327$} & \normalfont\bfseries Zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, $23/23$ \texttt{leanchecker} PASS & \normalfont\bfseries $121$ \texttt{[]}, $1$ \texttt{[propext]}, $205$ std \\
+\normalfont\bfseries Total ($24$ Modules) & \textbf{$342$} & \normalfont\bfseries Zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, $24/24$ \texttt{leanchecker} PASS & \normalfont\bfseries $125$ \texttt{[]}, $1$ \texttt{[propext]}, $216$ std \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \begingroup\emergencystretch=1.5em
 \paragraph{Package manifest and reproducibility protocol.}
-Because HexagonMath's \texttt{anc/} extension allowlist accepts \texttt{.lean}, \texttt{.py}, and \texttt{.json} files (and excludes \texttt{.c}), the HexagonMath source archive \texttt{plain-\allowbreak rs-\allowbreak beyond-\allowbreak johnson-\allowbreak prime-\allowbreak subgroups.zip} bundles all \textbf{$42$ allowed files}: \texttt{main.tex} at the archive root, all \textbf{$23$ standalone Lean~4.37.1 modules} (Table~\ref{tab:lean}), and all \textbf{$18$ exact rational Python verifiers and auditors} (\texttt{anc/\allowbreak verify\_\allowbreak wave137\_\allowbreak exact.py} through \texttt{anc/\allowbreak verify\_\allowbreak wave168\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave183\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave190\_\allowbreak exact.py}, together with \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave158\_\allowbreak 159.py}, \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave164.py}, and \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave168.py}). All \textbf{$19$ standalone C99 certifiers} are archived alongside the complete build and SHA-256 manifest in the public companion release \url{https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v8.0.0}:
+Because HexagonMath's \texttt{anc/} extension allowlist accepts \texttt{.lean}, \texttt{.py}, and \texttt{.json} files (and excludes \texttt{.c}), the HexagonMath source archive \texttt{plain-\allowbreak rs-\allowbreak beyond-\allowbreak johnson-\allowbreak prime-\allowbreak subgroups.zip} bundles all \textbf{$45$ allowed files}: \texttt{main.tex} at the archive root, all \textbf{$24$ standalone zero-import Lean~4.37.1 modules} (Table~\ref{tab:lean}), the non-vacuity audit harness \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean}, and all \textbf{$19$ exact Python verifiers and auditors} (\texttt{anc/\allowbreak verify\_\allowbreak wave137\_\allowbreak exact.py} through \texttt{anc/\allowbreak verify\_\allowbreak wave168\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave183\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave190\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}, together with \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave158\_\allowbreak 159.py}, \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave164.py}, and \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave168.py}). All \textbf{$20$ standalone C99 certifiers} are archived alongside the complete build and SHA-256 manifest in the public companion release \url{https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v9.0.0}:
 \begin{center}
 \footnotesize\ttfamily
 \begin{tabular}{@{}ll@{}}
@@ -3647,7 +4021,7 @@ certify\_cubic\_cosets\_p1000\_c99.c & hostile\_c99\_check\_168.c \\
 certify\_bernoulli\_hankel\_general\_c99.c & certify\_c6\_sextic\_cubic\_350000.c \\
 certify\_allm\_twosided\_c99.c & sweep\_b2m\_cf\_35000.c \\
 certify\_exhaustive\_p11\_p13\_c99.c & cert\_wave190\_w0\_window5.c \\
-certify\_K2\_K3\_K4\_10000\_c99.c & \\
+certify\_K2\_K3\_K4\_10000\_c99.c & cert\_wave200a\_cubic\_sextic\_650k.c \\
 \end{tabular}
 \end{center}
 An independent referee can verify every machine-checked claim from scratch via four commands:
@@ -3656,11 +4030,11 @@ An independent referee can verify every machine-checked claim from scratch via f
   Reproduces the A4 manuscript from \texttt{plain-\allowbreak rs-\allowbreak beyond-\allowbreak johnson-\allowbreak prime-\allowbreak subgroups.zip} with zero errors, zero warnings, and zero overfull or underfull hboxes.
   \item \texttt{for f in anc/verify\_wave*\_exact.py anc/hostile\_audit\_wave*.py;}\\
   \texttt{do python3 -W error "\$f"; done}\\
-  Runs all eighteen bundled zero-dependency exact Python verifiers and auditors with zero warnings and zero violations.
+  Runs all nineteen bundled zero-dependency exact Python verifiers and auditors with zero warnings and zero violations.
   \item \texttt{lean -R anc -o <mod>.olean anc/<mod>.lean \&\& LEAN\_PATH=. leanchecker <mod>}\\
-  Run across all twenty-three bundled modules in Table~\ref{tab:lean}, verifies all $327$ non-vacuous theorems ($121$ zero-axiom \texttt{[]}) and prints exact axiom footprints via \texttt{\#print axioms}.
+  Run across all twenty-four bundled modules in Table~\ref{tab:lean} (plus \texttt{LEAN\_PATH=. lean anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean}), verifies all $342$ non-vacuous theorems ($125$ zero-axiom \texttt{[]}) and prints exact axiom footprints via \texttt{\#print axioms}.
   \item \texttt{clang -O3 -Wall -Wextra -Werror -std=c99 anc/<cert>.c -o <cert> -lm -pthread}\\
-  Run inside the companion release \texttt{v8.0.0}, compiles all nineteen strict C99 certifiers with zero warnings to regenerate the finite-range sweeps above.
+  Run inside the companion release \texttt{v9.0.0}, compiles all twenty strict C99 certifiers with zero warnings to regenerate the finite-range sweeps above.
 \end{enumerate}
 \endgroup
 
@@ -3720,6 +4094,11 @@ G.~Frobenius,
 \emph{\"Uber die Bernoullischen Zahlen und die Eulerschen Polynome},
 Sitzungsberichte der K\"oniglich Preussischen Akademie der Wissenschaften (1910), pp.~809-847.
 
+\bibitem{GreenTao2010}
+B.~Green and T.~Tao,
+\emph{An arithmetic regularity lemma, an associated counting lemma, and applications},
+in \emph{An Irregular Mind}, Bolyai Society Mathematical Studies \textbf{21}, Springer, Berlin, 2010, pp.~261-334.
+
 \bibitem{GuoZhang2023}
 Z.~Guo and Z.~Zhang,
 \emph{Randomly punctured Reed-Solomon codes achieve the list decoding capacity over polynomial-size alphabets},
@@ -3740,6 +4119,16 @@ L.~Kronecker,
 \emph{Zwei S\"atze \"uber Gleichungen mit ganzzahligen Coefficienten},
 Journal f\"ur die reine und angewandte Mathematik \textbf{53} (1857), pp.~173-175.
 
+\bibitem{LengSahSawhney2024}
+J.~Leng, A.~Sah, and M.~Sawhney,
+\emph{Quasipolynomial bounds for the inverse theorem for the Gowers $U^{s+1}[N]$-norm},
+arXiv:2402.17994 [math.CO], 2024.
+
+\bibitem{Marton1986}
+K.~Marton,
+\emph{A simple distance measure for the space of probability distributions},
+Annals of Probability \textbf{14} (1986), no.~4, pp.~1362-1365.
+
 \bibitem{Massey1969}
 J.~L.~Massey,
 \emph{Shift-register synthesis and BCH decoding},
@@ -3759,6 +4148,11 @@ Proceedings of the Cambridge Philosophical Society \textbf{18} (1914), pp.~29-30
 J.~M.~Pollard,
 \emph{A generalisation of the theorem of Cauchy and Davenport},
 Journal of the London Mathematical Society (2) \textbf{8} (1974), no.~3, pp.~460-462.
+
+\bibitem{Popov1972}
+V.~M.~Popov,
+\emph{Invariant description of linear, time-invariant controllable systems},
+SIAM Journal on Control \textbf{10} (1972), no.~2, pp.~252-264.
 
 \bibitem{ReedSolomon1960}
 I.~S.~Reed and G.~Solomon,

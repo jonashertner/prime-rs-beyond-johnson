@@ -2,7 +2,7 @@
   "upload_type": "publication",
   "publication_type": "preprint",
   "access_right": "open",
-  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal Degree Rigidity Past 3/8, Sign-Tuple Walks, and Hankel Structure for Plain Reed-Solomon Codes (v8.0.0)",
+  "title": "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 11/28 Rigidity, Quantitative Finitary Capacity, and Hankel Structure for Plain Reed-Solomon Codes (v9.0.0)",
   "creators": [
     {
       "name": "Hertner, Jonas",
@@ -10,7 +10,7 @@
       "orcid": "0009-0009-4575-8521"
     }
   ],
-  "description": "Audited 88-page v8.0.0 monograph, 23 standalone zero-import Lean 4.37.1 modules (327 non-vacuous theorems, 121 empty axiom footprint [], 1 [propext], 205 standard, zero sorry, zero native_decide, zero custom axioms, 23/23 external leanchecker verified), 18 zero-dependency pure-Fraction Python verifiers and auditors, and 19 strict C99 certifiers studying plain Reed-Solomon codes RS[F_q, H_p, k] on prime-order multiplicative subgroups H_p. Breaks the 3/8 degree barrier unconditionally across every prime p >= 5 in N with zero exceptions: every full-density disjoint three-partition of H_p obeys 172 D_min >= 65 p - 70 (D_min/p >= 65/172 = 0.377907 > 3/8, c <= 42/65 = 0.646154 < 2/3), via cubic-discriminant divisibility, a reduced sextic Wronskian, Galois-averaged window-5 (81-term) cubic character sums for arbitrary recolorings (0/2,556 C99 fails <= 50,000), complementary max|A_j| branches, and C99 certification of all 14,959 primes p = 6m + 1 <= 350,000, strictly beating (4N - p)/8 throughout 0 <= u < 1/12. Proves the sharp 11/27 smooth-realizability obstruction on S^1 via S_3-equivariant balanced optimal C_6 walks (kernel-checked in Lean24 Cert 16), proves general-rank (r <= q) characteristic-zero Galois splitting D_min >= rank_{Q(omega)}(H_chi), derives the exact even-series rational formula H(u) = 2/((4-u^2)^{h+1} E_m(u^2)) mod u^p, refutes rational hypergeometric continued fractions, and certifies true continued fractions across 1,851 cubic primes <= 35,000. Code license: Apache-2.0; manuscript license: CC BY 4.0.",
+  "description": "98 pages, 9 figures, 16 tables, 27 references (v9.0.0). Headline upgrades over v8.0.0: (1) Universal all-primes full-density rigidity 28 D_min >= 11p - 4 (D_min/p >= 11/28 = 0.392857, c <= 6/11, zero exceptions for p >= 5) and high-density 84 D_min >= 33p - 41U - 12 (0 <= 11U <= p) via 27 literal Farkas duals, standalone Case 2B[F_N3] infeasibility, C_0 u C_3 Galois propagation, 6-coset-averaged unramified L = 6 Weil bounds (p_0 = 598,500 TB / 246,500 UR), and 26,372-prime C99 certification (p <= 650,000, 0 fails); (2) Arbitrary-density 18 D_min >= 8N - p - 3 for all p >= 11 (unique Z[zeta_7] exception p = 7, N = 6, D = 2; hence 18 D_min >= 8N - p - 5 for all p >= 5), upgrading unrestricted-overlap L = 2 decoding to 30A <= 13p + 18k + 3 (4k > p + 6); (3) Fourth-diagonal c_4 != 0 bound 5g <= p + 8 (2/5 slope, all p >= 11, p = 13 pure cubic discharged; 0/1,701 orbits at p = 11); (4) Finitary Popov-Jensen-Marton capacity rates D_min/p >= 1/2 - O((log log p)^{3/2}/sqrt(log p)) on S_cub and S_sex and O((log log log p)^{3/2}/sqrt(log log p)) for U^s-uniform colorings, isolating the Step-4 nilpotent-descent wall. Archive split: plain-rs-beyond-johnson-prime-subgroups.zip bundles all 45 HexagonMath-allowed files (main.tex + 24 zero-import Lean 4.37.1 modules, 342 theorems: 125 [], 1 propext, 216 standard, 0 sorry, 24/24 leanchecker PASS + NonVacuityAudit_Lean25.lean + 19 exact Python verifiers; 0 .c files). All 20 strict C99 certifiers and the full build are archived at https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v9.0.0. AI research tools assisted with exploration, scripting, Lean 4 drafting, auditing, and typesetting; the author verified and takes full responsibility for all proofs, code, and claims.",
   "license": "cc-by-4.0",
   "keywords": [
     "Reed-Solomon codes",
@@ -20,8 +20,8 @@
     "Chebotarev's theorem",
     "Bernoulli-Hankel matrices",
     "nonlinear ODEs",
-    "sign-tuple walks",
     "Weil character sums",
+    "Gowers uniformity",
     "Lean 4 formalization"
   ],
   "related_identifiers": [

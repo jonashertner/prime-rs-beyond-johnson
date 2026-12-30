@@ -1,8 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this manuscript, Lean 4 formalization, or verification code, please cite it as below."
 type: software
-title: "Beyond the Johnson Bound on Prime-Order Subgroups: Universal Degree Rigidity Past 3/8, Sign-Tuple Walks, and Hankel Structure for Plain Reed-Solomon Codes"
-version: "8.0.0"
+title: "Beyond the Johnson Bound on Prime-Order Subgroups: Universal 11/28 Rigidity, Quantitative Finitary Capacity, and Hankel Structure for Plain Reed-Solomon Codes"
+version: "9.0.0"
 date-released: "2026-12-30"
 license: Apache-2.0
 repository-code: "https://github.com/jonashertner/prime-rs-beyond-johnson"
@@ -11,7 +11,7 @@ authors:
     given-names: "Jonas"
     affiliation: "Independent Researcher, Zurich, Switzerland"
     email: "jonashertner@pm.me"
-    orcid: "https://orcid.org/0009-0009-4575-8521"
+    orcid: "0009-0009-4575-8521"
 keywords:
   - "Reed-Solomon codes"
   - "Johnson bound"
@@ -20,6 +20,6 @@ keywords:
   - "Chebotarev's theorem"
   - "Bernoulli-Hankel matrices"
   - "nonlinear ODEs"
-  - "sign-tuple walks"
   - "Weil character sums"
+  - "Gowers uniformity"
   - "Lean 4 formalization"
