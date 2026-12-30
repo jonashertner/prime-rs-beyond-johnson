@@ -115,12 +115,12 @@
 \vspace*{-0.6em}
 \begin{center}
   {\fontsize{14.8pt}{18.5pt}\selectfont\bfseries Beyond the Johnson Bound on Prime-Order Subgroups:\\[0.10em]
-  Universal $11/28$ Rigidity, Quantitative Finitary Capacity,\\[0.10em]
+  Universal $35/88$ Rigidity, Asymmetric Jet Contact, Capacity,\\[0.10em]
   and Hankel Structure for Plain Reed-Solomon Codes}\\[0.70em]
   {\large Jonas Hertner}\\[0.20em]
   {\normalsize Independent Researcher}\\[0.12em]
   {\small \texttt{jonashertner@pm.me} \quad $\cdot$ \quad ORCID: \texttt{0009-0009-4575-8521}}\\[0.30em]
-  {\normalsize December~2026}
+  {\normalsize 30~December~2026}
 \end{center}
 
 \vspace{0.25em}
@@ -130,9 +130,9 @@ For decades, deterministic list decoding for plain Reed-Solomon codes stopped at
 
 The landscape splits sharply across regimes. Over polynomial-size fields, a three-monomial line collapses proximity gaps below $\sqrt{kn}$ (saturating $\mathbb{F}_{2347}$ on $H_{23}$), while a Ceva identity refutes Order-4 MDS on every $H_n$ ($n\ge 7$). On prime $H_p$, Fourier-Pollard bounds yield $c\le 0.7443$, Eulerian coprimality settles orders $m=2,\dots,26$ (three sporadic peaks $p\in\{31,41,43\}$), Bernoulli denominators push every $m\ge 12$ past Johnson (37 orders classified), Sylvester-Hilbert rigidity achieves $c=0$ in basic geometric cases, and $C_6$ walks hit a sharp smooth $S^1$ ceiling at $11/27$.
 
-Fusing cubic-discriminant elimination, reduced sextic Wronskians, Pad\'e-Hankel $m=2$ bounds, $C_0\cup C_3$ Galois propagation, 6-coset-averaged unramified $L=6$ Weil bounds, and 26,372-prime C99 certification ($p\le 650{,}000$), we prove three unconditional all-primes theorems over $\mathbb{Q}(\zeta_p)$ and split $\mathbb{F}_q$ ($q>2^{k^2(p-1)/3}$): (1) every full-density partition obeys $28D_{\min}\ge 11p-4$ ($D_{\min}/p\ge 11/28\approx 0.3929$, $c\le 6/11$) for every prime $p\ge 5$ with zero exceptions, extending to $84D_{\min}\ge 33p-41U-12$ on $0\le 11U\le p$; (2) every arbitrary-density triple obeys $18D_{\min}\ge 8N-p-3$ for all $p\ge 11$ (unique exception $p=7,N=6,D=2$; hence $18D_{\min}\ge 8N-p-5$ for all $p\ge 5$), upgrading unrestricted-overlap $L=2$ decoding to $30A\le 13p+18k+3$ ($4k>p+6$); and (3) fourth-diagonal $c_4\neq 0$ forces $5g\le p+8$ ($2/5$ slope, all $p\ge 11$). On the analytic side, a finitary Popov-Jensen-Marton pipeline proves explicit capacity rates $D_{\min}/p\ge 1/2-O((\log\log p)^{3/2}/\sqrt{\log p})$ on cubic and sextic character partitions and $O((\log\log\log p)^{3/2}/\sqrt{\log\log p})$ for $U^s$-uniform colorings, while isolating the exact Step-4 nilpotent-descent wall.
+Introducing asymmetric $(6,10,4)$ jet contact forms ($2g\le 4H+r+10$) with zero-factoring composite-ring $(9,15,6)$ closures, reduced sextic Wronskians, $C_0\cup C_3$ Galois propagation, $L=7$/$L=8$ coset-averaged Weil bounds, and C99 certification of all 222,256 sextic primes past Textbook Weil ($p\le 6{,}500{,}000$; 31,918 cubic primes $p\le 800{,}000$), we prove unconditional all-primes theorems over $\mathbb{Q}(\zeta_p)$ and split $\mathbb{F}_q$ ($q>2^{k^2(p-1)/3}$) with zero exceptions for every prime $p\ge 5$: (1) every full-density partition obeys $88D_{\min}\ge 35p-106$ ($D_{\min}/p\ge 35/88\approx 0.3977$, $c\le 18/35$, cutting $68.2\%$ of the gap from $11/28$ to $2/5$), extending to $88D_{\min}\ge 35p-40U-106$ on $0\le 11U\le p$ and $88D_{\min}\ge 35p-39U-106$ on $0\le 16U\le p$; (2) every arbitrary-density triple obeys $48D_{\min}\ge 22N-3p-57$ and $96D_{\min}\ge 40N-3p-51$ (zero exceptions, even at $p=7$), upgrading $L=2$ decoding to $26A\le 16k+11p+19$ ($A/p\le 19/26$ at $k=p/2$) paired with $56A\le 32k+25p+17$, whose joint minimum beats $30A\le 13p+18k+3$ on all $1/4<k/p<1$; and (3) a finitary Popov-Jensen-Marton pipeline proves capacity rates $D_{\min}/p\ge 1/2-O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}},S_{\mathrm{sex}}$ and $O((\log\log\log p)^{3/2}/\sqrt{\log\log p})$ on $U^s$-uniform colorings, isolating the Step-4 and $3a+b\ge 7c$ walls.
 
-Analytic, cyclotomic, Weil-sum, and finitary capacity proofs reside in the manuscript, paired with 24 standalone zero-import Lean 4.37.1 modules (342 theorems: 125 empty-axiom, 1 propext, 216 standard; 0 sorry, leanchecker verified), a non-vacuity audit harness, and 19 exact Python verifiers in this 45-file archive. Because HexagonMath's anc/ allowlist excludes .c files, all 20 standalone C99 certifiers and the full build are archived at https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v9.0.0.
+Analytic, cyclotomic, Weil-sum, and finitary capacity proofs reside in the manuscript, paired with 25 standalone zero-import Lean 4.37.1 modules (357 theorems: 126 empty-axiom, 1 propext, 230 standard; 0 sorry, leanchecker verified), two non-vacuity audits, 20 exact Python verifiers, three JSON certificates, and one CSV table in this 52-file archive. Because HexagonMath's anc/ allowlist excludes .c files, all 21 standalone C99 certifiers and the full build are archived at https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v10.0.0.
 \end{abstract}
 
 \vspace{0.28em}
@@ -158,7 +158,7 @@ A plain Reed-Solomon code $\RS[\F, D, k]$ evaluates all polynomials of degree le
 
 In practice, however, fast Fourier transforms require structured evaluation domains, above all multiplicative subgroups $H_n = \langle \omega \rangle \subset \F_q^*$. Whenever $n$ has a nontrivial divisor $d \mid n$, the map $x \mapsto x^d$ folds codewords onto a subgroup of order $n/d$ and creates large families of bad lines and bad Hamming balls below the Johnson radius. The cleanest domain free of this mechanism is a multiplicative subgroup $H_p \subset \F_q^*$ of \emph{prime} order~$p$: it has no proper subgroups, and Chebotarev's theorem (1926; see~\cite{Tao2005}) ensures that every square minor of the $p \times p$ discrete Fourier matrix $(\zeta_p^{ij})$ is nonzero over~$\C$. Prime-order subgroups are therefore the natural testbed for deterministic Reed-Solomon codes beyond the Johnson bound.
 
-This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-no verdict, prime-order subgroups exhibit a sharp four-part structure summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}: proximity-gap collapse and Order-$4$ failure coexist with unconditional $L = 2$ separation across $\rho \in (1/4, 1/2)$ upgraded to $30A \le 13p + 18k + 3$ ($p \ge 11$), all-$m$ $\varpi$-adic rigidity for cosets, unconditional all-primes degree rigidity reaching $28 D_{\min} \ge 11p - 4$ ($11/28 \approx 0.3929$, $c \le 6/11$, zero exceptions for $p \ge 5$) and arbitrary-density $18 D_{\min} \ge 8N - p - 3$ ($p \ge 11$; unique exception $(7, 6, 2)$), unit-circle $6$-cycle walk bounds to $11p/27$ proved sharp for smooth triples on $S^1$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on cubic and sextic character partitions, and sharply isolated open barriers before universal $4p/9$.
+This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-no verdict, prime-order subgroups exhibit a sharp four-part structure summarized in Figure~\ref{fig:architecture} and Table~\ref{tab:roadmap}: proximity-gap collapse and Order-$4$ failure coexist with unconditional $L = 2$ separation upgraded to $26A \le 16k + 11p + 19$ paired with $56A \le 32k + 25p + 17$ (zero exceptions for $p \ge 5$), all-$m$ $\varpi$-adic rigidity for cosets, unconditional all-primes degree rigidity reaching $88 D_{\min} \ge 35p - 106$ ($35/88 \approx 0.3977$, $c \le 18/35$, zero exceptions for $p \ge 5$) and arbitrary-density $48 D_{\min} \ge 22N - 3p - 57$ (zero exceptions for $p \ge 5$), unit-circle $6$-cycle walk bounds to $11p/27$ proved sharp for smooth triples on $S^1$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on cubic and sextic character partitions, and sharply isolated open barriers before universal $2p/5$ and $4p/9$.
 
 \begin{figure}[t]
 \centering
@@ -202,19 +202,19 @@ This paper maps out what actually happens on~$H_p$. Rather than a simple yes-or-
   };
 
   \node[box, right=of p3] (p4) {
-    {\scriptsize\bfseries IV. $11/28$, Capacity, $24$ Lean}\\[0.22em]
-    $\bullet$ \textbf{$28D_{\min} \ge 11p{-}4$} ($p{\ge}5$,\\
-    \hspace*{0.5em}$84D{\ge}33p{-}41U{-}12$, $11U{\le}p$)\\[0.12em]
-    $\bullet$ \textbf{$18D \ge 8N{-}p{-}3$} ($p{\ge}11$; $30A$)\\[0.12em]
+    {\scriptsize\bfseries IV. $35/88$, Capacity, $25$ Lean}\\[0.22em]
+    $\bullet$ \textbf{$88D_{\min} \ge 35p{-}106$} ($p{\ge}5$,\\
+    \hspace*{0.5em}${-}40U$ on $u{\le}\frac{1}{11}$, ${-}39U$ on $\frac{1}{16}$)\\[0.12em]
+    $\bullet$ \textbf{$48D \ge 22N{-}3p{-}57$} ($26A$/$56A$)\\[0.12em]
     $\bullet$ Rate $\frac{1}{2}{-}O\bigl(\tfrac{(\log\log p)^{3/2}}{\sqrt{\log p}}\bigr)$\\[0.12em]
-    $\bullet$ $24$ Lean~4.37.1 ($342$ thms)
+    $\bullet$ $25$ Lean~4.37.1 ($357$ thms)
   };
 
   \draw[arr] (p1.east) to (p2.west);
   \draw[arr] (p2.east) to (p3.west);
   \draw[arr] (p3.east) to (p4.west);
 \end{tikzpicture}
-\caption{Four-part architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. Panel~I covers proximity-gap collapse, Order-$4$ MDS refutation, and Fourier-Pollard separation. Panel~II covers Eulerian coprimality ($m = 2 \dots 26$), two-sided Von Staudt-Clausen anti-triangularity crossing the Johnson radius for every subgroup order $m \ge 12$ and large $p = em + 1$, and classification of $37$ orders across all primes. Panel~III covers $\varpi$-adic Sylvester-Hilbert rigidity (Theorem~U, $c = 0$), rectangular $(K+1)\times K$ Schur complements, and the weight-$4$ nonlinear ODE giving $8D_{\min} \ge 4N - p - 3$ ($\rho \in (1/4, 1/2)$). Panel~IV covers the Version~9.0 universal all-primes leap to $28 D_{\min} \ge 11p - 4$ ($11/28$, $c \le 6/11$, zero exceptions for $p \ge 5$) and high-density $84 D_{\min} \ge 33p - 41U - 12$ ($0 \le 11U \le p$), arbitrary-density $18 D_{\min} \ge 8N - p - 3$ ($p \ge 11$; unique exception $(7,6,2)$; $30A \le 13p + 18k + 3$), fourth-diagonal $c_4 \neq 0$ ($2/5$), unit-circle $C_6$ walks and their sharp $11/27$ $S^1$ obstruction, characteristic-$0$ Galois splitting to $H_\chi$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$, and $24$ standalone Lean~4.37.1 modules ($342$ theorems, $125$ zero-axiom~\texttt{[]}).}
+\caption{Four-part architecture of plain Reed-Solomon list decoding and proximity gaps on prime-order multiplicative subgroups~$H_p$. Panel~I covers proximity-gap collapse, Order-$4$ MDS refutation, and Fourier-Pollard separation. Panel~II covers Eulerian coprimality ($m = 2 \dots 26$), two-sided Von Staudt-Clausen anti-triangularity crossing the Johnson radius for every subgroup order $m \ge 12$ and large $p = em + 1$, and classification of $37$ orders across all primes. Panel~III covers $\varpi$-adic Sylvester-Hilbert rigidity (Theorem~U, $c = 0$), rectangular $(K+1)\times K$ Schur complements, and the weight-$4$ nonlinear ODE giving $8D_{\min} \ge 4N - p - 3$ ($\rho \in (1/4, 1/2)$). Panel~IV covers the Version~10.0 universal all-primes leap via asymmetric $(6, 10, 4)$ jet contact forms to $88 D_{\min} \ge 35p - 106$ ($35/88$, $c \le 18/35$, zero exceptions for $p \ge 5$) and high-density $88 D_{\min} \ge 35p - 40U - 106$ ($u \le 1/11$) / $-39U$ ($u \le 1/16$), arbitrary-density $48 D_{\min} \ge 22N - 3p - 57$ and $96 D_{\min} \ge 40N - 3p - 51$ (zero exceptions for $p \ge 5$; joint $26A$/$56A$ $L = 2$ decoding), fourth-diagonal $c_4 \neq 0$ ($2/5$), unit-circle $C_6$ walks and their sharp $11/27$ $S^1$ obstruction, characteristic-$0$ Galois splitting to $H_\chi$, explicit finitary capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$, and $25$ standalone Lean~4.37.1 modules ($357$ theorems, $126$ zero-axiom~\texttt{[]}).}
 \label{fig:architecture}
 \end{figure}
 
@@ -310,18 +310,18 @@ For every odd prime~$p$ and every subgroup $H \le \F_p^*$ of order $m \ge 2$ and
 \end{theorem}
 
 \begingroup\emergencystretch=2.2em
-\paragraph{5. Falsification, All-$m$ Bernoulli-Hankel, Universal Rigidity ($28 D_{\min} \ge 11p - 4$), Quantitative Finitary Capacity, and $24$ Lean~4 Modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
+\paragraph{5. Falsification, All-$m$ Bernoulli-Hankel, Universal Rigidity ($88 D_{\min} \ge 35p - 106$), Quantitative Finitary Capacity, and $25$ Lean~4 Modules (Sections~\ref{sec:computational} to~\ref{sec:formal}).}
 Across $1{,}705{,}291{,}516$ compiled C99 cosine-space and direct $H_p$ configurations (plus exhaustive all-partitions certification of $H_{11}$ and $H_{13}$), we found \emph{zero} non-coset instances of $\exc \ge +1$ and certified $11$ unconditional beyond-Johnson plain RS codes on $H_{13}, H_{17}, H_{19}$. Section~\ref{sec:allm_bernoulli} elevates the Stirling-Bernoulli theory from $m \le 14$ to \textbf{every subgroup order $m \ge 12$ in all of~$\N$}: four universal structural identities (N\"orlund-Cauchy, M\"obius Block-Splitting, Jacobi-N\"orlund Duality, and exact signed Brownian-Bridge kernel), Two-Sided Von Staudt-Clausen and Adams Anti-Triangularity ($t \in \{1, 2, 3\}$ plus decoupled $E_m \oplus O_m$; $0$ Beyond-Johnson failures on $12 \le m \le 500{,}000$, overlapping Dusart's unconditional $m \ge 264{,}492$), contiguous all-primes closure through $m = 19$ ($41$-digit $p_{16}$, $61$-digit $O_{17}$, $80$-digit $E_{19}$ via $21$-step Pocklington chains), Rectangular M\"obius B\'ezout Collapse through $m = 102$ ($37$ classified orders, $m = 86$ non-subgroup drop $p = 1543$), and the Multi-Coset Cauchy Zero-Excess Lift ($D_{\min} \ge 3m$). Section~\ref{sec:universal_sylvester} breaks completely past real-circle topology by proving \textbf{Universal Sylvester-Hilbert Rigidity (Theorem~U)}: $D_{\min} \ge \lceil (N-1)/2 \rceil$ ($c = 0$, zero exceptions in~$\N$) for all Case~$1$ and Case~$2$ arbitrary subsets, all R\'edei cosets, all $w(\infty) \notin \{0, \infty\}$ M\"obius split-torus cosets, and exponential Hamming balls, followed by Two-Case Berlekamp-Massey Differential-Pad\'e Rigidity, Cubic-Wronskian Structural Rigidity ($W_* \equiv 0 \Leftrightarrow$ standard cubic coset; tight $p = 12k+1$ family), and Odd-Harmonic Dual $A(y)^2$ ($p \le 10{,}000$ with $p = 8431$ drop). Section~\ref{sec:universal_38} then resolves both Case~$3$ barriers up to $3p/8$ across all primes $p \ge 5$ in~$\N$: Rectangular $(K+1)\times K$ Sylvester-Schur Theory ($d_* = 2$: $9D_{\min} \ge 4p - 11$); the universal $d_*$-independent nonlinear ODE $\mathcal{N}_{d_*}(g) = 0$ with Weight-$4$ optimality; the general-density bound $\mathbf{8 D_{\min} \ge 4N - p - 3}$ ($N = p$: $3p/8$, $c \le 2/3$, expanding prime-vs-composite $L = 2$ separation via $12A \le 8k + 5p - 5$ across the entire half-unit band $\rho \in (1/4, 1/2)$); and exhaustive $100\%$ Beyond-Johnson certification across \textbf{ALL $299/300$ primes $11 \le p \le 2{,}003$ ($15.69\text{M}$ triples)} with $H_{31}$ ($D_{\min} = 13$) as the unique exception. Section~\ref{sec:c6_badrun_b2m} develops the Universal Complex-to-Real $C_6$ Sign-Tuple Walk Theorem (dead tight $13 = 13$ on $H_{31}$), the Exact Bad-Run Block Identity giving $\mathbf{D_{\min}/p \ge 11/27 - O(p^{-\delta}\log p)}$ on both cubic and sextic families with slashed window-$4$ Weil closures ($p_0 = 971$ cubic, $36{,}067$ sextic), and the complementary Hankel $D_h$ and universal residue vanishing $d_{p-e} \equiv 0 \pmod p$ for~$B_{2m}$.
 
-Section~\ref{sec:v8_universal_65_172} delivers our flagship Version~8.0 breakthrough, breaking the $3/8$ wall unconditionally across \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions}: combining cubic-discriminant divisibility ($16D_{\min} \ge 3D_0 + 5p + 3g - 7$), a reduced sextic Wronskian (Case~A $172D_{\min} \ge 81N - 16p - 70$ across all $12$ branches, Case~B collapse $6d_* = p - 1$ eliminating all $p = 6m + 5$ and coupling $p = 6m + 1$ via $1$-point Lipschitz to $20D_{\min} \ge 4W_{D_{\mathrm{dom}}}(S_{\mathrm{sex}}) + 3p - 5$), Galois-averaged window-$5$ ($81$-term) cubic character sums closing $W_* \equiv 0$ for arbitrary $g \ge 2$ recolorings ($167/438 > 65/172$, $p_0 = 38{,}825$ TB / $15{,}394$ UR, C99 $0/2{,}556$ fails $\le 50{,}000$), complementary $D_{\min} \ge N - \max_j |A_j|$ branches, and strict C99 certification of all $14{,}959$ primes $p = 6m + 1 \le 350{,}000$, we prove $\mathbf{172 D_{\min}(\Q(\zeta_p); A_0, A_1, A_2) \ge 65p - 70}$ ($D_{\min}/p \ge 65/172 \approx 0.377907 > 3/8$, $c \le 42/65 \approx 0.646154 < 2/3$) for every full-density partition and strict dominance over $(4N - p)/8$ on $0 \le u < 1/12$. Section~\ref{sec:v8_universal_65_172} also proves the sharp $11/27$ smooth-realizability obstruction on $S^1$ via $S_3$-equivariant balanced optimal $C_6$ walks (kernel-checked edge-by-edge in \texttt{Lean24} Cert.~16), establishes characteristic-$0$ Galois splitting $D_{\min} \ge \rank_{\Q(\omega)}(H_\chi)$ for all ranks $r \le q$ via a general-rank Sherman-Morrison lemma (\texttt{Lean24} Thm.~10), proves the exact even-series rational formula $H(u) \equiv 2/((4-u^2)^{h+1} E_m(u^2)) \pmod{u^p}$, refutes hypergeometric $\Q$-continued fractions ($42$-digit denominator at $n = 10$), and certifies true continued fractions across all $1{,}851$ cubic primes $p \le 35{,}000$ ($20.33\text{M}$ steps, $1{,}850/1{,}851$ trivial midpoint, $0$ jumps $\mathrm{dq} \ge 3$ at $d \ge 10$). Section~\ref{sec:v9_universal_11_28_and_engine1} delivers our flagship Version~9.0 dual-engine breakthrough. On the algebraic side (Engine~2), fusing the reduced sextic Wronskian with $m = 2$ Pad\'e-Hankel bounds across all $27$ feasible non-exceptional strata (literal positive-integer Farkas duals kernel-checked \texttt{[]} in \texttt{Lean25} Cert.~15), standalone infeasibility of \texttt{Case~2B[F\_N3]}, $C_0 \cup C_3$ Galois propagation on $S_{\mathrm{sex}}$, $6$-coset-averaged unramified $L = 6$ Weil bounds ($p_0 = 598{,}500$ TB / $246{,}500$ UR), and strict C99 certification of all $26{,}372$ primes $p = 6m + 1 \le 650{,}000$ upgrades universal all-primes full-density rigidity from $65/172$ past $7/18$ to $\mathbf{28 D_{\min} \ge 11p - 4}$ ($11/28 \approx 0.392857$, $c \le 6/11$, zero exceptions for $p \ge 5$) and high-density $\mathbf{84 D_{\min} \ge 33p - 41U - 12}$ ($0 \le 11U \le p$). The same $L = 6$ cubic closure collapses arbitrary-density $\mathbf{18 D_{\min} \ge 8N - p - 3}$ all the way to every prime $p \ge 11$ (pinpointing the exact unique exception $p = 7, N = 6, D = 2$ in $\Z[\zeta_7]$, hence $18 D_{\min} \ge 8N - p - 5$ for all $p \ge 5$) and upgrades unrestricted-overlap $L = 2$ RS decoding to $\mathbf{30A \le 13p + 18k + 3}$ (strictly dominating $(2/3)k + (5/12)p$ on $4k > p + 6$), while the fourth centered diagonal $c_4 \neq 0$ forces $5g \le p + 8$ ($2/5$ slope, all $p \ge 11$, explicitly discharging $p = 13$ pure cubic). On the analytic side (Engine~1), an explicit zero-ergodic-theory Popov-Jensen-Marton pipeline proves quantitative capacity rates $\mathbf{D_{\min}/p \ge 1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})}$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$ and $\mathbf{O((\log\log\log p)^{3/2}/\sqrt{\log\log p})}$ for $U^s$-uniform colorings ($\|f - \bar{f}\|_{U^s} \le C^s p^{-c/2^s}$), while isolating the exact Step-$4$ nilpotent-descent feedback wall and proving finite-window LP lower bounds $N(3, 5/62) \ge 16$ and $R(\eta) \ge \Omega(1/\eta)$. Section~\ref{sec:formal} ships \textbf{twenty-four standalone zero-import Lean~4.37.1 modules ($342$ named non-vacuous theorems, $125$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $24/24$ \texttt{leanchecker} PASS)} together with \texttt{anc/NonVacuityAudit\_Lean25.lean}.
+Section~\ref{sec:v8_universal_65_172} delivers our flagship Version~8.0 breakthrough, breaking the $3/8$ wall unconditionally across \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions}: combining cubic-discriminant divisibility ($16D_{\min} \ge 3D_0 + 5p + 3g - 7$), a reduced sextic Wronskian (Case~A $172D_{\min} \ge 81N - 16p - 70$ across all $12$ branches, Case~B collapse $6d_* = p - 1$ eliminating all $p = 6m + 5$ and coupling $p = 6m + 1$ via $1$-point Lipschitz to $20D_{\min} \ge 4W_{D_{\mathrm{dom}}}(S_{\mathrm{sex}}) + 3p - 5$), Galois-averaged window-$5$ ($81$-term) cubic character sums closing $W_* \equiv 0$ for arbitrary $g \ge 2$ recolorings ($167/438 > 65/172$, $p_0 = 38{,}825$ TB / $15{,}394$ UR, C99 $0/2{,}556$ fails $\le 50{,}000$), complementary $D_{\min} \ge N - \max_j |A_j|$ branches, and strict C99 certification of all $14{,}959$ primes $p = 6m + 1 \le 350{,}000$, we prove $\mathbf{172 D_{\min}(\Q(\zeta_p); A_0, A_1, A_2) \ge 65p - 70}$ ($D_{\min}/p \ge 65/172 \approx 0.377907 > 3/8$, $c \le 42/65 \approx 0.646154 < 2/3$) for every full-density partition and strict dominance over $(4N - p)/8$ on $0 \le u < 1/12$. Section~\ref{sec:v8_universal_65_172} also proves the sharp $11/27$ smooth-realizability obstruction on $S^1$ via $S_3$-equivariant balanced optimal $C_6$ walks (kernel-checked edge-by-edge in \texttt{Lean24} Cert.~16), establishes characteristic-$0$ Galois splitting $D_{\min} \ge \rank_{\Q(\omega)}(H_\chi)$ for all ranks $r \le q$ via a general-rank Sherman-Morrison lemma (\texttt{Lean24} Thm.~10), proves the exact even-series rational formula $H(u) \equiv 2/((4-u^2)^{h+1} E_m(u^2)) \pmod{u^p}$, refutes hypergeometric $\Q$-continued fractions ($42$-digit denominator at $n = 10$), and certifies true continued fractions across all $1{,}851$ cubic primes $p \le 35{,}000$ ($20.33\text{M}$ steps, $1{,}850/1{,}851$ trivial midpoint, $0$ jumps $\mathrm{dq} \ge 3$ at $d \ge 10$). Section~\ref{sec:v9_universal_11_28_and_engine1} delivers our flagship Version~9.0 dual-engine breakthrough. On the algebraic side (Engine~2), fusing the reduced sextic Wronskian with $m = 2$ Pad\'e-Hankel bounds across all $27$ feasible non-exceptional strata (literal positive-integer Farkas duals kernel-checked \texttt{[]} in \texttt{Lean25} Cert.~15), standalone infeasibility of \texttt{Case~2B[F\_N3]}, $C_0 \cup C_3$ Galois propagation on $S_{\mathrm{sex}}$, $6$-coset-averaged unramified $L = 6$ Weil bounds ($p_0 = 598{,}500$ TB / $246{,}500$ UR), and strict C99 certification of all $26{,}372$ primes $p = 6m + 1 \le 650{,}000$ upgrades universal all-primes full-density rigidity from $65/172$ past $7/18$ to $\mathbf{28 D_{\min} \ge 11p - 4}$ ($11/28 \approx 0.392857$, $c \le 6/11$, zero exceptions for $p \ge 5$) and high-density $\mathbf{84 D_{\min} \ge 33p - 41U - 12}$ ($0 \le 11U \le p$). The same $L = 6$ cubic closure collapses arbitrary-density $\mathbf{18 D_{\min} \ge 8N - p - 3}$ all the way to every prime $p \ge 11$ (pinpointing the exact unique exception $p = 7, N = 6, D = 2$ in $\Z[\zeta_7]$, hence $18 D_{\min} \ge 8N - p - 5$ for all $p \ge 5$) and upgrades unrestricted-overlap $L = 2$ RS decoding to $\mathbf{30A \le 13p + 18k + 3}$ (strictly dominating $(2/3)k + (5/12)p$ on $4k > p + 6$), while the fourth centered diagonal $c_4 \neq 0$ forces $5g \le p + 8$ ($2/5$ slope, all $p \ge 11$, explicitly discharging $p = 13$ pure cubic). On the analytic side (Engine~1), an explicit zero-ergodic-theory Popov-Jensen-Marton pipeline proves quantitative capacity rates $\mathbf{D_{\min}/p \ge 1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})}$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$ and $\mathbf{O((\log\log\log p)^{3/2}/\sqrt{\log\log p})}$ for $U^s$-uniform colorings ($\|f - \bar{f}\|_{U^s} \le C^s p^{-c/2^s}$), while isolating the exact Step-$4$ nilpotent-descent feedback wall and proving finite-window LP lower bounds $N(3, 5/62) \ge 16$ and $R(\eta) \ge \Omega(1/\eta)$. Section~\ref{sec:v10_universal_35_88} delivers our flagship Version~10.0 algebraic breakthrough, pushing universal all-primes rigidity past $11/28$ and cutting $68.2\%$ of the remaining gap to $2/5$: exploiting the degree asymmetry of $V_0 = (x - 1)^r A_1$ via asymmetric $(6, 10, 4)$ jet contact forms ($2g \le 4H + r + 10$ across all $p > 5{,}000$, closed by two exact $\Z[r]$ forms at $w = 18, 20$ and two zero-factoring composite-ring $(9, 15, 6, w = 28)$ closures modulo $\mathrm{rem}_{B_0}$ and $\mathrm{rem}_{B_1}$), adjoining $L = 7$/$L = 8$ coset-averaged Weil bounds (both Unramified Weil $p \ge 3{,}250{,}810$ and Textbook Weil $p \ge 6{,}497{,}402$), certifying all $222{,}256$ distinct sextic primes $p = 6m + 1 \le 6{,}500{,}000$ and all $31{,}918$ cubic primes $p = 6m + 1 \le 800{,}000$ in strict C99 ($0$ failures), and kernel-checking all $667$ small primes $5 \le p \le 4{,}999$ (\texttt{Lean26} Cert.~12~\texttt{[]}), we prove $\mathbf{88 D_{\min} \ge 35p - 106}$ ($35/88 \approx 0.397727$, $c \le 18/35$, zero exceptions for every prime $p \ge 5$), $\mathbf{88 D_{\min} \ge 35p - 40U - 106}$ ($0 \le u \le 1/11$), $\mathbf{88 D_{\min} \ge 35p - 39U - 106}$ ($0 \le u \le 1/16$), arbitrary-density $\mathbf{48 D_{\min} \ge 22N - 3p - 57}$ and $\mathbf{96 D_{\min} \ge 40N - 3p - 51}$ (zero exceptions for $p \ge 5$, eliminating even $p = 7$), and unrestricted-overlap $L = 2$ decoding $\mathbf{26A \le 16k + 11p + 19}$ paired with $\mathbf{56A \le 32k + 25p + 17}$ (whose joint minimum beats $30A \le 13p + 18k + 3$ everywhere on $1/4 < k/p < 1$), while isolating the exact $3$-term $N \widetilde{W}_6$ ring identity and the $3a + b \ge 7c$ small-degree wall (crossed by $(P) + (S)$ pigeonhole at $m = 80$, $D/p = 456/1133 > 2/5$). Section~\ref{sec:formal} ships \textbf{twenty-five standalone zero-import Lean~4.37.1 modules ($357$ named non-vacuous theorems, $126$ zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, $25/25$ \texttt{leanchecker} PASS)} together with \texttt{anc/NonVacuityAudit\_Lean25.lean} and \texttt{anc/NonVacuityAudit\_Lean26.lean}.
 \endgroup
 
 \begin{table}[t!]
 \centering
-\caption{Roadmap of main theorems and verification artifacts across Version~9.0 of the manuscript.}
+\caption{Roadmap of main theorems and verification artifacts across Version~10.0 of the manuscript.}
 \label{tab:roadmap}
-\fontsize{6.8pt}{7.8pt}\selectfont
-\renewcommand{\arraystretch}{1.02}
+\fontsize{6.6pt}{7.5pt}\selectfont
+\renewcommand{\arraystretch}{1.00}
 \begin{tabularx}{\textwidth}{@{}l >{\raggedright\arraybackslash}X c l@{}}
 \toprule
 \textbf{Result} & \textbf{Headline Statement} & \textbf{Scope} & \textbf{Verification} \\
@@ -343,7 +343,8 @@ Thms.~\ref{thm:b2m_complementary_hankel}, \ref{thm:wstar_extremal_rigidity} & $B
 Thms.~\ref{thm:v8_cubic_disc_sextic_wronskian}, \ref{thm:v8_w0_window5_all_r}, \ref{thm:v8_universal_65_172} & \textbf{ALL-PRIMES $172D_{\min} \ge 65p{-}70$ ($c \le 42/65$, ZERO exc.)}: Sextic-Wronskian, $W_*{\equiv}0$ win-$5$ ($81$-term), $0 \le u < \frac{1}{12}$ & All $p \ge 5$ & Py + C99 $350\text{k}$ + \texttt{Lean24} (\texttt{[]}) \\
 Thms.~\ref{thm:v8_s1_obstruction}, \ref{thm:v8_hchi_even_series} & Sharp $11/27$ $S^1$ obstruction (Cert.~16), $H_\chi$ ($r \le q$), $H(u)$, $\Q$-CF refut., $1{,}851$ CF $\le 35\text{k}$ & All $p \equiv 1 \bmod 3$ & Py + C99 $35\text{k}$ + \texttt{Lean24} (\texttt{[]}) \\
 Thms.~\ref{thm:v9_arbitrary_density_18D}, \ref{thm:v9_27_branches_and_galois}, \ref{thm:v9_l6_coset_weil_and_universal_11_28} & \textbf{ALL-PRIMES $28D_{\min} \ge 11p{-}4$ ($11/28$, ZERO exc.)}, $84D \ge 33p{-}41U{-}12$ ($11U \le p$), $18D \ge 8N{-}p{-}3$ ($p{\ge}11$; cex $(7,6,2)$), $30A \le 13p{+}18k{+}3$ & All $p \ge 5$ & Py + C99 $650\text{k}$ + \texttt{Lean25} (\texttt{[]}) \\
-Thms.~\ref{thm:v9_c4_diagonal_2_5} to~\ref{thm:v9_open_walls} & $c_4{\neq}0$ $2/5$ (incl.\ $p{=}13$), $p{=}11$ census ($1{,}701$); \textbf{Engine~1} $\frac{1}{2}{-}O((\log\log p)^{3/2}/\sqrt{\log p})$ ($S_{\mathrm{cub}}/S_{\mathrm{sex}}$), $U^s$ rate, Step-$4$ wall; $24$ Lean ($342$ thms) & Complete & Bundled \texttt{anc/} + GitHub \texttt{v9.0.0} C99 \\
+Thms.~\ref{thm:v9_c4_diagonal_2_5} to~\ref{thm:v9_open_walls} & $c_4{\neq}0$ $2/5$ (incl.\ $p{=}13$), $p{=}11$ census ($1{,}701$); \textbf{Engine~1} $\frac{1}{2}{-}O((\log\log p)^{3/2}/\sqrt{\log p})$ ($S_{\mathrm{cub}}/S_{\mathrm{sex}}$), $U^s$ rate, Step-$4$ wall & All $p \ge 11$ & Analytic + Py + \texttt{Lean25} \\
+Thms.~\ref{thm:v10_asym_jet_contact} to~\ref{thm:v10_open_walls} & \textbf{ALL-PRIMES $88D_{\min} \ge 35p{-}106$ ($35/88$, $c \le 18/35$, ZERO exc.)}, ${-}40U$ ($u{\le}\frac{1}{11}$), ${-}39U$ ($u{\le}\frac{1}{16}$), $48D \ge 22N{-}3p{-}57$, $96D \ge 40N{-}3p{-}51$, joint $26A$/$56A$, $N\widetilde{W}_6$ \& $3a{+}b{\ge}7c$ wall; $25$ Lean ($357$ thms) & Complete ($p \ge 5$) & Bundled \texttt{anc/} + GitHub \texttt{v10.0.0} C99 ($6.5\text{M}$) \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -3942,36 +3943,358 @@ Version~9.0 upgrades universal all-primes degree rigidity past $7/18$ to $11/28$
   \item \textbf{Quantitative finitary $1/2 - o(1)$ capacity for arbitrary non-uniform colorings:} Overcoming Theorem~\ref{thm:v9_step4_obstruction_and_lb}(2)'s Step-$4$ feedback wall requires replacing $z$-thresholding with an $L^2$-ergodic-component or Popov-module descent acting directly on exact algebraic vanishing~$Y^\#$, avoiding the $\epsilon_{\mathrm{lo}} = e^{-C R^{(k)}}$ blowup.
   \item \textbf{Deterministic polynomial-size finite fields and $H_\chi$ / $B_{2m}$ effective rank:} Lowering the characteristic-$0$-to-$\F_q$ split-prime threshold below $Q_0(p, k) = 2^{k^2(p-1)/3}$ and proving an effective polynomial-margin bound $\rank_{\Q(\omega)}(H_\chi) > 4p/9$ for all large cubic primes remain open Diophantine challenges.
 \end{enumerate}
+
+Section~\ref{sec:v10_universal_35_88} resolves the first frontier decisively: by introducing asymmetric $(6, 10, 4)$ jet contact forms ($2g \le 4H + r + 10$) with zero-factoring composite-ring closures, it lifts universal all-primes full-density rigidity from $11/28$ to $88 D_{\min} \ge 35p - 106$ ($35/88 \approx 0.397727$, cutting $68.2\%$ of the remaining gap to $2/5$), closes all primes $p \ge 5$ with zero exceptions even under Textbook Weil ($p \le 6{,}500{,}000$), and upgrades arbitrary-density and $L = 2$ decoding to $48 D_{\min} \ge 22N - 3p - 57$ and joint $26A$/$56A$ bounds.
 \end{theorem}
 \endgroup
 
 
 %=============================================================================
-\section{Lean 4.37.1 Formalization (24 Modules), Verification Scope, and Package Manifest}
+\section{Universal All-Primes \texorpdfstring{$35/88$}{35/88} Rigidity via Asymmetric \texorpdfstring{$(6, 10, 4)$}{(6, 10, 4)} Jet Contact Forms}
+\label{sec:v10_universal_35_88}
+%=============================================================================
+\begingroup\emergencystretch=2.6em
+
+Section~\ref{sec:v9_universal_11_28_and_engine1} stalled at $11/28 \approx 0.392857$ on the single Case~2A branch \texttt{2A[2q, t4]}, where the $m = 2$ Pad\'e-Hankel inequality $2g \le 5H + r + 2$ meets the reduced sextic Wronskian at $(d, r, H, \beta, g) = (19, 9, 3, 0, 12)p/56$. Why did existing higher-order bounds fail to move that vertex? Exact rational linear-programming diagnostics across all $27$ non-exceptional branches expose three structural reasons:
+\begin{enumerate}
+  \item The quadratic Pad\'e inequality $3g^2 \le 9r^2 + 2rp - 6r - 2p$ is strictly slack at $(19, 9, 3, 0, 12)/56$ (where $3g^2 - 9r^2 - 2r = -0.4161 < 0$) and remains strictly slack ($-0.3841$) even at the upgraded $35/88$ vertex $(1/3, 5/33, 17/264, 0, 9/44)$.
+  \item Balanced jet contact forms of bidegree $(11, 11)$ ($6g \le 10H + 5r + 26$) and $(15, 15)$ ($8g \le 14H + 7r + 32$) are strictly dominated in the $(H, r)$ cone by positive combinations of the overlap bound $g \le H + r$ and the $m = 2$ Pad\'e-Hankel bound $2g \le 5H + r + 2$: specifically $5(g \le H + r) + (2g \le 5H + r + 2)$ gives $7g \le 10H + 6r + 2$, and $4(g \le H + r) + 2(2g \le 5H + r + 2)$ gives $8g \le 14H + 6r + 4 \le 14H + 7r + 32$.
+  \item The root cause is the intrinsic degree asymmetry of the logarithmic rational approximation
+  \[
+    \left(\frac{y}{\log(1 + y)}\right)^{\!r} A_1(y) \;\equiv\; B_1(y) \pmod{y^M}, \qquad M = 2H + r + g \le p - 1,
+  \]
+  where $\deg A_1 \le H$ and $\deg B_1 \le H + r$, so $V_0(x) := (x - 1)^r A_1(x - 1)$ vanishes to exact order~$r$ at $x = 1$. Multiplying a form by its transpose $P_{-r}(V, U)$ to force balanced bidegree $(a, a)$ throws away the exact $b r$ cancellation supplied by $V_0^{a + b}$.
+\end{enumerate}
+
+This section retains the single asymmetric form $P(U, V) = V_0^{a + b} F(U/V)$ directly, constructs explicit exact $\Z[r]$ forms at $(a, b, c) = (6, 10, 4)$ together with two zero-factoring composite-ring $(9, 15, 6, w = 28)$ closures, and proves $2g \le 4H + r + 10$ across every prime $p > 5{,}000$ and every $1 \le r \le p - 2$. Adjoining this single inequality upgrades universal all-primes full-density rigidity from $11/28$ to $\mathbf{88 D_{\min} \ge 35p - 106}$ ($35/88 \approx 0.397727$, cutting $68.2\%$ of the remaining gap to $2/5$), removes even the $(p = 7, N = 6, D = 2)$ exception from arbitrary-density bounds, upgrades unrestricted-overlap $L = 2$ decoding across the entire nontrivial interval $1/4 < k/p < 1$, and closes unconditionally past Textbook Weil ($p \le 6{,}500{,}000$).
+
+\subsection{Asymmetric \texorpdfstring{$(a, b, c, w)$}{(a, b, c, w)} Jet Contact Theorem and Zero-Factoring Composite-Ring Closure}
+
+Work in $\F_p[x]$ with $x = 1 + y$, Euler derivation $\theta := x\, d/dx$, truncated logarithm $L(y) := \sum_{k=1}^{p-1} (-1)^{k-1} y^k / k$ satisfying $\theta L = 1 - y^{p-1}$, and reduced jets $U_i := \theta^i U / i!$, $V_i := \theta^i V / i!$, $R_i := \theta^i(U/V) / i!$ for $0 \le i \le m_i < p$, where $U(x) := B_1(x - 1)$ and $V(x) := (x - 1)^r A_1(x - 1)$. Given a homogeneous jet form $F(v) = \sum_I f_I \prod_{i \in I} v_i$ of degree~$a$, weight $w = \sum_{i \in I} i$, maximum jet index $m_i < p$, and bidegree parameter~$b$ at $r_{\mathrm{form}} := (-r) \bmod p$, recall the two linear conditions:
+\begin{itemize}
+  \item \textbf{Polynomiality $(P)$:} For every $0 \le j < a$ and every multiset $J$ of size~$j$ with $\sum_{i \in J} i + j < w - b$, the coefficient of $\prod_{i \in J} v_i$ in the $V_0$-pole expansion vanishes, guaranteeing that $P(U, V) := V_0^{a + b} F(U/V)$ is a polynomial of bidegree $(a, b)$ in $(U_i, V_i)$ with no pole at $V_0 = 0$.
+  \item \textbf{Contact $(S)$:} Writing $C_s := \bigl(\binom{s}{i}\bigr)_{0 \le i \le m_i}$, the shift $F(v + t C_{r_{\mathrm{form}}})$ vanishes identically in $t$ to order at least $a - c + 1$ in $t$ (equivalently, every coefficient $\Phi_j$ with $0 \le j \le c - 1$ vanishes as a polynomial in $v$).
+\end{itemize}
+Let $h := \max_I |\{m : I_m = 0\}|$ be the maximum zero-index multiplicity in the support of~$F$, and define the Type~$0$ and Type~$1$ endpoint polynomials
+\[
+  D_w(r_{\mathrm{form}}) \;:=\; \sum_I \frac{w!}{\prod_{i \in I} i!}\, f_I(r_{\mathrm{form}}), \qquad
+  G_w(r_{\mathrm{form}}) \;:=\; \sum_{I : z(I) = h} \frac{w!}{\prod_{i \in I} i!}\, f_I(r_{\mathrm{form}}).
+\]
+
+\begin{theorem}[Asymmetric $(a, b, c, w)$ Jet Contact Cancellation and Universal $2g \le 4H + r + 10$ for All $p > 5{,}000$ (\texttt{Lean26} Thm.~1, Thm.~9, Certs.~9 to~11)]
+\label{thm:v10_asym_jet_contact}
+Let $p > 5{,}000$ be prime, let $A_1, B_1 \in \F_p[y]$ be nonzero with $\deg A_1 \le H$, $\deg B_1 \le H + r$, $g \ge 1$, $r \ge 1$, and $M := 2H + r + g \le p - 1$ satisfying $(y/\log(1 + y))^r A_1(y) \equiv B_1(y) \pmod{y^M}$.
+\begin{enumerate}
+  \item \textbf{Exact asymmetric degree cancellation} (\texttt{Lean26} Thm.~1): Suppose $(a, b, c, w, m_i)$ satisfies $0 < c \le a$, $a + b \ge 2c$, $w < p$, and admits a form $F$ obeying $(P)$ and $(S)$ at $r_{\mathrm{form}} = (-r) \bmod p$ with both $D_w(r_{\mathrm{form}}) \not\equiv 0 \pmod p$ and $G_w(r_{\mathrm{form}}) \not\equiv 0 \pmod p$. Then $P(U, V) \not\equiv 0$ and the $b r$ terms cancel identically, yielding
+  \[
+    \mathbf{c\, g \;\le\; (a + b - 2c)\, H + (a - c)\, r + w}.
+  \]
+  \item \textbf{Explicit $(6, 10, 4)$ exact $\Z[r]$ witness pair} (\texttt{Lean26} Thm.~9, Certs.~9 \&~10): Two explicit exact $\Z[r]$ forms with $(a, b, c) = (6, 10, 4)$ and $h = 2$ satisfy all $(P)$ and $(S)$ equations identically in $\Z[r]$:
+  \begin{itemize}
+    \item \texttt{asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak w18.json} ($w = 18$, $m_i = 10$, $122$ multisets, $\deg_r \le 13$, $38$ $(P)$ rows, $159$ $(S)$ rows): $D_{18}(r) = c_{D, 18}\, D_{18}^*(r)$ and $G_{18}(r) = c_{G, 18}\, r(r - 1)^2 G_{18}^s(r)$, where $c_{D, 18} = 2^{11}\cdot 3^7\cdot 5^2\cdot 7^2\cdot 11\cdot 13\cdot 17$, $c_{G, 18} = 2^7\cdot 3^4\cdot 5\cdot 7\cdot 11\cdot 13\cdot 17$, $D_{18}^*(r) = r^4 - 54 r^3 + 313 r^2 - 150 r - 1080$, and $\deg G_{18}^s = 8$.
+    \item \texttt{asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak w20.json} ($w = 20$, $m_i = 12$, $191$ multisets, $\deg_r \le 17$, $71$ $(P)$ rows, $226$ $(S)$ rows): $D_{20}(r) = c_{D, 20}\, D_{20}^*(r)$ and $G_{20}(r) = c_{G, 20}\, r(r - 1)^2 G_{20}^s(r)$, where $c_{D, 20} = 2^{13}\cdot 3^6\cdot 5^3\cdot 7^2\cdot 11\cdot 13\cdot 17\cdot 19$, $c_{G, 20} = 2^8\cdot 3^3\cdot 5^2\cdot 7\cdot 11\cdot 13\cdot 17\cdot 19$, $\deg D_{20}^* = 7$, and $\deg G_{20}^s = 12$.
+  \end{itemize}
+  \item \textbf{Zero-factoring composite-ring $(9, 15, 6, w = 28)$ closure} (\texttt{Lean26} Cert.~11): Over $\Z[r]$, explicit integer B\'ezout cofactors satisfy $U_0 D_{18}^* + V_0 D_{20}^* = B_0 = (2^6\cdot 3^4\cdot 5^3\cdot 13\cdot 1123)\,\mathrm{rem}_{B_0}$ and $U_1 G_{18}^s + V_1 G_{20}^s = B_1 = (2^{16}\cdot 3^{10}\cdot 5^5\cdot 7^3\cdot 17\cdot 31\cdot 523)\,\mathrm{rem}_{B_1}$, where $\mathrm{rem}_{B_0} = 32{,}739{,}251{,}620{,}088{,}516{,}362{,}843 = 926{,}533 \cdot 35{,}335{,}224{,}563{,}063{,}071$ ($23$ digits) and $\mathrm{rem}_{B_1}$ is a $62$-digit integer with $\gcd(\mathrm{rem}_{B_0}, 5000!) = \gcd(\mathrm{rem}_{B_1}, 5000!) = 1$. Without factoring $\mathrm{rem}_{B_1}$, explicit polynomials satisfy
+  \[
+    s_0 D_{18}^* + t_0 D_{20}^* \;\equiv\; r - r_{0, 0} \pmod{\mathrm{rem}_{B_0}}, \qquad
+    s_1 G_{18}^s + t_1 G_{20}^s \;\equiv\; r - r_{0, 1} \pmod{\mathrm{rem}_{B_1}},
+  \]
+  and \texttt{asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak exceptional\_\allowbreak closures.json} provides two $1{,}055$-entry $(9, 15, 6, w = 28, m_i = 12, h = 3)$ vectors (over $\Z/\mathrm{rem}_{B_0}\Z$ and $\Z/\mathrm{rem}_{B_1}\Z$) satisfying all $239$ $(P)$ rows and all $1{,}808$ $(S)$ rows identically modulo~$M$, together with explicit unit inverses $D_{28}(r_{0, 0})\,\mathrm{inv}_0 \equiv 1 \pmod{\mathrm{rem}_{B_0}}$ and $G_{28}(r_{0, 1})\,\mathrm{inv}_1 \equiv 1 \pmod{\mathrm{rem}_{B_1}}$.
+  \item \textbf{Unconditional consequence for all $p > 5{,}000$:} For every prime $p > 5{,}000$ and every $1 \le r \le p - 2$, at least one of the $w = 18$, $w = 20$, or composite-ring $(9, 15, 6, w = 28)$ forms detects nonvanishing, giving either $4g \le 8H + 2r + 20$ or $6g \le 12H + 3r + 28$ (hence $2g \le 4H + r + 9$); in every case,
+  \[
+    \mathbf{2\, g \;\le\; 4\, H + r + 10}.
+  \]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Since $M = 2H + r + g \le p - 1$, $H \ge 0$, and $g \ge 1$, we have $1 \le r \le p - 2$, hence $r_{\mathrm{form}} = p - r \in \{2, \dots, p - 1\}$ (so $r_{\mathrm{form}}(r_{\mathrm{form}} - 1)^2 \not\equiv 0 \pmod p$). Because $M > H + r \ge \max(\deg A_1, \deg B_1)$, the polynomials $A_1$ and $B_1$ have equal valuation $v \ge 0$ at $y = 0$. Dividing both by $y^v$ replaces $(H, g, M)$ by $(H - v, g + v, M - v)$ with $A_1(0) B_1(0) \neq 0$ and $\ord_{x=1} V_0 = r$. By Leibniz's rule ($m_i < p$), $R_i = (U/V)_i$, and condition $(P)$ guarantees that $P(U, V) = V_0^{a + b} F(U/V) \in \F_p[x]$ has degree $\deg_x P \le (a + b)((H - v) + r)$ since $\theta$ preserves $x$-degree. Because $\theta L = 1 - y^{p-1}$ and $M - v \le p - 1$, induction on $i \le m_i < p$ yields $\theta^i(L^{-r})/i! = \binom{-r}{i} L^{-r-i} + O(y^{p - 1 - r - i})$, so $E_i := R_i - \binom{-r}{i} L^{-r-i}$ satisfies $\ord_y(E_i) \ge (M - v) - r - i$. Condition $(S)$ kills all coefficients $\Phi_j$ with $0 \le j \le c - 1$ (since $a < p$ makes $\binom{a - j}{a - c + 1} \not\equiv 0 \pmod p$), leaving $\ord_y F(U/V) \ge c(M - v) - ar - w$. Multiplying by $V_0^{a + b}$ adds $(a + b)r$, giving
+\[
+  \ord_y P(U, V) \;\ge\; c(M - v) + b r - w \;=\; c\bigl(2(H - v) + r + (g + v)\bigr) + b r - w.
+\]
+For nonvanishing at $x = 0$, note that $R = U/V$ has a pole of order $r \ge 1$ at $x = 1$ and is therefore nonconstant. In Type~$0$ ($\ord_{x=0} R = k \neq 0$), we have $|k| \le H + r < M < p$, so $k \not\equiv 0 \pmod p$ and $[x^{ak}] F(R) = u^a k^w D_w(r_{\mathrm{form}})/w! \neq 0$. In Type~$1$ ($R = v_0 + u x^k + \cdots$ with $u v_0 \neq 0, k \ge 1$), $\deg(U - v_0 V) \le H + r < p$ forces $1 \le k < p$, so $[x^{(a - h)k}] F(R) = v_0^h u^{a - h} k^w G_w(r_{\mathrm{form}})/w! \neq 0$. Thus $P(U, V) \not\equiv 0$, so $\ord_y P \le \deg_x P$. Canceling $br$ on both sides and using $(a + b - c)v \ge 0$ (\texttt{Lean26} Thm.~1) gives $cg \le (a + b - 2c)H + (a - c)r + w$.
+
+(2) to~(4) Identical vanishing of all $(P)$ and $(S)$ rows of the $w = 18$ and $w = 20$ forms in $\Z[r]$ is proved in \texttt{Lean26} Certs.~9 and~10 by evaluating every row at consecutive integers ($14$ points for $(P)$ and $32$ points for $(S)$ at $w = 18$; $18$ points for $(P)$ and $38$ points for $(S)$ at $w = 20$) and invoking the general zero-import polynomial uniqueness theorem \texttt{poly\_\allowbreak zero\_\allowbreak of\_\allowbreak consecutive\_\allowbreak int\_\allowbreak roots} (\texttt{Lean26} Thm.~9). All content primes of $c_{D, 18}, c_{G, 18}, c_{D, 20}, c_{G, 20}$ are at most $19 < 5{,}000$, and all stripped small primes of $B_0$ and $B_1$ are at most $1{,}123 < 5{,}000$. If a prime $p > 5{,}000$ has a common root $r_{\mathrm{form}}$ of $D_{18}^*$ and $D_{20}^*$ (resp.\ $G_{18}^s$ and $G_{20}^s$), then $p \mid \mathrm{rem}_{B_0}$ (resp.\ $p \mid \mathrm{rem}_{B_1}$). Reducing the polynomial identity $s_0 D_{18}^* + t_0 D_{20}^* \equiv r - r_{0, 0} \pmod{\mathrm{rem}_{B_0}}$ (resp.\ modulo $\mathrm{rem}_{B_1}$) modulo~$p$ forces $r_{\mathrm{form}} \equiv r_{0, 0} \pmod p$ (resp.\ $r_{0, 1} \pmod p$) regardless of leading coefficients. Because $D_{28}(r_{0, 0})$ (resp.\ $G_{28}(r_{0, 1})$) is a unit modulo $\mathrm{rem}_{B_0}$ (resp.\ $\mathrm{rem}_{B_1}$), it is nonzero modulo~$p$, and the $(9, 15, 6, w = 28)$ form gives $6g \le 12H + 3r + 28$, hence $3(2g - 4H - r) \le 28$ and $2g \le 4H + r + 9 \le 4H + r + 10$.
+\end{proof}
+
+\subsection{Arbitrary-Density \texorpdfstring{$48 D_{\min} \ge 22 N - 3 p - 57$}{48 Dmin >= 22 N - 3 p - 57}, \texorpdfstring{$96 D_{\min} \ge 40 N - 3 p - 51$}{96 Dmin >= 40 N - 3 p - 51}, and Unrestricted-Overlap \texorpdfstring{$L = 2$}{L = 2} RS Upgrades}
+
+Replacing $m = 2$ Pad\'e-Hankel ($2g \le 5H + r + 2$) with Theorem~\ref{thm:v10_asym_jet_contact}'s $2g \le 4H + r + 10$ (alongside $m = 3$ Pad\'e-Hankel $3g \le 10H + r + 6$) upgrades arbitrary-density rigidity across every density $0 \le N \le p$ and eliminates even the $(p = 7, N = 6, D = 2)$ exception of Theorem~\ref{thm:v9_arbitrary_density_18D}.
+
+\begin{theorem}[All-Primes Arbitrary-Density $48 D_{\min} \ge 22 N - 3 p - 57$, $96 D_{\min} \ge 40 N - 3 p - 51$, and Joint $L = 2$ RS Decoding (\texttt{Lean26} Thm.~1, Thm.~8, Cert.~12 {\texttt{[]}})]
+\label{thm:v10_arbitrary_density_and_L2}
+For \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions} and \textbf{every disjoint $3$-partition $(A_0, A_1, A_2)$ of $N \le p$ points of $H_p$} with $|A_j| \le D_{\min}$ ($j = 0, 1, 2$):
+\begin{enumerate}
+  \item \textbf{All-primes arbitrary-density bounds (zero exceptions, even at $p = 7$):} Unconditionally over $\Q(\zeta_p)$ and every split prime field $\F_q$ ($q \equiv 1 \pmod p$, $q > Q_0(p, k)$),
+  \begin{align*}
+    \mathbf{48\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr)} &\;\ge\; \mathbf{22\, N - 3\, p - 57}, \\
+    \mathbf{96\, D_{\min}\!\bigl(\Q(\zeta_p);\, A_0, A_1, A_2\bigr)} &\;\ge\; \mathbf{40\, N - 3\, p - 51}
+  \end{align*}
+  (with constant $-33$ in the second bound for every $p > 5{,}000$; at $N = p$, the first bound already reaches $19/48 \approx 0.395833 > 11/28$ without the sextic Wronskian). The prior $(p = 7, N = 6, D = 2)$ exception satisfies $48 D - (22 N - 3 p - 57) = +42$ and $96 D - (40 N - 3 p - 51) = +24$, while exact sharpness $+0$ for $96 D$ occurs at $(p = 31, b_p = 6, N = 18, D = 6)$.
+  \item \textbf{Unrestricted-overlap $L = 2$ Reed-Solomon decoding (zero exceptions for $p \ge 5$):} For every prime $p \ge 5$, every $1 \le k < p$, and every split prime field $\F_q$ ($q > Q_0(p, k)$), every $3$-codeword collision in $\RS[\F_q, H_p, k]$ satisfies both
+  \[
+    \mathbf{26\, A \;\le\; 16\, k + 11\, p + 19}
+    \qquad \text{and} \qquad
+    \mathbf{56\, A \;\le\; 32\, k + 25\, p + 17}.
+  \]
+  Asymptotically as $p \to \infty$ with rate $\rho = k/p$:
+  \begin{itemize}
+    \item $26A \le 16k + 11p + 19$ strictly beats Theorem~\ref{thm:v9_arbitrary_density_18D}'s $30A \le 13p + 18k + 3$ on $\mathbf{\rho < 2/3}$ (reaching $\mathbf{A/p \le 19/26 \approx 0.730769}$ at half rate $\rho = 1/2$, vs.\ $22/30 \approx 0.733333$), and strictly beats $56A$ on $\mathbf{\rho < 17/32 = 0.53125}$;
+    \item $56A \le 32k + 25p + 17$ strictly beats $30A$ on $\mathbf{11/24 < \rho < 1}$ ($11/24 \approx 0.458333$);
+    \item the \textbf{joint bound} $\min\bigl((16k + 11p + 19)/26,\; (32k + 25p + 17)/56\bigr)$ strictly beats $30A \le 13p + 18k + 3$ across the \textbf{entire} nontrivial interval $\mathbf{1/4 < \rho < 1}$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For all $667$ small primes $5 \le p \le 4{,}999$, \texttt{Lean26} Cert.~12 (\texttt{[]}) and Thm.~8 certify both $48 D_{\min} \ge 22 N - 3p - 57$ and $96 D_{\min} \ge 40 N - 3p - 51$ across all $0 \le N \le p$ from the audited table \texttt{anc/\allowbreak small\_\allowbreak prime\_\allowbreak bounds\_\allowbreak 5\_\allowbreak to\_\allowbreak 4999.csv} (for $p \ge 56$, $b_p \le 7$ implies both bounds algebraically in \texttt{Lean26} Thm.~8; for all $16$ primes $5 \le p \le 53$, every $0 \le N \le p$ is checked directly).
+
+Assume now $p \ge 5{,}003$. If $g \le 1$ or $2D \ge p - 1$, both inequalities are immediate. Otherwise $g \ge 2$ and $2D < p - 1$. In the non-pure case, combining $2r + 4H + 2g + 2\beta + 1 \le p$ and the color root count $6H + 3g + 4\beta \le N$ with $2g \le 4H + r + 10$ (Theorem~\ref{thm:v10_asym_jet_contact}) yields $24g + 14\beta \le 3p + 2N + 57$, i.e.\ $48D \ge 22N - 3p - 57$, while combining them with $m = 3$ Pad\'e-Hankel ($3g \le 10H + r + 6$) yields $48g + 38\beta \le 3p + 8N + 33$, i.e.\ $96D \ge 40N - 3p - 33$ (\texttt{Lean26} Thm.~1).
+
+In the pure cubic case ($3d = p - 1$, $p = 6m + 1 \ge 5{,}003$), we check the Galois propagation trigger for \textbf{both} inequalities (\texttt{Lean26} Thm.~1, independently cross-checked in \texttt{anc/\allowbreak verify\_\allowbreak all\_\allowbreak primes\_\allowbreak 35\_\allowbreak 88\_\allowbreak exact.py}):
+\begin{itemize}
+  \item If $48D < 22N - 3p - 57$ ($p \ge 5{,}003$), then $2(N - \beta) - (p - 1) > 2D$, $N - \beta > D$, and $48(D + 1) \le 19p - 10$, which implies $88(D + 1) \le 35p - 19$.
+  \item If $96D < 40N - 3p - 33$, then $3D \ge p - 1 + 3\beta$ and $96D \le 40N - 3p - 34$ force $60\bigl(2(N - \beta) - (p - 1) - 2D\bigr) \ge 5p + 48\beta + 46 > 0$ (all $p \ge 5$), $N - \beta > D$, and $12 \cdot 88(D + 1) \le 11(37p + 62) = 407p + 682 \le 12(35p - 19)$ for every $\mathbf{p \ge 70}$ (hence every $p \ge 5{,}003$), again giving $88(D + 1) \le 35p - 19$.
+\end{itemize}
+In either case, $\F_p^*$-propagation produces a full-density $S_{\mathrm{cub}}$ triple of degree $\le D + 1$ obeying $88 D_{\min}(S_{\mathrm{cub}}) \le 35p - 19$, refuted by Theorem~\ref{thm:v10_27_branches_and_35_88} below.
+
+For (2), substituting $3A \le p + N + 2s$, $D = k - s$, and $s \ge 3A - 2p$ into $48D \ge 22N - 3p - 57$ gives $26A \le 16k + 11p + 19$, and substituting into $96D \ge 40N - 3p - 51$ gives $56A \le 32k + 25p + 17$ (\texttt{Lean26} Thm.~1). Exact rational comparisons give $16\rho/26 + 11/26 < 18\rho/30 + 13/30 \iff \rho < 2/3$, $32\rho/56 + 25/56 < 18\rho/30 + 13/30 \iff \rho > 11/24$, and $16\rho/26 + 11/26 < 32\rho/56 + 25/56 \iff \rho < 17/32 = 0.53125$; since $11/24 < 17/32 < 2/3$, the joint minimum beats $30A$ throughout $1/4 < \rho < 1$.
+\end{proof}
+
+\subsection{All 27 Non-Exceptional Strata, \texorpdfstring{$L = 7$/$L = 8$}{L = 7 / L = 8} Weil Bounds Past Textbook Weil, and Grand Universal \texorpdfstring{$88 D_{\min} \ge 35p - 106$}{88 Dmin >= 35p - 106}}
+
+We now assemble the flagship Version~10.0 universal theorem, holding for every prime $p \ge 5$ with zero exceptions under both Unramified Weil and Textbook Weil.
+
+\begin{theorem}[All-Primes-in-$\N$ World Record $88 D_{\min} \ge 35p - 106$ ($35/88 \approx 0.397727$, $c \le 18/35$) and High-Density Partial Bands (\texttt{Lean26} Thms.~2 to~4, 6 to~8, Certs.~12 to~14)]
+\label{thm:v10_27_branches_and_35_88}
+Let $p \ge 5$ be any prime in~$\N$, and let $(A_0, A_1, A_2)$ be any disjoint $3$-partition of $N = p - U$ points of $H_p$ with $|A_j| \le D_{\min}$ ($j = 0, 1, 2$).
+\begin{enumerate}
+  \item \textbf{All $27$ non-exceptional strata with $2g \le 4H + r + 10$} ($p \ge 5{,}003$; \texttt{Lean26} Thms.~2 to~4, Cert.~13): Adjoining Theorem~\ref{thm:v10_asym_jet_contact}'s $2g \le 4H + r + 10$ to all $27$ feasible non-exceptional branches of Theorem~\ref{thm:v9_27_branches_and_galois} (Case~$0$: $19D \ge 8p - 8U - 20$; Case~$1A$: $32D \ge 13p - 16U - 7$; Case~$2$-I: $40D \ge 17p - 30U - 44$; Case~$2$-IIa: $80D \ge 33p - 38U - 95$; $12$ Case~$2A$ branches led by global bottleneck \texttt{2A[2q, t4]}: $\mathbf{88D \ge 35p - 39U - 106}$ and \texttt{2A[2q, t3]}: $288D \ge 115p - 127U - 348$, with all $10$ other Case~$2A$ branches $\ge 109/272 > 2/5$; and $11$ Case~$2B$ branches led by \texttt{2B[2q, t3]}: $108D \ge 43p - 46U - 132$, with all $10$ other Case~$2B$ branches $\ge 2/5$; while \texttt{Case~2B[F\_N3]} remains algebraically infeasible) proves that EVERY non-exceptional branch dominates
+  \[
+    88\, D \;\ge\; 35\, p - 40\, U - 106 \quad \text{on } 0 \le 11U \le p \;\; (0 \le u \le 1/11),
+  \]
+  and
+  \[
+    88\, D \;\ge\; 35\, p - 39\, U - 106 \quad \text{on } 0 \le 16U \le p \;\; (0 \le u \le 1/16).
+  \]
+  Throughout its proved domain $0 \le u \le 1/11$, $88D \ge 35p - 40U - 106$ strictly dominates Theorem~\ref{thm:v10_arbitrary_density_and_L2}'s $48D \ge 22N - 3p - 57$ (at $u = 1/10$, Case~$2$-I drops to $17/40 - 3/40 = 0.3500 < 31/88 \approx 0.3523$, confirming $0 \le u \le 1/11$ as the exact proved band).
+  \item \textbf{Galois propagation trigger} (\texttt{Lean26} Thm.~6): Whenever $88D < 35p - 40U - 106$ on $0 \le 11U \le p$ ($p \ge 5{,}003$), we automatically have $U \le g$ (validating $2d + 2e \le p$), $2(N - \beta) - (p - 1) > 2D$, $3\bigl((N - \beta) - (H + \beta)\bigr) > 2(p - 1)$, and $88(D + 1) \le 35p - 19$. Thus both $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$ reduce via $\F_p^*$- and $C_0 \cup C_3$-propagation (together with the complementary branch $D_{\min} \ge (2p - 2)/3$, which trivially gives $88 D_{\min} \ge 35p - 18$) to refuting $88 W_{D_{\mathrm{dom}}} < 105p - 54$.
+  \item \textbf{Exact $L = 7$/$L = 8$ $C_6$ $\Z[\omega]$ DFTs and monotonic Unramified AND Textbook Weil thresholds} (\texttt{Lean26} Thm.~7, Certs.~13 \&~14): Extending the maximal bad-run and odd-block indicator to windows of length $L \in \{7, 8\}$ satisfies $2 W_{D_{\mathrm{dom}}}(w) \ge 2n + \sum_{x \in \Z/n\Z} f_L(w[x \dots x + L - 1])$ pointwise (kernel-checked on all $3^7 = 2{,}187$ cyclic length-$7$ words in \texttt{Lean26} Cert.~14 and exhaustively verified across all $3^8 = 6{,}561$ length-$8$ words). Exact pure-integer $\Z[\omega]$ DFTs yield:
+  \begin{itemize}
+    \item \emph{$L = 8$ Cubic ($3^8 = 6{,}561$ points, $f_0 = 2{,}724$, $0$ ramified modes, main term $2{,}641/6{,}561 \approx 0.402530$):} $(C_{\mathrm{TB}}, K_{\mathrm{TB}}) = (167{,}730,\; 215{,}430)$ closes $88 W \ge 105p$ for all $\mathbf{p \ge 792{,}101}$ ($s_p \ge 891$); $(C_{\mathrm{UR}}, K_{\mathrm{UR}}) = (116{,}106,\; 267{,}054)$ closes all $\mathbf{p \ge 381{,}925}$ ($s_p \ge 619$). (The $2{,}187$-point $L = 7$ cubic $\Z[\omega]$ FFT is also kernel-checked in \texttt{Lean26} Cert.~13: $f_0 = 876$, $0$ ramified, TB $p \ge 1{,}420{,}865$, UR $p \ge 592{,}901$.)
+    \item \emph{$L = 7$ $6$-Coset-Averaged Sextic ($6^7 = 279{,}936$ points, $f_0 = 112{,}128$, all ramified modes $\sum e_j \not\equiv 0 \pmod 6$ annihilated identically by $6$-coset averaging, main term $875/2{,}187 \approx 0.400091$):} $(C_{\mathrm{UR}}, K_{\mathrm{UR}}) = (7{,}145{,}424,\; 11{,}432{,}976)$ closes $88 W \ge 105p$ for all $\mathbf{p \ge 3{,}250{,}810}$ ($s_p \ge 1{,}804$); $(C_{\mathrm{TB}}, K_{\mathrm{TB}}) = (10{,}111{,}008,\; 8{,}467{,}392)$ closes all $\mathbf{p \ge 6{,}497{,}402}$ ($s_p \ge 2{,}550$).
+  \end{itemize}
+  \item \textbf{Dual Unramified- and Textbook-Weil C99 closure ($p \le 6{,}500{,}000$) and $667$ small primes ($5 \le p \le 4{,}999$):} Strict multi-threaded C99 certification (\texttt{anc/\allowbreak certify\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 6500000\_\allowbreak c99.c}, companion release \texttt{v10.0.0}) certifies ALL $\mathbf{222{,}256}$ distinct sextic primes $p = 6m + 1 \le 6{,}500{,}000$ ($117{,}052$ primes on $[7, 3{,}260{,}000]$ plus an independent zero-shared-code audit of $105{,}541$ primes on $[3{,}250{,}000, 6{,}500{,}000]$, overlapping on $337$ primes across $[3{,}250{,}000, 3{,}260{,}000]$ for $222{,}593$ prime checks total; $\mathbf{0}$ failures; $+2{,}598$ buffer past Textbook Weil $6{,}497{,}402$ and $+3{,}249{,}190$ past Unramified Weil $3{,}250{,}810$), ALL $\mathbf{31{,}918}$ cubic primes $p = 6m + 1 \le 800{,}000$ ($\mathbf{0}$ failures; $+7{,}899$ buffer past $L = 8$ Textbook Weil $792{,}101$), and all $4{,}784$ full naive cyclic DP cross-checks on $p \le 100{,}000$ ($\mathbf{0}$ failures; min margins on $p > 5{,}000$: $+9{,}689$ cubic and $+8{,}721$ sextic at $p = 5{,}119$). All $667$ small primes $5 \le p \le 4{,}999$ are kernel-certified strictly zero-axiom \texttt{[]} in \texttt{Lean26} Cert.~12.
+  \item \textbf{Grand unconditional all-primes-in-$\N$ conclusion} (\texttt{Lean26} Thm.~8): For \textbf{every prime $p \ge 5$ in~$\N$ with zero exceptions} over $\Q(\zeta_p)$ and every split prime field $\F_q$ ($q \equiv 1 \pmod p$, $q > Q_0(p, k)$), writing $D_{\min} := D_{\min}(\Q(\zeta_p); A_0, A_1, A_2)$:
+  \begin{align*}
+    \mathbf{88\, D_{\min}} &\;\ge\; \mathbf{35\, p - 40\, U - 106} && \text{for } 0 \le 11\, U \le p \;\; (0 \le u \le 1/11), \\
+    \mathbf{88\, D_{\min}} &\;\ge\; \mathbf{35\, p - 39\, U - 106} && \text{for } 0 \le 16\, U \le p \;\; (0 \le u \le 1/16), \\
+    \mathbf{88\, D_{\min}} &\;\ge\; \mathbf{35\, p - 106} && \text{at full density } U = 0 \;\; (N = p),
+  \end{align*}
+  yielding universal degree slope $\mathbf{D_{\min}/p} \ge \mathbf{35/88} \approx 0.397727$ and universal excess slope $\mathbf{c} \le \mathbf{18/35} \approx 0.514286$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Rigor of Unramified Weil versus Textbook Weil]
+For any nonzero unramified frequency vector $e = (e_0, \dots, e_{L-1}) \in (\Z/m\Z)^L$ ($m \in \{3, 6\}$, $p > L$, $m \mid \sum e_j$) with $g_e = \gcd(m, e_0, \dots, e_{L-1}) < m$, $m' = m/g_e \ge 2$, $\psi = \chi^{g_e}$, $d = |\supp(e)| \ge 2$, and $F_0(x) = \prod_{j \in \supp(e)} (x + j)^{e_j/g_e}$, each point of $S = \{-j : j \in \supp(e)\}$ is tamely ramified with nontrivial inertia (conductor~$1$, local Euler factor~$1$), while $m' \mid \deg F_0$ makes $\psi \circ F_0$ unramified at $\infty$ with Frobenius eigenvalue $\psi(1) = 1$. By Grothendieck-Ogg-Shafarevich and Weil's Riemann Hypothesis on $U = \mathbb{P}^1 \setminus S$, $\deg L(U, \mathcal{F}_\psi; T) = d - 2$, giving $|S(e) + 1| \le (d - 2)\sqrt{p}$ and $|T_{\mathrm{good}}(e)| \le (d - 2)\sqrt{p} + (L + 1 - d)$ unconditionally (closing at $p \ge 3{,}250{,}810$). Extending C99 certification across all $222{,}256$ distinct sextic primes up to $6{,}500{,}000$ closes the entire finite range past the elementary Textbook Weil threshold $6{,}497{,}402$ as well, so Theorem~\ref{thm:v10_27_branches_and_35_88} is doubly certified under both bounds.
+\end{remark}
+
+\subsection{Structural Walls Separating \texorpdfstring{$35/88$}{35/88} from \texorpdfstring{$2/5$}{2/5} and \texorpdfstring{$11/27$}{11/27}}
+
+Why does $35/88$ sit $0.002273$ below $2/5$? We isolate three exact structural barriers governing the next jump from $35/88$ to $2/5$ and $11/27$.
+
+\begin{theorem}[Exact $3$-Term $N \widetilde{W}_6$ Ring Identity, Small-Degree $3a + b \ge 7c$ Wall, and $m = 80$ Pigeonhole Phase Transition (\texttt{Lean26} Thm.~5)]
+\label{thm:v10_structural_walls}
+The boundary between $35/88$ and $2/5$ is governed by three exact algebraic and combinatorial facts:
+\begin{enumerate}
+  \item \textbf{Exact $3$-term $N \widetilde{W}_6$ ring identity and $\sigma_3 = 0$ ceiling at $43/108$} (\texttt{Lean26} Thm.~5): Over $\Z$ (requiring neither Euler's identity nor division by $L = 2\sigma_2 B + 3\sigma_3 R$), the reduced sextic Wronskian obeys the exact $3$-cofactor polynomial identity
+  \begin{align*}
+    N \cdot \widetilde{W}_6 \;=\;& 2\sigma_2 D_{\mathrm{neg}} W_*^3 Q^2 - 12\sigma_2^2 D_{\mathrm{neg}} W_*^2 T^2\bigl(V_E(5 Q T' - 3 Q' T) + Q T V_E'\bigr) \\
+    &- \tfrac{9}{4}\sigma_3^2 Q^2\bigl(V_E(-3 W_*' Q T + 3 W_* Q' T - W_* Q T') + W_* Q T V_E'\bigr),
+  \end{align*}
+  eliminating $B$ and $R$ from the right-hand side and collapsing all $12$ Case~$2A$ branches to $3$ terms ($2$ terms when $\sigma_3 = 0$, where $W_* \mid \widetilde{W}_6$). Yet even at $\sigma_3 = 0$, $d - r \le \max(w + 2q,\; q + 3k + e - 1)$ paired with $2g \le 4H + r + 10$ still caps out at $216D \ge 86p - 95U - 261$ ($43/108 \approx 0.398148 < 2/5$), confirming that $35/88$ is the true joint ceiling of $\widetilde{W}_6$ plus $2g \le 4H + r + 10$.
+  \item \textbf{Sharp small-degree $3a + b \ge 7c$ jet-contact wall:} Exhaustive C99 search across more than $300$ $(a, c, w, m_i)$ configurations up to $a = 15$ ($5{,}870$ variables) finds zero jet contact forms obeying $3a + b < 7c$, whereas $(6, 10, 4)$, $(8, 11, 5)$, $(9, 15, 6)$, $(10, 12, 6)$, $(11, 16, 7)$, $(12, 20, 8)$, and $(13, 17, 8)$ all lie identically on $3a + b = 7c$, with $(6, 10, 4)$ as the unique extreme vertex alongside $g \le H + r$.
+  \item \textbf{Asymptotic $(P) + (S)$ pigeonhole phase transition crossing $2/5$ at $m = 80$:} Exact integer partition dynamic programming (\texttt{anc/\allowbreak verify\_\allowbreak all\_\allowbreak primes\_\allowbreak 35\_\allowbreak 88\_\allowbreak exact.py} Suite~$5$) proves that the variable count exceeds $\#(P) + \#(S)$ strictly past $3a + b < 7c$ at jet length $m = 60$ ($D/p \approx 0.3989$), crosses $\mathbf{2/5 = 0.4000}$ at $\mathbf{m = 80}$ ($a = 148, b = 264, c = 105, m_i = 79, w = 2{,}662$, giving $105g \le 202H + 43r$ and $\mathbf{D/p = 456/1133 \approx 0.402471 > 2/5}$ on \texttt{2A[2q, t4]}), and crosses $11/27$ at $m = 150$ ($a = 255, b = 448, c = 191$, $D/p \approx 0.4101$). Thus $(P) + (S)$ contact forms DO exist past $2/5$ and $11/27$: the remaining algebraic wall is proving explicit endpoint nonvanishing ($D_w, G_w \neq 0$) at large $(a, b, c)$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Version~10.0 Quantitative Synthesis and Open Frontiers}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\scriptsize]
+  % Left panel: Version 10.0 Universal Density Envelope across u in [0, 1/3]
+  \begin{scope}[xshift=0cm, x=18.0cm, y=21.2cm]
+    \begin{scope}[shift={(0.02, -0.20)}]
+      \node[font=\footnotesize\bfseries, anchor=west] at (-0.015, 0.436) {(a) Version~10.0 Universal Density Envelope};
+      % Shaded v10 gain over v9 across [0, 1/3]
+      \fill[black!10]
+        (0.0, 0.39773) to (0.0625, 0.37003) to (0.09091, 0.35640) to (0.33333, 0.24306)
+        to (0.33333, 0.24074) to (0.09091, 0.34848) to (0.0, 0.39286) to (0.0, 0.39773);
+
+      \foreach \x/\lbl in {0.0/{$0$}, 0.09091/{$1/11$}, 0.16667/{$1/6$}, 0.25/{$1/4$}, 0.33333/{$1/3$}} {
+        \draw[black!22, thin, densely dotted] (\x, 0.20) to (\x, 0.415);
+        \draw[black] (\x, 0.197) to (\x, 0.203);
+        \node[below] at (\x, 0.196) {\lbl};
+      }
+      \foreach \y/\lbl in {0.20/{$0.20$}, 0.25/{$0.25$}, 0.30/{$0.30$}, 0.35/{$0.35$}, 0.40/{$0.40$}} {
+        \draw[black!22, thin, densely dotted] (0.0, \y) to (0.345, \y);
+        \draw[black] (-0.004, \y) to (0.004, \y);
+        \node[left] at (-0.005, \y) {\lbl};
+      }
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.20) to (0.358, 0.20) node[right, font=\scriptsize\bfseries] {$u$};
+      \draw[-{Stealth[length=4pt]}, black, line width=0.75pt] (0.0, 0.20) to (0.0, 0.422);
+      \node[anchor=east, font=\scriptsize\bfseries] at (-0.006, 0.420) {$D/p$};
+
+      % v10 High-Density: (35 - 39 u)/88 on [0, 1/16], (35 - 40 u)/88 on [1/16, 1/11] (bold solid black)
+      \draw[black, line width=1.60pt] (0.0, 0.39773) to (0.0625, 0.37003) to (0.09091, 0.35640);
+      % v10 Arbitrary-Density: (19 - 22 u)/48 on [1/11, 1/3] (solid black)
+      \draw[black, line width=1.15pt] (0.09091, 0.35417) to (0.33333, 0.24306);
+      % v9 High-Density + Arbitrary-Density (dash-dot)
+      \draw[black!60, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=0.95pt] (0.0, 0.39286) to (0.09091, 0.34848) to (0.33333, 0.24074);
+      % v7 (3 - 4 u)/8 on [0, 1/3] (dotted)
+      \draw[black!50, densely dotted, line width=1.0pt] (0.0, 0.37500) to (0.33333, 0.20833);
+
+      % Legend box upper right
+      \draw[black!60, fill=white, line width=0.45pt, rounded corners=1.5pt] (0.128, 0.342) rectangle (0.348, 0.416);
+      \draw[black, line width=1.55pt] (0.136, 0.405) to (0.162, 0.405);
+      \node[anchor=west, font=\tiny\bfseries] at (0.165, 0.405) {v10: $(35{-}39u)/88,\;{-}40u$};
+      \draw[black, line width=1.05pt] (0.136, 0.388) to (0.162, 0.388);
+      \node[anchor=west, font=\tiny] at (0.165, 0.388) {v10: $(19{-}22u)/48$ ($p \ge 5$)};
+      \draw[black!60, dash pattern=on 4pt off 2pt on 1pt off 2pt, line width=0.95pt] (0.136, 0.371) to (0.162, 0.371);
+      \node[anchor=west, font=\tiny] at (0.165, 0.371) {v9: $11/28$ \& $(7{-}8u)/18$};
+      \draw[black!50, densely dotted, line width=1.0pt] (0.136, 0.354) to (0.162, 0.354);
+      \node[anchor=west, font=\tiny] at (0.165, 0.354) {v7: $(3{-}4u)/8$};
+
+      \fill[black] (0.0, 0.39773) circle (1.9pt);
+      \fill[black] (0.09091, 0.35640) circle (1.7pt);
+      \node[anchor=south west, font=\scriptsize\bfseries] at (0.008, 0.398) {$\frac{35}{88}$};
+      \draw[black!70, thin] (0.09091, 0.35640) to (0.070, 0.320);
+      \node[anchor=north east, font=\scriptsize] at (0.088, 0.320) {$(\frac{1}{11}, \frac{345}{968})$};
+    \end{scope}
+  \end{scope}
+
+  % Right panel: Monochrome Version 10.0 Proof Architecture
+  \begin{scope}[xshift=7.70cm]
+    \node[font=\footnotesize\bfseries, anchor=west] at (0, 4.98) {(b) Version~10.0 Universal $35/88$ Architecture};
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          anchor=north west, text width=7.15cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v10b1) at (0, 4.68) {
+      {\bfseries 1. Asymmetric $(6, 10, 4)$ Jet Contact Forms (\texttt{Lean26} Thms.~1, 9, Certs.~9 to~11)}\\[0.10em]
+      Exact $b r$ cancellation $\Rightarrow \mathbf{2g \le 4H + r + 10}$ across all $p > 5{,}000$\\
+      $\Z[r]$ forms ($w{=}18, 20$) + zero-factoring $(9, 15, 6)$ closures mod $\mathrm{rem}_{B_0}, \mathrm{rem}_{B_1}$
+    };
+
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v10b1.south west, anchor=north west, text width=7.15cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v10b2) {
+      {\bfseries 2. All $27$ Branches \& $667$ Small Primes (\texttt{Lean26} Thms.~2 to~4, 8, Cert.~12 \texttt{[]})}\\[0.10em]
+      Bottleneck \texttt{2A[2q, t4]}: $\mathbf{88D \ge 35p - 39U - 106}$ ($u \le \frac{1}{16}$), ${-}40U$ ($u \le \frac{1}{11}$)\\
+      All $667$ primes $5 \le p \le 4{,}999$ kernel-checked \texttt{[]} (zero exceptions in~$\N$)
+    };
+
+    \node[draw=black!80, fill=black!3, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v10b2.south west, anchor=north west, text width=7.15cm, inner sep=3.4pt, align=left, font=\scriptsize]
+          (v10b3) {
+      {\bfseries 3. Arbitrary Density \& Joint $L = 2$ RS (\texttt{Lean26} Thm.~1)}\\[0.10em]
+      $\mathbf{48D \ge 22N{-}3p{-}57}$ \& $\mathbf{96D \ge 40N{-}3p{-}51}$ (all $p \ge 5$, incl.\ $p{=}7$; $96D$ cubic $p \ge 70$)\\
+      $\mathbf{26A \le 16k{+}11p{+}19}$ ($k/p < \frac{2}{3}$, $\frac{19}{26}$ at $\frac{1}{2}$) \& $\mathbf{56A \le 32k{+}25p{+}17}$ ($k/p > \frac{11}{24}$)
+    };
+
+    \node[draw=black!80, fill=black!7, rounded corners=3pt, line width=0.75pt,
+          below=0.14cm of v10b3.south west, anchor=north west, text width=7.15cm, inner sep=3.4pt, align=left, font=\scriptsize\raggedright]
+          (v10b4) {
+      {\bfseries 4. $L = 7$/$L = 8$ Weil (UR \& TB) + $6.5\text{M}$ C99 + Walls (Thms.~5 to~7, Certs.~13, 14)}\\[0.10em]
+      Sextic $L{=}7$ ($279{,}936$-pt): $3.25\text{M}$ UR / $6.50\text{M}$ TB; Cubic $L{=}8$: $382\text{k}$ UR / $792\text{k}$ TB\\
+      $222{,}256$ sextic primes $\le 6.5\text{M}$ ($0$ fails); $3a{+}b{\ge}7c$ wall; $m{=}80$ DP $\frac{456}{1133} > \frac{2}{5}$
+    };
+  \end{scope}
+\end{tikzpicture}
+\caption{Version~10.0 universal $35/88$ breakthroughs in pure monochrome academic layout. Panel~(a): The Version~10.0 lower envelope (bold solid $(35 - 39u)/88$ on $0 \le u \le 1/16$ and $(35 - 40u)/88$ on $1/16 \le u \le 1/11$, joining solid $(19 - 22u)/48$ on $1/11 \le u \le 1/3$) strictly dominates Version~9.0 (dash-dot) and Version~7.0 (dotted) across the entire density range $u \in [0, 1/3]$, cutting $68.2\%$ of the gap from $11/28$ to $2/5$. Panel~(b): The four audited pillars of Version~10.0, formalized in \texttt{Lean26\_AllPrimes35\_88.lean} ($15$ theorems/certificates, Cert.~12 strictly zero-axiom~\texttt{[]}, all others standard core axioms).}
+\label{fig:v10_universal_35_88}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Version~9.0 to Version~10.0 quantitative leap across universal full-density rigidity, high-density bands, arbitrary-density bounds, unrestricted-overlap $L = 2$ RS decoding, and structural barriers.}
+\label{tab:v10_leap}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\renewcommand{\arraystretch}{1.10}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.45cm} >{\raggedright\arraybackslash}p{2.95cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.95cm}@{}}
+\toprule
+\textbf{Regime / Metric} & \textbf{Version~9.0 Record} & \textbf{Version~10.0 Unconditional Upgrade} & \textbf{Verification} \\
+\midrule
+Universal full density ($N = p$, all $p \ge 5$) & $28D_{\min} \ge 11p - 4$ ($\frac{11}{28} \approx 0.39286p$, $c \le \frac{6}{11}$) & \textbf{$88 D_{\min} \ge 35p - 106$} ($\frac{35}{88} \approx 0.39773p$, $\mathbf{c \le 18/35 \approx 0.51429}$, $-68.2\%$ of gap to $2/5$, ZERO exceptions in~$\N$) & \texttt{Lean26} Thms.~1 to~9, Certs.~9 to~14 + C99 $6.5\text{M}$ \\
+High-density partial ($N = p - U$) & $84D_{\min} \ge 33p - 41U - 12$ ($0 \le u \le 1/11$) & \textbf{$88 D_{\min} \ge 35p - 40U - 106$} ($0 \le u \le 1/11$) and \textbf{$88 D_{\min} \ge 35p - 39U - 106$} ($0 \le u \le 1/16$), ZERO exceptions in~$\N$ & \texttt{Lean26} Thms.~2 to~8, Certs.~12, 13 + Py exact \\
+Arbitrary density ($0 \le N \le p$, all $p \ge 5$) & $18D_{\min} \ge 8N - p - 3$ ($p \ge 11$; $1$ cex at $p = 7$) & \textbf{$48 D_{\min} \ge 22N - 3p - 57$} and \textbf{$96 D_{\min} \ge 40N - 3p - 51$} (ZERO exceptions for all $p \ge 5$, even $p = 7$; $96D$ pure-cubic $p \ge 70$) & \texttt{Lean26} Thms.~1, 8, Cert.~12 (\texttt{[]}) + Py exact \\
+Unrestricted-overlap $L = 2$ RS ($p \ge 5$) & $30A \le 13p + 18k + 3$ ($\frac{22}{30}p$ at $k = p/2$) & \textbf{$26A \le 16k + 11p + 19$} ($\frac{19}{26}p$ at $\frac{1}{2}$; beats $30A$ on $k/p < \frac{2}{3}$, beats $56A$ on $k/p < \frac{17}{32}$) + \textbf{$56A \le 32k + 25p + 17$} (beats $30A$ on $\frac{11}{24} < k/p < 1$); joint beats $30A$ on all $\frac{1}{4} < k/p < 1$ & \texttt{Lean26} Thm.~1, Cert.~12 (\texttt{[]}) + Py exact \\
+Exceptional Weil + C99 closure ($S_{\mathrm{cub}}, S_{\mathrm{sex}}$) & $L = 6$ ($p_0 = 598.5\text{k}$ TB), $26{,}372$ primes $\le 650\text{k}$ & $L = 7$ sextic ($3.25\text{M}$ UR / $\mathbf{6.50\text{M}}$ TB) + $L = 8$ cubic ($382\text{k}$ UR / $\mathbf{792\text{k}}$ TB); $\mathbf{222{,}256}$ distinct sextic primes $\le 6.5\text{M}$ \& $31{,}918$ cubic $\le 800\text{k}$, $0$ fails & \texttt{Lean26} Thm.~7, Certs.~13, 14 + C99 $6.5\text{M}$ \\
+Structural barriers past $35/88$ & Open \texttt{2A[2q, t4]} at $11/28$ & Exact $3$-term $N\widetilde{W}_6$ identity ($\sigma_3 = 0$ cap $43/108$); small-degree $3a + b \ge 7c$ wall; $(P) + (S)$ DP crosses $2/5$ at $m = 80$ ($\frac{456}{1133}$) & \texttt{Lean26} Thm.~5 + Py Suite~$5$ + C99 \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{theorem}[Sharpened Version~10.0 Open Frontiers]
+\label{thm:v10_open_walls}
+Version~10.0 upgrades universal all-primes full-density rigidity to $88 D_{\min} \ge 35p - 106$ ($35/88 \approx 0.397727$, zero exceptions for $p \ge 5$, closed past Textbook Weil at $p \le 6{,}500{,}000$), eliminates all small-prime exceptions from arbitrary-density and $L = 2$ RS decoding via $48 D_{\min} \ge 22N - 3p - 57$ and joint $26A$/$56A$ bounds, and retains Engine~1's quantitative capacity rates $1/2 - O((\log\log p)^{3/2}/\sqrt{\log p})$ on $S_{\mathrm{cub}}$ and $S_{\mathrm{sex}}$. Three sharply defined problems remain \textbf{OPEN}:
+\begin{enumerate}
+  \item \textbf{Explicit endpoint nonvanishing for large-degree $(P) + (S)$ contact forms ($35/88 \to 2/5 \to 11/27$):} Theorem~\ref{thm:v10_structural_walls}(3) proves that $(P) + (S)$ contact forms exist past $2/5$ at $m = 80$ ($D/p = 456/1133$) and past $11/27$ at $m = 150$. Surpassing $2/5$ unconditionally on non-exceptional $W_* \not\equiv 0$ reduces to certifying $D_w, G_w \neq 0$ at $m \ge 80$ (or finding an algebraic nonvanishing criterion bypassing explicit coefficient enumeration).
+  \item \textbf{Quantitative finitary $1/2 - o(1)$ capacity for arbitrary non-uniform colorings:} Overcoming Theorem~\ref{thm:v9_step4_obstruction_and_lb}(2)'s Step-$4$ feedback wall remains open.
+  \item \textbf{Deterministic polynomial-size finite fields and $H_\chi$ / $B_{2m}$ effective rank:} Lowering the characteristic-$0$-to-$\F_q$ split-prime threshold below $Q_0(p, k) = 2^{k^2(p-1)/3}$ and closing $S_{\mathrm{cub}}, S_{\mathrm{sex}}$ algebraically past the $11/27$ $C_6$ smooth-$S^1$ ceiling remain open Diophantine challenges.
+\end{enumerate}
+\end{theorem}
+\endgroup
+
+
+%=============================================================================
+\section{Lean 4.37.1 Formalization (25 Modules), Verification Scope, and Package Manifest}
 \label{sec:formal}
 %=============================================================================
 
 \paragraph{Honest verification scope.}
-To keep the boundary between analytical proof, formal kernel checking, and exact computation transparent, our verification architecture consists of three distinct layers:
+To keep the boundary between analytical proof, formal kernel checking, and exact computation transparent, our verification architecture consists of three distinct layers (summarized for Version~10.0 in Table~\ref{tab:v10_formalization_scope}):
 \begin{enumerate}
-  \item \textbf{Analytical, cyclotomic, and arithmetic proofs (Sections~\ref{sec:prelim} to~\ref{sec:v9_universal_11_28_and_engine1}):}
-  All infinite-field and analytic steps are proved in the manuscript, including cyclotomic-field transfers to split prime fields $\F_q$ ($q > Q_0(p,k)$), Kummer cyclotomic-unit independence, Dirichlet $L$-value exhaustion, Kronecker's theorem, Mittag-Leffler contour integration, Baker-Harman-Pintz and Dusart prime-gap bounds, Weil's character-sum estimate, Jacobi's complementary minor theorem, formal residue calculus, smooth realization on~$S^1$, Kummer Gauss-sum valuation splitting, $C_0 \cup C_3$ DVR localization in $\Z[\zeta_p]_{(\pi)}$, asymptotic Parseval-Weil limits, and the entire Engine~1 complex-analytic pipeline (entire extensions, weighted Lagrange-Jensen, Marton concentration, Gowers $U^s$ Generalized von Neumann, and Green-Tao / Leng-Sah-Sawhney arithmetic regularity).
-  \item \textbf{Machine-checked Lean~4.37.1 modules ($24$ zero-import files + audit harness in \texttt{anc/}):}
+  \item \textbf{Analytical, cyclotomic, and arithmetic proofs (Sections~\ref{sec:prelim} to~\ref{sec:v10_universal_35_88}):}
+  All infinite-field and analytic steps are proved in the manuscript, including cyclotomic-field transfers to split prime fields $\F_q$ ($q > Q_0(p,k)$), Kummer cyclotomic-unit independence, Dirichlet $L$-value exhaustion, Kronecker's theorem, Mittag-Leffler contour integration, Baker-Harman-Pintz and Dusart prime-gap bounds, Weil's character-sum estimate (both Textbook Weil and Unramified Weil via Grothendieck-Ogg-Shafarevich), Jacobi's complementary minor theorem, formal residue calculus, smooth realization on~$S^1$, Kummer Gauss-sum valuation splitting, $C_0 \cup C_3$ DVR localization in $\Z[\zeta_p]_{(\pi)}$, asymmetric jet polynomiality and Laurent contact propagation (Theorem~\ref{thm:v10_asym_jet_contact}), asymptotic Parseval-Weil limits, and the entire Engine~1 complex-analytic pipeline.
+  \item \textbf{Machine-checked Lean~4.37.1 modules ($25$ zero-import files + two audit harnesses in \texttt{anc/}):}
+  {\emergencystretch=1.2em
+  Twenty-five standalone, zero-import Lean~4.37.1 modules (Table~\ref{tab:lean}) formalize and kernel-check \textbf{$357$ named non-vacuous theorems and kernel \texttt{rfl}/\texttt{decide} certificates} ($126$ with empty axiom set \texttt{[]}, $1$ with \texttt{[propext]}, and $230$ with standard Lean core axioms \texttt{[propext, \allowbreak Classical.choice, \allowbreak Quot.sound]} or \texttt{[propext, \allowbreak Classical.choice]}; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero warnings, zero \texttt{set\_option} directives across \texttt{Lean15} to \texttt{Lean26}, and $25/25$ external \texttt{leanchecker} PASS), accompanied by \texttt{anc/\allowbreak NonVacuity\allowbreak Audit\_\allowbreak Lean25.lean} and \texttt{anc/\allowbreak NonVacuity\allowbreak Audit\_\allowbreak Lean26.lean}. In Version~10.0, \texttt{Lean26\_\allowbreak AllPrimes35\_\allowbreak 88.lean} contains $15$ public theorems and certificates ($9$ general theorems and $6$ kernel certificates): Certificate~$12$ (all $667$ small primes $5 \le p \le 4{,}999$) depends on the strictly empty axiom set \texttt{[]}, while Certificates~$9$, $10$, $11$, $13$, $14$ and Theorems~$1$ to~$9$ depend solely on standard Lean core axioms (zero custom axioms, zero \texttt{sorry}, zero \texttt{native\_decide}).\par}
+  \item \textbf{Exact Python verifiers (bundled) and standalone C99 certifiers (GitHub companion release \texttt{v10.0.0}):}
   {\emergencystretch=1.8em
-  Twenty-four standalone, zero-import Lean~4.37.1 modules (Table~\ref{tab:lean}) formalize and kernel-check \textbf{$342$ named non-vacuous theorems and kernel \texttt{rfl}/\texttt{decide} certificates} ($125$ with empty axiom set \texttt{[]}, $1$ with \texttt{[propext]}, and $216$ with standard \texttt{[propext, Classical.choice, Quot.sound]}; zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, zero warnings, zero \texttt{set\_option} directives across \texttt{Lean15} to \texttt{Lean25}, and $24/24$ external \texttt{leanchecker} PASS), accompanied by \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean} exercising every theorem and branch on genuine prime and nonzero-$U$ witnesses. In Version~9.0, \texttt{Lean25} kernel-checks the arbitrary-density $18D \ge 8N - p - 3$ and $30A \le 13p + 18k + 3$ reductions, the $c_4 \neq 0$ $2/5$ bound including the explicit $p = 13$ pure-cubic discharge, all $27$ non-exceptional $m \le 2$ branch bounds together with their literal nonnegative-integer Farkas dual multipliers (Cert.~15 \texttt{[]}), standalone \texttt{Case~2B[F\_N3]} infeasibility, decoupled $U < g$ and $2d + 2e < p$, $C_0 \cup C_3$ propagation and complementary $(2p - 2)/3$ inequalities, monotonic $L = 6$ integer-$s_p$ Weil thresholds, the exact $\Z[\zeta_7]$ $(p=7, N=6, D=2)$ counterexample (Cert.~12 \texttt{[]}), the $729$-point $L = 6$ cubic $\Z[\omega]$ radix-$3$ FFT and pointwise bad-run check (Cert.~13 \texttt{[]}), all $60$ small primes $7 \le p \le 307$ (Cert.~14 \texttt{[]}), and the Engine~1 finite-difference Popov and integer $2 \times 2$ Cauchy-Schwarz identities. \emph{Explicit formalization boundary:} \texttt{Lean25} does \emph{not} kernel-verify (i)~the $46{,}656$-point $6$-coset-averaged sextic $S_{\mathrm{sex}}$ DFT (verified in exact $\Z[\omega]$ integer arithmetic in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py} and taken as a hypothesis in \texttt{Lean25} Thm.~9), (ii)~the $211{,}572$ Pad\'e-Hankel gap profiles for $7 \le p \le 307$ (imported as certified table data in Cert.~14 and independently recomputed on $p = 7 \dots 23$ in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}), (iii)~the $26{,}372$-prime C99 certification $307 < p \le 650{,}000$, or (iv)~any complex-analytic, probabilistic, or additive-combinatorial component of Engine~1 (proved analytically in Section~\ref{sec:v9_universal_11_28_and_engine1} and numerically cross-checked in \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}).\par}
-  \item \textbf{Exact Python verifiers (bundled) and standalone C99 certifiers (GitHub companion release \texttt{v9.0.0}):}
-  {\emergencystretch=1.8em
-  Nineteen zero-dependency Python verifiers and zero-shared-code auditors in \texttt{anc/*.py} cross-check all exact rational identities, Farkas duals, $729$- and $46{,}656$-point $\Z[\omega]$ DFTs, exhaustive $p = 5, 7, 11$ searches, Popov profiles, and Engine~1 weighted-Jensen Hoeffding numerics under \texttt{python3 -W error} with zero violations, while twenty standalone C99 certifiers carry out the exhaustive finite-range sweeps ($500{,}000$-order VSC sweep, $15.69\text{M}$ Case~$3$ triples across $300$ primes $11 \le p \le 2{,}003$, $4{,}338$ $C_6$ primes $p \le 90{,}000$, $14{,}959$ cubic/sextic primes $p \le 350{,}000$, $2{,}556$ arbitrary-$r$ window-$5$ cubic primes $p \le 50{,}000$, $1{,}851$ true-$B_{2m}$-CF cubic primes $p \le 35{,}000$, and all $26{,}372$ cubic/sextic primes $p = 6m + 1 \le 650{,}000$ in \texttt{cert\_\allowbreak wave200a\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 650k.c}).\par}
+  Twenty zero-dependency Python verifiers and zero-shared-code auditors in \texttt{anc/*.py} (including \texttt{anc/\allowbreak verify\_\allowbreak all\_\allowbreak primes\_\allowbreak 35\_\allowbreak 88\_\allowbreak exact.py} reading the bundled JSON and CSV files with zero hardcoded paths) cross-check all exact rational identities, composite-ring closures, Farkas duals, $\Z[\omega]$ DFTs (up to $279{,}936$ points), $667$ small primes, pure-cubic triggers, $L = 2$ RS comparison ranges, and Engine~1 numerics under \texttt{python3 -W error} with zero violations, while twenty-one standalone C99 certifiers carry out all finite-range sweeps, culminating in \texttt{certify\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 6500000\_\allowbreak c99.c} covering all $222{,}256$ distinct sextic primes $p = 6m + 1 \le 6{,}500{,}000$ and all $31{,}918$ cubic primes $p = 6m + 1 \le 800{,}000$.\par}
 \end{enumerate}
 
 \begin{table}[t!]
 \centering
-\caption{Complete inventory of all twenty-four standalone zero-import Lean~4.37.1 formalization modules ($342$ named non-vacuous theorems/certificates, $125$ genuinely zero-axiom \texttt{[]}, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $24/24$ \texttt{leanchecker} PASS).}
+\caption{Version~10.0 formalization scope boundary transparently distinguishing Lean~4.37.1 kernel-checked, exact Python / strict C99-checked, and manuscript-proved artifacts.}
+\label{tab:v10_formalization_scope}
+\fontsize{7.2pt}{8.4pt}\selectfont
+\setlength{\tabcolsep}{3.2pt}
+\renewcommand{\arraystretch}{1.06}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{4.15cm} >{\raggedright\arraybackslash}p{3.15cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Version~10.0 Proof Component} & \textbf{Verification Layer} & \textbf{Exact Scope and Axiom / Execution Details} \\
+\midrule
+Asymmetric $(a,b,c,w)$ cancellation, $48D$/$96D$, pure-cubic triggers ($48D$ $p{\ge}5003$, $96D$ $p{\ge}70$), $26A$/$56A$ & \textbf{Lean~4.37.1} (\texttt{Lean26} Thm.~1) + Python Suite~$2$ & Algebraic deductions kernel-checked (standard core axioms); analytic $(P)$/$(S)$ Laurent derivation in Theorem~\ref{thm:v10_asym_jet_contact}. \\
+\texttt{asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak w18.json} ($122$ entries) \& \texttt{w20.json} ($191$ entries): $(P)$, $(S)$, $D^*, G^*$ in $\Z[r]$ & \textbf{Lean~4.37.1} (\texttt{Lean26} Thm.~9, Certs.~9, 10) + Python Suite~$1$ & Exact $\Z[r]$ vanishing via consecutive-integer roots + \texttt{poly\_\allowbreak zero\_\allowbreak of\_\allowbreak consecutive\_\allowbreak int\_\allowbreak roots} (standard core axioms); independent symbolic $\Q[r]$ \& live $\F_{1009}$ tests in Python. \\
+Integer B\'ezout $B_0, B_1$, $r(r{-}1)^2$ strip, composite-ring root identities, unit inverses & \textbf{Lean~4.37.1} (\texttt{Lean26} Cert.~11) + Python Suite~$1$ & Exact B\'ezout, factorization, $s P_{18} + t P_{20} \equiv r - r_0 \pmod{\mathrm{rem}_B}$, and unit inverses kernel-checked (standard core axioms). \\
+Two $1{,}055$-entry $(9, 15, 6, w{=}28)$ vectors mod $\mathrm{rem}_{B_0}$ and $\mathrm{rem}_{B_1}$ & \textbf{Exact Python} (Suite~$1$ + independent audit) & All $239$ $(P)$ rows, $1{,}808$ $(S)$ rows, and $D_{28}, G_{28}$ verified in exact integer arithmetic mod $\mathrm{rem}_{B_0}, \mathrm{rem}_{B_1}$ (not re-run inside Lean kernel; unit inverses are in Cert.~11). \\
+All $27$ branch LPs, $u \le \frac{1}{11}$ / $\frac{1}{16}$ dominance, Galois trigger, $3$-term $N\widetilde{W}_6$ identity & \textbf{Lean~4.37.1} (\texttt{Lean26} Thms.~2 to~6, Cert.~13) + Python Suite~$2$ & All $27$ branch inequalities, dual dominance, Galois triggers, and $3$-cofactor $N\widetilde{W}_6$ ring identity kernel-checked (standard core axioms). \\
+All $667$ small primes $5 \le p \le 4{,}999$ (\texttt{small\_\allowbreak prime\_\allowbreak bounds\_\allowbreak 5\_\allowbreak to\_\allowbreak 4999.csv}) & \textbf{Lean~4.37.1} (\texttt{Lean26} Thm.~8, Cert.~12 \texttt{[]}) + Python Suite~$3$ & Strictly empty-axiom \texttt{[]} kernel check of all $667$ primes across all densities (upstream prime-gap table independently audited). \\
+$L = 7$ pointwise ($2{,}187$ words) \& $2{,}187$-pt $L = 7$ cubic $\Z[\omega]$ FFT; all $6$ Weil reductions & \textbf{Lean~4.37.1} (\texttt{Lean26} Thm.~7, Certs.~13, 14) + Python Suite~$4$ & Height-$7$ radix-$3$ FFT, exhaustive $3^7$ pointwise $C_6$ check, and all $6$ monotonic integer-$s_p$ Weil proofs kernel-checked (standard core axioms). \\
+$L = 8$ cubic ($6{,}561$-pt) \& $L = 7$ coset-avg sextic ($279{,}936$-pt) $\Z[\omega]$ DFTs; $m = 80$ DP & \textbf{Exact Python} (Suites~$4, 5$) & Pure-integer $\Z[\omega]$ FFTs and exact integer partition DP verified with zero floats under \texttt{python3 -W error}; DFT constants enter \texttt{Lean26} Thm.~7 as hypotheses. \\
+Finite prime sweeps to $6{,}500{,}000$ (sextic) and $800{,}000$ (cubic) & \textbf{Strict C99} (\texttt{certify\_\allowbreak cubic\_\allowbreak sextic\_\allowbreak 6500000\_\allowbreak c99.c}) & $222{,}256$ distinct sextic primes ($0$ fails; past TB Weil $6{,}497{,}402$), $31{,}918$ cubic primes ($0$ fails; past TB Weil $792{,}101$), $4{,}784$ naive cyclic cross-checks ($p \le 100\text{k}$). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t!]
+\centering
+\caption{Complete inventory of all twenty-five standalone zero-import Lean~4.37.1 formalization modules ($357$ named non-vacuous theorems/certificates, $126$ genuinely zero-axiom \texttt{[]}, $1$ \texttt{[propext]}, $230$ standard core, zero \texttt{sorry}, zero \texttt{native\_decide}, zero custom axioms, $25/25$ \texttt{leanchecker} PASS).}
 \label{tab:lean}
-\fontsize{6.7pt}{7.6pt}\selectfont
-\setlength{\tabcolsep}{2.5pt}
-\renewcommand{\arraystretch}{0.92}
-\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\fontsize{6.7pt}{7.6pt}\selectfont\ttfamily}p{4.35cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.65cm}@{}}
+\fontsize{6.5pt}{7.4pt}\selectfont
+\setlength{\tabcolsep}{2.4pt}
+\renewcommand{\arraystretch}{0.91}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\fontsize{6.5pt}{7.4pt}\selectfont\ttfamily}p{4.35cm} c >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.65cm}@{}}
 \toprule
 \normalfont\footnotesize\textbf{Module (\texttt{anc/*.lean})} & \textbf{Thms} & \textbf{Formalized Content} & \textbf{Axiom Footprint} \\
 \midrule
@@ -3997,18 +4320,26 @@ Lean19\_UniversalODEAnd\newline Case3Rigidity & $18$ & Rect.\ $(K{+}1)\times K$ 
 Lean20\_UniversalThreeEighths\newline AndCubicODE & $21$ & Galois-Weil $W_*{\equiv}0$ closure ($\ge \frac{3}{8}p, \frac{181}{450}p$), even-$N$ ODE, Universal $8D_{\min} \ge 4N{-}p{-}3$ ($c \le 2/3$, $\rho \in (\frac{1}{4}, \frac{1}{2})$), Frobenius $C(g)$, $+h$ barrier, $B_{2m}$, $H_{31}/H_{43}/p{=}37$ & $7$: \texttt{[]}; $14$: std \\
 Lean21\_BeyondThreeEighths\newline AndC6Cubic & $18$ & Universal $C_6$ Taylor reduction, $6$-state automaton ($\frac{11}{27}p$, $\delta > \frac{1}{5}, \frac{1}{7}$), optimal $\Phi_2^*, \Phi_3^*, \Phi_4^*$, $26$/$272$-term Weil, $H_{31}$ $13{=}13$ \& $h(Y{+}9)$, $W_*{\neq}0$ $\deg(W_*){=}0$ \& $s{=}8$ ($p \ge 7$) & $6$: \texttt{[]}; $12$: std \\
 Lean22\_BadRunBlockAnd\newline B2mComplementary\newline Hankel & $15$ & Exact Bad-Run Identity ($L{=}3..6$ + $108$ BFS), slope $-2$, slashed $B_1{+}B_2$ Weil ($p_0{=}994$/$2551$ cub, $36272$/$45940$ sex, $273$-key link), $D_h$, $d_{p-e}{\equiv}0$, $p{=}31$ true-CF $\mathrm{dq}{=}5$, $s{=}8$ $\F_3/\F_5$ & $6$: \texttt{[]}; $9$: std \\
-\midrule
 Lean24\_UniversalBeyond\newline ThreeEighthsV8 & $18$ & Cubic-discriminant \& sextic-resolvent identities, $24$ Case~A/B-fail duals, $1$-pt Lipschitz, $81$-term win-$5$ $W_*{\equiv}0$ ($p_0{=}38{,}825$/$15{,}394$), $0 \le u < \frac{1}{12}$, compl.\ $\max|A_j|$, $172D_{\min} \ge 65p{-}70$, real $6$-walk Cert.~16, $H_\chi$ ($r{\le}q$) Sherman-Morrison \& $\F_4$, even $H(u)$ & $8$: \texttt{[]}; $10$: std \\
 Lean25\_Wave200A\_Quantitative\newline EffectiveRS & $15$ & All-primes $18D \ge 8N{-}p{-}3$ ($p{\ge}11$) \& $30A \le 13p{+}18k{+}3$, $c_4{\neq}0$ ($p{=}13$ cubic), $27$ literal Farkas duals (Cert.~15), \texttt{F\_N3} infeasible, decoupled $U{<}g$, $C_0{\cup}C_3$ prop., compl.\ $(2p{-}2)/3$, $L{=}6$ $729$-DFT (Cert.~13), $\Z[\zeta_7]$ cex (Cert.~12), $60$ primes (Cert.~14), $28D \ge 11p{-}4$, Popov/CS & $4$: \texttt{[]}; $11$: std \\
 \midrule
-\normalfont\bfseries Total ($24$ Modules) & \textbf{$342$} & \normalfont\bfseries Zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, $24/24$ \texttt{leanchecker} PASS & \normalfont\bfseries $125$ \texttt{[]}, $1$ \texttt{[propext]}, $216$ std \\
+Lean26\_AllPrimes35\_88 & $15$ & Asymmetric $(6,10,4)$ cancellation, $48D$/$96D$ (both cubic triggers), $26A$/$56A$, all $27$ branches ($35/88$, $u{\le}\frac{1}{11},\frac{1}{16}$), $3$-term $N\widetilde{W}_6$, Galois prop., $6$ Weil thresholds (UR/TB), poly uniqueness, \texttt{w18}/\texttt{w20} $\Z[r]$ (Certs.~9, 10), B\'ezout/roots (Cert.~11), $667$ primes (Cert.~12~\texttt{[]}), $27$ duals + $L{=}7$ $2{,}187$-DFT \& pointwise (Certs.~13, 14) & $1$: \texttt{[]} (Cert.~12); $14$: std \\
+\midrule
+\normalfont\bfseries Total ($25$ Modules) & \textbf{$357$} & \normalfont\bfseries Zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, $25/25$ \texttt{leanchecker} PASS & \normalfont\bfseries $126$ \texttt{[]}, $1$ \texttt{[propext]}, $230$ std \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\begingroup\emergencystretch=1.5em
+\begingroup\emergencystretch=1.2em
 \paragraph{Package manifest and reproducibility protocol.}
-Because HexagonMath's \texttt{anc/} extension allowlist accepts \texttt{.lean}, \texttt{.py}, and \texttt{.json} files (and excludes \texttt{.c}), the HexagonMath source archive \texttt{plain-\allowbreak rs-\allowbreak beyond-\allowbreak johnson-\allowbreak prime-\allowbreak subgroups.zip} bundles all \textbf{$45$ allowed files}: \texttt{main.tex} at the archive root, all \textbf{$24$ standalone zero-import Lean~4.37.1 modules} (Table~\ref{tab:lean}), the non-vacuity audit harness \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean}, and all \textbf{$19$ exact Python verifiers and auditors} (\texttt{anc/\allowbreak verify\_\allowbreak wave137\_\allowbreak exact.py} through \texttt{anc/\allowbreak verify\_\allowbreak wave168\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave183\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave190\_\allowbreak exact.py}, \texttt{anc/\allowbreak verify\_\allowbreak wave200a\_\allowbreak exact.py}, together with \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave158\_\allowbreak 159.py}, \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave164.py}, and \texttt{anc/\allowbreak hostile\_\allowbreak audit\_\allowbreak wave168.py}). All \textbf{$20$ standalone C99 certifiers} are archived alongside the complete build and SHA-256 manifest in the public companion release \url{https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v9.0.0}:
+Because HexagonMath's \texttt{anc/} extension allowlist accepts \texttt{.lean}, \texttt{.py}, \texttt{.json}, and \texttt{.csv} files (and excludes \texttt{.c}), the HexagonMath source archive \texttt{plain-rs-beyond-johnson-prime-subgroups.zip} bundles all \textbf{$52$ allowed files}:
+\begin{itemize}
+  \item \texttt{main.tex} at the archive root;
+  \item all \textbf{$25$ standalone zero-import Lean~4.37.1 modules} (Table~\ref{tab:lean}) plus the two non-vacuity audit harnesses \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean} and \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean26.lean};
+  \item all \textbf{$20$ exact Python verifiers and auditors} (the nineteen Version~9.0 scripts plus \texttt{anc/\allowbreak verify\_\allowbreak all\_\allowbreak primes\_\allowbreak 35\_\allowbreak 88\_\allowbreak exact.py});
+  \item the \textbf{$3$ exact JSON certificate files} (\texttt{anc/\allowbreak asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak w18.json}, \texttt{anc/\allowbreak asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak w20.json}, and \texttt{anc/\allowbreak asym\_\allowbreak 6\_\allowbreak 10\_\allowbreak 4\_\allowbreak exceptional\_\allowbreak closures.json}) and the \textbf{$1$ CSV prime-bounds table} (\texttt{anc/\allowbreak small\_\allowbreak prime\_\allowbreak bounds\_\allowbreak 5\_\allowbreak to\_\allowbreak 4999.csv}).
+\end{itemize}
+All \textbf{$21$ standalone C99 certifiers} are archived alongside the complete build and SHA-256 manifest in the public companion release \url{https://github.com/jonashertner/prime-rs-beyond-johnson/releases/tag/v10.0.0}:
 \begin{center}
 \footnotesize\ttfamily
 \begin{tabular}{@{}ll@{}}
@@ -4022,19 +4353,20 @@ certify\_bernoulli\_hankel\_general\_c99.c & certify\_c6\_sextic\_cubic\_350000.
 certify\_allm\_twosided\_c99.c & sweep\_b2m\_cf\_35000.c \\
 certify\_exhaustive\_p11\_p13\_c99.c & cert\_wave190\_w0\_window5.c \\
 certify\_K2\_K3\_K4\_10000\_c99.c & cert\_wave200a\_cubic\_sextic\_650k.c \\
+certify\_cubic\_sextic\_6500000\_c99.c & \\
 \end{tabular}
 \end{center}
 An independent referee can verify every machine-checked claim from scratch via four commands:
 \begin{enumerate}
   \item \texttt{tectonic -X compile main.tex -{}-keep-logs}\\
   Reproduces the A4 manuscript from \texttt{plain-\allowbreak rs-\allowbreak beyond-\allowbreak johnson-\allowbreak prime-\allowbreak subgroups.zip} with zero errors, zero warnings, and zero overfull or underfull hboxes.
-  \item \texttt{for f in anc/verify\_wave*\_exact.py anc/hostile\_audit\_wave*.py;}\\
+  \item \texttt{for f in anc/verify\_*\_exact.py anc/hostile\_audit\_*.py;}\\
   \texttt{do python3 -W error "\$f"; done}\\
-  Runs all nineteen bundled zero-dependency exact Python verifiers and auditors with zero warnings and zero violations.
+  Runs all twenty bundled zero-dependency exact Python verifiers and auditors with zero warnings and zero violations.
   \item \texttt{lean -R anc -o <mod>.olean anc/<mod>.lean \&\& LEAN\_PATH=. leanchecker <mod>}\\
-  Run across all twenty-four bundled modules in Table~\ref{tab:lean} (plus \texttt{LEAN\_PATH=. lean anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean}), verifies all $342$ non-vacuous theorems ($125$ zero-axiom \texttt{[]}) and prints exact axiom footprints via \texttt{\#print axioms}.
+  Run across all twenty-five bundled modules in Table~\ref{tab:lean} (plus \texttt{LEAN\_PATH=. lean anc/\allowbreak NonVacuityAudit\_\allowbreak Lean25.lean} and \texttt{anc/\allowbreak NonVacuityAudit\_\allowbreak Lean26.lean}), verifies all $357$ non-vacuous theorems ($126$ zero-axiom \texttt{[]}) and prints exact axiom footprints via \texttt{\#print axioms}.
   \item \texttt{clang -O3 -Wall -Wextra -Werror -std=c99 anc/<cert>.c -o <cert> -lm -pthread}\\
-  Run inside the companion release \texttt{v9.0.0}, compiles all twenty strict C99 certifiers with zero warnings to regenerate the finite-range sweeps above.
+  Run inside the companion release \texttt{v10.0.0}, compiles all twenty-one strict C99 certifiers with zero warnings to regenerate all finite-range sweeps through $p \le 6{,}500{,}000$.
 \end{enumerate}
 \endgroup
 
